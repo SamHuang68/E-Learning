@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
 import type { ToeicCertificate, ToeicUnit } from '../data/certificates'
 import type { LangId } from '../../utils/storage'
 import { TrackSwitcher } from '../../components/TrackSwitcher'
@@ -147,6 +147,14 @@ export function ToeicSidebar({
   ]
 
   const isTopicActive = topicItems.some((item) => item.id === nav)
+  const [topicsOpen, setTopicsOpen] = useState(isTopicActive)
+  const [prevTopicActive, setPrevTopicActive] = useState(isTopicActive)
+  if (isTopicActive !== prevTopicActive) {
+    setPrevTopicActive(isTopicActive)
+    if (isTopicActive) {
+      setTopicsOpen(true)
+    }
+  }
   const topicsGroupLabel = isJa
     ? `ビジネス・法務トピック（${topicItems.length}）`
     : t('toeicNav.topicsGroup', { count: topicItems.length })
@@ -211,7 +219,11 @@ export function ToeicSidebar({
             {item.label}
           </button>
         ))}
-        <details className="toeic-nav-group" open={isTopicActive || undefined}>
+        <details
+          className="toeic-nav-group"
+          open={topicsOpen}
+          onToggle={(event) => setTopicsOpen(event.currentTarget.open)}
+        >
           <summary>{topicsGroupLabel}</summary>
           <div className="toeic-nav-group-list">
             {topicItems.map((item) => (

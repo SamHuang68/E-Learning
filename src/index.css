@@ -9662,6 +9662,7 @@ html.layout-dense .hub-card:has(.hub-card-hit:focus-visible) {
   display: inline-flex;
   flex-wrap: nowrap;
   flex-shrink: 0;
+  width: max-content;
   align-items: center;
   gap: 0.15rem;
   padding: 0.18rem;

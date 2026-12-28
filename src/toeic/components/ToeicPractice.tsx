@@ -33,23 +33,20 @@ type Props = {
   onProgress: (delta?: number) => void
 }
 
-const copy = {
+const copyKeys = {
   vocab: {
-    eyebrow: { zh: '單字練習', en: 'VOCABULARY' },
-    title: { zh: '核心單字', en: 'Word Practice' },
-    action: { zh: '標記完成 +XP', en: 'Mark done +XP' },
+    eyebrow: 'toeicPractice.vocabEyebrow',
+    title: 'toeicPractice.vocabTitle',
   },
   listening: {
-    eyebrow: { zh: '聽力練習', en: 'LISTENING' },
-    title: { zh: '聽力跟讀', en: 'Listen & Repeat' },
-    action: { zh: '標記完成 +XP', en: 'Mark done +XP' },
+    eyebrow: 'toeicPractice.listeningEyebrow',
+    title: 'toeicPractice.listeningTitle',
   },
   grammar: {
-    eyebrow: { zh: '文法語域', en: 'GRAMMAR' },
-    title: { zh: '商務禮貌句型', en: 'Polite Patterns' },
-    action: { zh: '標記完成 +XP', en: 'Mark done +XP' },
+    eyebrow: 'toeicPractice.grammarEyebrow',
+    title: 'toeicPractice.grammarTitle',
   },
-}
+} as const
 
 function cardsForKind(
   kind: Props['kind'],
@@ -90,13 +87,14 @@ export function ToeicPractice({
   onBack,
   onProgress,
 }: Props) {
-  const { locale } = useI18n()
+  const { t, locale } = useI18n()
   const isEn = locale === 'en'
   const meta = {
-    eyebrow: isEn ? copy[kind].eyebrow.en : copy[kind].eyebrow.zh,
-    title: isEn ? copy[kind].title.en : copy[kind].title.zh,
-    action: isEn ? copy[kind].action.en : copy[kind].action.zh,
+    eyebrow: t(copyKeys[kind].eyebrow),
+    title: t(copyKeys[kind].title),
+    action: t('toeicPractice.markDone'),
   }
+  const unitLabel = t('toeicPractice.unitLabel', { id: unit.id })
   const pack = localizeToeicPractice(
     getToeicPractice(certificateId, unit.id),
     locale,
@@ -142,7 +140,7 @@ export function ToeicPractice({
         aria-pressed={activeMode === 'learn'}
         onClick={() => setActiveMode('learn')}
       >
-        {isEn ? 'Flash cards' : '認識閃卡'}
+        {t('toeicPractice.flashCards')}
       </button>
       <button
         type="button"
@@ -150,7 +148,7 @@ export function ToeicPractice({
         aria-pressed={activeMode === 'quiz'}
         onClick={() => setActiveMode('quiz')}
       >
-        {isEn ? 'Practice quiz' : '答題練習'}
+        {t('toeicPractice.practiceQuiz')}
       </button>
     </div>
   )
@@ -170,7 +168,7 @@ export function ToeicPractice({
       <>
         {modeTabs}
         <ExerciseSession
-          title={`${isReview ? (isEn ? 'Today Review' : '今日複習') : meta.title} · Unit ${unit.id}`}
+          title={`${isReview ? t('toeicPractice.todayReview') : meta.title} · ${unitLabel}`}
           lang="en"
           exercises={exercises}
           onComplete={handleQuizComplete}
@@ -183,22 +181,18 @@ export function ToeicPractice({
   return (
     <section className="practice-view">
       <button type="button" className="ghost back" onClick={onBack}>
-        {isEn ? '← Back' : '← 返回'}
+        {t('toeicPractice.back')}
       </button>
       <p className="eyebrow">{meta.eyebrow}</p>
       <h1>
         {meta.title}
-        <span>Unit {unit.id}</span>
+        <span>{unitLabel}</span>
       </h1>
       <p className="lede">
         {isReview
-          ? isEn
-            ? 'Review due and new SRS cards for today.'
-            : '複習今日到期與新排程的 SRS 卡片。'
+          ? t('toeicPractice.reviewLede')
           : kind === 'grammar'
-          ? isEn
-            ? `${unit.grammar} · scenario & business politeness`
-            : `${unit.grammar} · 情境與商務禮貌語域`
+          ? t('toeicPractice.grammarLede', { grammar: unit.grammar })
           : isEn
           ? unit.titleEn
           : unit.title}
@@ -219,7 +213,7 @@ export function ToeicPractice({
                 disabled={index <= 0}
                 onClick={() => setIndex((i) => Math.max(0, i - 1))}
               >
-                {isEn ? '← Prev' : '← 上一題'}
+                {t('toeicPractice.prev')}
               </button>
               <button
                 type="button"
@@ -227,7 +221,7 @@ export function ToeicPractice({
                 disabled={index >= total - 1}
                 onClick={() => setIndex((i) => Math.min(total - 1, i + 1))}
               >
-                {isEn ? 'Next →' : '下一題 →'}
+                {t('toeicPractice.next')}
               </button>
             </div>
           </div>
@@ -254,15 +248,13 @@ export function ToeicPractice({
                 {REGISTER_LABELS[card.register].en}
               </span>
             </div>
-            <p className="flash-scenario">{isEn ? 'Scenario:' : '情境：'} {card.scenario}</p>
+            <p className="flash-scenario">{t('toeicPractice.scenarioPrefix')} {card.scenario}</p>
           </div>
         ) : (
           <div className="practice-empty">
-            <strong>{isEn ? 'Content coming soon' : '內容建置中'}</strong>
+            <strong>{t('toeicPractice.emptyTitle')}</strong>
             <p>
-              {isEn
-                ? `Practice cards for “${unit.titleEn}” are not ready yet. You can still hear the unit title.`
-                : `「${unit.title}」的練習卡尚未完成，仍可先聆聽單元標題發音。`}
+              {t('toeicPractice.emptyBody', { title: isEn ? unit.titleEn : unit.title })}
             </p>
           </div>
         )}
@@ -270,7 +262,7 @@ export function ToeicPractice({
         {card && (
           <AudioLesson
             lessonId={`en:${certificateId}:${unit.id}:${kind}:${isReview ? 'review' : 'learn'}:${card.id}:${locale}`}
-            title={locale === 'en' ? 'Audio lesson' : '語音教學'}
+            title={t('toeicPractice.audioTitle')}
             segments={audioSegments}
           />
         )}
@@ -281,25 +273,25 @@ export function ToeicPractice({
               lang="en"
               text={card.speakText ?? card.sentence}
               audioSrc={card.audio?.src}
-              label={card.audio ? (isEn ? 'Play clip' : '播放音檔') : (isEn ? 'Play line' : '播放例句')}
+              label={card.audio ? t('toeicPractice.playClip') : t('toeicPractice.playLine')}
             />
           )}
           {card && kind !== 'listening' && (
             <>
-              <SpeakButton lang="en" text={card.head} label={isEn ? 'Word' : '單字'} />
+              <SpeakButton lang="en" text={card.head} label={t('toeicPractice.word')} />
               <SpeakButton
                 lang="en"
                 text={card.speakText ?? card.sentence}
                 audioSrc={card.audio?.src}
-                label={isEn ? 'Sentence' : '例句'}
+                label={t('toeicPractice.sentence')}
               />
             </>
           )}
           {!card && (
-            <SpeakButton lang="en" text={fallbackSpeak} label={isEn ? 'Unit title' : '單元標題'} />
+            <SpeakButton lang="en" text={fallbackSpeak} label={t('toeicPractice.unitTitle')} />
           )}
           {card?.audio && (
-            <span className="flash-sentence-zh">Audio: {card.audio.src}</span>
+            <span className="flash-sentence-zh">{t('toeicPractice.audioFilePrefix')} {card.audio.src}</span>
           )}
           <button
             type="button"
@@ -307,7 +299,7 @@ export function ToeicPractice({
             disabled={!card}
             onClick={() => onProgress()}
           >
-            {isReview ? (isEn ? 'Mark review +XP' : '標記複習 +XP') : meta.action}
+            {isReview ? t('toeicPractice.markReview') : meta.action}
           </button>
         </div>
       </div>
