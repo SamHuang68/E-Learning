@@ -6793,24 +6793,27 @@ button:active:not(:disabled),
 /* 3. WCAG 2.2 無障礙輔助控制器 */
 .a11y-floating-dock {
   position: fixed;
-  bottom: 1.5rem;
-  right: 1.5rem;
+  bottom: 0.75rem;
+  right: 0.75rem;
   z-index: 999;
 }
 .btn-a11y-trigger {
   background: #1e293b;
   color: #ffffff;
   border: 2px solid #38bdf8;
-  padding: 0.55rem 0.95rem;
+  padding: 0.42rem 0.78rem;
   border-radius: 999px;
   display: flex;
   align-items: center;
   gap: 0.4rem;
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   cursor: pointer;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
   transition: all 0.2s ease;
+}
+.privacy-page .hub-hero h1 {
+  color: var(--ink);
 }
 .btn-a11y-trigger:hover {
   transform: scale(1.05);
@@ -6863,9 +6866,9 @@ button:active:not(:disabled),
     z-index: 40;
     display: flex;
     justify-content: flex-end;
-    padding: 0.35rem 0.75rem;
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
+    padding: 0.35rem 0.75rem 0;
+    background: var(--bg);
+    border-bottom: 0;
   }
 
   .btn-a11y-trigger {
@@ -9657,7 +9660,8 @@ html.layout-dense .hub-card:has(.hub-card-hit:focus-visible) {
 /* Post-PR#8: locale toggle + incremental chrome / mobile readability */
 .locale-toggle {
   display: inline-flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
   align-items: center;
   gap: 0.15rem;
   padding: 0.18rem;
@@ -9674,6 +9678,7 @@ html.layout-dense .hub-card:has(.hub-card-hit:focus-visible) {
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--muted);
+  white-space: nowrap;
 }
 .locale-toggle button.is-active {
   background: var(--navy);

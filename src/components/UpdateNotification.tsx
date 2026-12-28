@@ -31,8 +31,10 @@ export const UpdateNotification: React.FC = () => {
       role="status"
       style={{
         position: 'fixed',
-        top: '0.8rem',
-        right: '0.8rem',
+        bottom: '1rem',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        maxWidth: 'calc(100vw - 2rem)',
         zIndex: 9999,
         background: 'linear-gradient(135deg, #0284c7, #10b981)',
         color: '#ffffff',
@@ -40,7 +42,9 @@ export const UpdateNotification: React.FC = () => {
         borderRadius: '999px',
         boxShadow: '0 4px 16px rgba(2, 132, 199, 0.4)',
         display: 'flex',
+        flexWrap: 'wrap',
         alignItems: 'center',
+        justifyContent: 'center',
         gap: '0.5rem',
         fontSize: '0.78rem',
         fontWeight: 600,

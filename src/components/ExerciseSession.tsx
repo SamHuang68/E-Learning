@@ -171,6 +171,13 @@ export function ExerciseSession({
 
   const progress = Math.round(((index + 1) / total) * 100)
 
+  const hidePromptZhBeforeAnswer =
+    exercise.kind === 'recognize' ||
+    exercise.kind === 'listenSelect' ||
+    exercise.kind === 'passageQuiz'
+  const showPromptZh =
+    Boolean(exercise.promptZh) && (!hidePromptZhBeforeAnswer || feedback !== null)
+
   return (
     <section className="practice-view exercise-session">
       <button type="button" className="ghost back" onClick={onExit}>
@@ -192,8 +199,8 @@ export function ExerciseSession({
       <div className="practice-card">
         <div className="flash-face" ref={promptRef} tabIndex={-1} role="group" aria-labelledby="exercise-question-text">
           <div id="exercise-question-text" style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-          {renderPrompt(exercise, copy, meaningLang)}
-          {exercise.promptZh && (
+          {renderPrompt(exercise, copy, meaningLang, locale)}
+          {showPromptZh && (
             <span className="flash-sentence-zh" lang={meaningLang}>{exercise.promptZh}</span>
           )}
           </div>
@@ -246,12 +253,17 @@ function renderPrompt(
   exercise: Exercise,
   copy: ReturnType<typeof uiCopy>,
   meaningLang: string,
+  locale: string,
 ): ReactNode {
   if (exercise.kind === 'listenSelect') {
+    const promptText =
+      exercise.lang === 'en' && locale !== 'en'
+        ? '請點擊下方播放語音，再選出正確意思。'
+        : exercise.prompt
     return (
       <>
         <strong>{copy.listenPrompt}</strong>
-        <p lang={exercise.lang}>{exercise.prompt}</p>
+        <p lang={exercise.lang === 'en' && locale !== 'en' ? meaningLang : exercise.lang}>{promptText}</p>
       </>
     )
   }

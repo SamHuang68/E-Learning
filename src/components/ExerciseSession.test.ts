@@ -63,3 +63,13 @@ describe('practice error/empty not color-only', () => {
     expect(translate('zh-Hant', 'exercise.markWrong')).toBe('不是這項')
   })
 })
+
+describe('meaning-selection spoiler guard', () => {
+  it('hides translated example sentence before answering on recognize, listenSelect, and passageQuiz', () => {
+    const src = readFileSync(join(process.cwd(), 'src/components/ExerciseSession.tsx'), 'utf8')
+    expect(src).toContain("exercise.kind === 'recognize'")
+    expect(src).toContain("exercise.kind === 'listenSelect'")
+    expect(src).toContain("exercise.kind === 'passageQuiz'")
+    expect(src).toContain('!hidePromptZhBeforeAnswer || feedback !== null')
+  })
+})
