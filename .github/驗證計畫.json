@@ -208,7 +208,8 @@
         "scripts/prepare-archify.mjs"
       ],
       "changes": [
-        "index.html"
+        "index.html",
+        ".github/workflows/deploy-pages.yml"
       ],
       "inputs": [
         "package.json",
@@ -263,7 +264,8 @@
         "src/cs/labs/PipelineHazardLab.tsx",
         "src/cs/labs/CacheMappingLab.tsx",
         "src/練習實驗室呈現.css",
-        "index.html"
+        "index.html",
+        ".github/workflows/deploy-pages.yml"
       ],
       "environmentKeys": [
         "VITE_BASE_PATH",
