@@ -256,14 +256,15 @@ function renderPrompt(
   locale: string,
 ): ReactNode {
   if (exercise.kind === 'listenSelect') {
-    const promptText =
-      exercise.lang === 'en' && locale !== 'en'
-        ? '請點擊下方播放語音，再選出正確意思。'
-        : exercise.prompt
+    const useLocalizedHint =
+      exercise.lang === 'en' &&
+      locale !== 'en' &&
+      exercise.prompt === 'Listen and choose the meaning.'
+    const promptText = useLocalizedHint ? copy.listenSelectHint : exercise.prompt
     return (
       <>
         <strong>{copy.listenPrompt}</strong>
-        <p lang={exercise.lang === 'en' && locale !== 'en' ? meaningLang : exercise.lang}>{promptText}</p>
+        <p lang={useLocalizedHint ? locale : exercise.lang}>{promptText}</p>
       </>
     )
   }
@@ -522,6 +523,7 @@ function uiCopy(t: (key: MessageKey) => string) {
     fillPrompt: t('exercise.fillPrompt'),
     finish: t('exercise.finish'),
     listenPrompt: t('exercise.listenPrompt'),
+    listenSelectHint: t('exercise.listenSelectHint'),
     markCorrect: t('exercise.markCorrect'),
     markWrong: t('exercise.markWrong'),
     next: t('exercise.next'),

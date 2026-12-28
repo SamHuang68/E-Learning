@@ -1,5 +1,15 @@
 # Revision history
 
+## 2026-12-28｜線上評估更新 Round 2｜Claude 第二意見修正與行為測試
+
+- 依跨供應商隔離第二意見（Claude）逐項查證結果修正 6 項體驗與可維護性缺口：
+  - `ExerciseSession` 繁中 `listenSelect` 提示改接 `messagesExercise.ts` 字典鍵（`exercise.listenSelectHint`），僅替換預設英文提示而保留自訂情境題幹；新增真實 jsdom 行為測試 `ExerciseSessionBehavior.test.tsx`（驗證作答前防劇透、作答後顯示與自訂題幹保留）。
+  - `ToeicSidebar` 的 `<details>` 改為 `useState` + `onToggle` 受控展開狀態，補上 `▸`/`▾` 視覺指示並將 `summary` 納入 `:focus-visible`。
+  - `ToeicPractice` 全面改接 `messages.ts` 的 `toeicPractice.*` 27 個字典鍵（含「單元」「音檔：」），移除內嵌雙語三元運算並納入 `enUiCjk` 守衛。
+  - `.locale-toggle` 補上 `width: max-content; max-width: 100%` 避免中窄寬度貼邊或溢出；`UpdateNotification` 改用 `calc(4.5rem + env(safe-area-inset-bottom, 0px))` 與 `1rem` 圓角避開底部導覽與安全區。
+- 記錄上輪 CI 變更緣由：`.github/workflows/deploy-pages.yml` 將 `python-version` 自 `3.12.10` 調整為 `3.12` 係因 GitHub Actions Ubuntu 26.04 runner 不再提供 `3.12.10` 預建版本。
+- 局部驗證：7 檔 `oxlint --deny-warnings` 通過（0 errors / 0 warnings）、8 組定向 Vitest 套件共 102 項通過、`npm run build` 與 `npm run verify:dist` 通過（`buildId: 6276ed7f22067b7e`，305 檔）；未執行 357 檔全套產品測試。本輪推送、部署與 CI 依賴弱點稽核均獲使用者明確授權。
+
 ## 2026-12-28｜線上評估更新 P0+P1｜答題防劇透、TOEIC 導覽分組與中繼資料同步
 
 - 修正 `ExerciseSession` 於 `recognize`、`listenSelect`、`passageQuiz` 三類選意題型在作答前即顯示翻譯例句 `promptZh` 的劇透問題，改為作答後才顯示回饋例句，並補齊繁中聽力提示與防劇透回歸斷言。

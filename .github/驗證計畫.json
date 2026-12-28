@@ -2,44 +2,46 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/E-Learning",
-  "baseCommit": "6caede06f9a2c390b2f9ae3d1d770bac4dc5758d",
+  "baseCommit": "3c088effd7b58ce5a666028e47770f9c754c731b",
   "release": true,
   "securityReview": {
     "explicit": true,
-    "necessity": "本輪 P0+P1 發布保留正式依賴弱點阻擋與含開發依賴非阻擋報告，只檢查鎖檔及當次套件登錄資料，不執行產品全套測試。",
-    "user_quote": "同意本輪依賴弱點稽核",
-    "source": "2026-12-28 本對話 14:18 使用者對 P0+P1 發布前依賴弱點稽核之明確回覆；範圍為正式及含開發依賴。"
+    "necessity": "本輪 Round 2 發布保留正式依賴弱點阻擋與含開發依賴非阻擋報告，只檢查鎖檔及當次套件登錄資料，不執行產品全套測試。",
+    "user_quote": "授權",
+    "source": "2026-12-28 本對話 18:21 使用者對 Round 2 推送、PR、部署及本輪 CI 依賴弱點稽核之明確授權回覆。"
   },
   "documentation": [
-    "AGENTS.md",
-    "CUsersSamTempelearning-100-roundsR02_RECEIPT.md",
-    "REVISION_HISTORY.md",
-    "WAVE9_LOG.md"
+    "REVISION_HISTORY.md"
   ],
   "cases": [
     {
-      "id": "P0P1共用作答防劇透契約",
-      "reason": "驗證 ExerciseSession 於 recognize/listenSelect/passageQuiz 作答前隱藏翻譯例句與既有標籤契約。",
+      "id": "R2共用作答行為與靜態契約",
+      "reason": "以真實 jsdom 行為測試驗證 ExerciseSession 作答前隱藏 promptZh、作答後顯示與自訂題幹保留，並保留既有標籤契約。",
       "kind": "command",
       "command": [
         "node",
         "node_modules/vitest/vitest.mjs",
         "run",
-        "src/components/ExerciseSession.test.ts"
+        "src/components/ExerciseSession.test.ts",
+        "src/components/ExerciseSessionBehavior.test.tsx"
       ],
       "targets": [
-        "src/components/ExerciseSession.test.ts"
+        "src/components/ExerciseSession.test.ts",
+        "src/components/ExerciseSessionBehavior.test.tsx"
       ],
       "changes": [
         "src/components/ExerciseSession.tsx",
-        "src/components/ExerciseSession.test.ts"
+        "src/components/ExerciseSessionBehavior.test.tsx",
+        "src/i18n/messagesExercise.ts"
       ],
       "inputs": [
         "node_modules/vitest/vitest.mjs",
         "package.json",
         "src/components/ExerciseSession.test.ts",
         "src/components/ExerciseSession.tsx",
+        "src/components/ExerciseSessionBehavior.test.tsx",
         "src/i18n/messages.ts",
+        "src/i18n/messagesExercise.ts",
         "vite.config.ts"
       ],
       "expectedSeconds": 8,
@@ -47,8 +49,8 @@
       "reusePolicy": "success"
     },
     {
-      "id": "P0P1學科內頁與TOEIC在地化契約",
-      "reason": "驗證 ToeicToday 繁中在地化、ToeicSidebar 專題折疊與學科內頁呈現 CSS 契約。",
+      "id": "R2TOEIC側欄與練習在地化契約",
+      "reason": "驗證 ToeicSidebar 受控 details 與 ToeicPractice 字典化 i18n 鍵、學科內頁 CSS 契約與 EN 無 CJK 守衛。",
       "kind": "command",
       "command": [
         "node",
@@ -56,34 +58,31 @@
         "run",
         "src/components/學科內頁呈現契約.test.tsx",
         "src/i18n/toeicRender.test.tsx",
-        "src/i18n/enUiCjk.test.ts"
+        "src/i18n/enUiCjk.test.ts",
+        "src/components/languageAudioLessonConsumers.test.tsx"
       ],
       "targets": [
         "src/components/學科內頁呈現契約.test.tsx",
         "src/i18n/toeicRender.test.tsx",
-        "src/i18n/enUiCjk.test.ts"
+        "src/i18n/enUiCjk.test.ts",
+        "src/components/languageAudioLessonConsumers.test.tsx"
       ],
       "changes": [
-        "src/toeic/components/ToeicToday.tsx",
         "src/toeic/components/ToeicSidebar.tsx",
         "src/toeic/components/ToeicPractice.tsx",
-        "src/toeic/components/ToeicChunkLab.tsx",
         "src/i18n/messages.ts",
-        "src/學科內頁呈現.css",
-        "src/components/學科內頁呈現契約.test.tsx",
-        "src/i18n/toeicRender.test.tsx"
+        "src/學科內頁呈現.css"
       ],
       "inputs": [
         "node_modules/vitest/vitest.mjs",
         "package.json",
+        "src/components/languageAudioLessonConsumers.test.tsx",
         "src/components/學科內頁呈現契約.test.tsx",
         "src/i18n/enUiCjk.test.ts",
         "src/i18n/messages.ts",
         "src/i18n/toeicRender.test.tsx",
-        "src/toeic/components/ToeicChunkLab.tsx",
         "src/toeic/components/ToeicPractice.tsx",
         "src/toeic/components/ToeicSidebar.tsx",
-        "src/toeic/components/ToeicToday.tsx",
         "src/學科內頁呈現.css",
         "vite.config.ts"
       ],
@@ -92,45 +91,31 @@
       "reusePolicy": "success"
     },
     {
-      "id": "P0P1版面中繼資料與PWA契約",
-      "reason": "驗證 index.html 空白頁守衛、manifest 主題色、index.css 視覺版面閘門與 UpdateNotification。",
+      "id": "R2版面與更新提示契約",
+      "reason": "驗證 index.css 視覺版面閘門與 UpdateNotification 安全區定位更新。",
       "kind": "command",
       "command": [
         "node",
         "node_modules/vitest/vitest.mjs",
         "run",
-        "scripts/mobileBlankGuard.test.ts",
-        "src/engine/gates/manifestThemeColor.test.ts",
         "src/engine/gates/visualLayoutGate.test.ts",
         "src/components/UpdateNotification.test.ts"
       ],
       "targets": [
-        "scripts/mobileBlankGuard.test.ts",
-        "src/engine/gates/manifestThemeColor.test.ts",
         "src/engine/gates/visualLayoutGate.test.ts",
         "src/components/UpdateNotification.test.ts"
       ],
       "changes": [
-        "index.html",
-        "public/manifest.webmanifest",
         "src/index.css",
-        "src/components/UpdateNotification.tsx",
-        "src/main.tsx",
-        "src/math/components/MathFormula.tsx"
+        "src/components/UpdateNotification.tsx"
       ],
       "inputs": [
-        "index.html",
         "node_modules/vitest/vitest.mjs",
         "package.json",
-        "public/manifest.webmanifest",
-        "scripts/mobileBlankGuard.test.ts",
         "src/components/UpdateNotification.test.ts",
         "src/components/UpdateNotification.tsx",
-        "src/engine/gates/manifestThemeColor.test.ts",
         "src/engine/gates/visualLayoutGate.test.ts",
         "src/index.css",
-        "src/main.tsx",
-        "src/math/components/MathFormula.tsx",
         "vite.config.ts"
       ],
       "expectedSeconds": 8,
@@ -138,58 +123,50 @@
       "reusePolicy": "success"
     },
     {
-      "id": "P0P1受影響檔案程式風格",
-      "reason": "驗證本次修改之 TypeScript/TSX 原始檔通過 oxlint --deny-warnings。",
+      "id": "R2受影響檔案程式風格",
+      "reason": "驗證 Round 2 修改之 TypeScript/TSX 原始檔通過 oxlint --deny-warnings。",
       "kind": "command",
       "command": [
         "node",
         "node_modules/oxlint/bin/oxlint",
         "--deny-warnings",
         "src/components/ExerciseSession.tsx",
-        "src/toeic/components/ToeicChunkLab.tsx",
-        "src/toeic/components/ToeicToday.tsx",
-        "src/toeic/components/ToeicPractice.tsx",
-        "src/toeic/components/ToeicSidebar.tsx",
+        "src/components/ExerciseSessionBehavior.test.tsx",
         "src/components/UpdateNotification.tsx",
         "src/i18n/messages.ts",
-        "src/main.tsx",
-        "src/math/components/MathFormula.tsx"
+        "src/i18n/messagesExercise.ts",
+        "src/toeic/components/ToeicPractice.tsx",
+        "src/toeic/components/ToeicSidebar.tsx"
       ],
       "targets": [
         "src/components/ExerciseSession.tsx",
-        "src/toeic/components/ToeicChunkLab.tsx",
-        "src/toeic/components/ToeicToday.tsx",
-        "src/toeic/components/ToeicPractice.tsx",
-        "src/toeic/components/ToeicSidebar.tsx",
+        "src/components/ExerciseSessionBehavior.test.tsx",
         "src/components/UpdateNotification.tsx",
         "src/i18n/messages.ts",
-        "src/main.tsx",
-        "src/math/components/MathFormula.tsx"
+        "src/i18n/messagesExercise.ts",
+        "src/toeic/components/ToeicPractice.tsx",
+        "src/toeic/components/ToeicSidebar.tsx"
       ],
       "changes": [
         "src/components/ExerciseSession.tsx",
-        "src/toeic/components/ToeicChunkLab.tsx",
-        "src/toeic/components/ToeicToday.tsx",
-        "src/toeic/components/ToeicPractice.tsx",
-        "src/toeic/components/ToeicSidebar.tsx",
+        "src/components/ExerciseSessionBehavior.test.tsx",
         "src/components/UpdateNotification.tsx",
         "src/i18n/messages.ts",
-        "src/main.tsx",
-        "src/math/components/MathFormula.tsx"
+        "src/i18n/messagesExercise.ts",
+        "src/toeic/components/ToeicPractice.tsx",
+        "src/toeic/components/ToeicSidebar.tsx"
       ],
       "inputs": [
         ".oxlintrc.json",
         "node_modules/oxlint/bin/oxlint",
         "package.json",
         "src/components/ExerciseSession.tsx",
+        "src/components/ExerciseSessionBehavior.test.tsx",
         "src/components/UpdateNotification.tsx",
         "src/i18n/messages.ts",
-        "src/main.tsx",
-        "src/math/components/MathFormula.tsx",
-        "src/toeic/components/ToeicChunkLab.tsx",
+        "src/i18n/messagesExercise.ts",
         "src/toeic/components/ToeicPractice.tsx",
-        "src/toeic/components/ToeicSidebar.tsx",
-        "src/toeic/components/ToeicToday.tsx"
+        "src/toeic/components/ToeicSidebar.tsx"
       ],
       "expectedSeconds": 5,
       "timeoutSeconds": 60,
@@ -208,13 +185,13 @@
         "scripts/prepare-archify.mjs"
       ],
       "changes": [
-        "index.html",
-        ".github/workflows/deploy-pages.yml"
+        "src/index.css"
       ],
       "inputs": [
-        "package.json",
+        ".github/workflows/deploy-pages.yml",
+        "index.html",
         "package-lock.json",
-        "vite.config.ts",
+        "package.json",
         "public/archify/ai-pc-architecture.html",
         "public/archify/ai-pc.architecture.json",
         "public/archify/ai-server-architecture.html",
@@ -240,32 +217,32 @@
         "public/srs-review.html",
         "scripts/prepare-archify.mjs",
         "src/Hub.tsx",
-        "src/components/TodayView.tsx",
-        "src/i18n/messages.ts",
-        "src/首頁呈現.css",
-        "src/components/今日學習呈現.css",
-        "src/toeic/ToeicApp.tsx",
-        "src/math/MathApp.tsx",
         "src/calculus/CalculusApp.tsx",
-        "src/physics/PhysicsApp.tsx",
         "src/chemistry/ChemistryApp.tsx",
-        "src/cs/CsApp.tsx",
-        "src/chinese/ChineseApp.tsx",
-        "src/toeic/components/ToeicToday.tsx",
-        "src/chinese/components/ChineseToday.tsx",
-        "src/physics/components/PhysicsToday.tsx",
         "src/chemistry/components/ChemistryToday.tsx",
-        "src/學科內頁呈現.css",
-        "src/main.tsx",
-        "src/cs/components/CsPractice.tsx",
+        "src/chinese/ChineseApp.tsx",
+        "src/chinese/components/ChineseToday.tsx",
         "src/chinese/components/ToneListeningLab.tsx",
-        "src/cs/labs/VonNeumannArchitectureLab.tsx",
+        "src/components/TodayView.tsx",
+        "src/components/今日學習呈現.css",
+        "src/cs/CsApp.tsx",
+        "src/cs/components/CsPractice.tsx",
         "src/cs/labs/AiMatrixTransformerLab.tsx",
-        "src/cs/labs/PipelineHazardLab.tsx",
         "src/cs/labs/CacheMappingLab.tsx",
+        "src/cs/labs/PipelineHazardLab.tsx",
+        "src/cs/labs/VonNeumannArchitectureLab.tsx",
+        "src/i18n/messages.ts",
+        "src/index.css",
+        "src/main.tsx",
+        "src/math/MathApp.tsx",
+        "src/physics/PhysicsApp.tsx",
+        "src/physics/components/PhysicsToday.tsx",
+        "src/toeic/ToeicApp.tsx",
+        "src/toeic/components/ToeicToday.tsx",
+        "src/學科內頁呈現.css",
         "src/練習實驗室呈現.css",
-        "index.html",
-        ".github/workflows/deploy-pages.yml"
+        "src/首頁呈現.css",
+        "vite.config.ts"
       ],
       "environmentKeys": [
         "VITE_BASE_PATH",
@@ -277,7 +254,7 @@
       "reusePolicy": "never"
     },
     {
-      "id": "P0P1型別建置",
+      "id": "R2型別建置",
       "reason": "本輪練習及實驗室呈現修改正式產品；保留既有資產前置、型別、產品建置、離線快取與產物完整性門檻。明列建置依賴不是執行全套產品測試。",
       "kind": "command",
       "command": [
@@ -289,21 +266,14 @@
         "node_modules/typescript/bin/tsc"
       ],
       "changes": [
-        "index.html",
-        "public/manifest.webmanifest",
-        "src/components/ExerciseSession.test.ts",
         "src/components/ExerciseSession.tsx",
+        "src/components/ExerciseSessionBehavior.test.tsx",
         "src/components/UpdateNotification.tsx",
-        "src/components/學科內頁呈現契約.test.tsx",
         "src/i18n/messages.ts",
-        "src/i18n/toeicRender.test.tsx",
+        "src/i18n/messagesExercise.ts",
         "src/index.css",
-        "src/main.tsx",
-        "src/math/components/MathFormula.tsx",
-        "src/toeic/components/ToeicChunkLab.tsx",
         "src/toeic/components/ToeicPractice.tsx",
         "src/toeic/components/ToeicSidebar.tsx",
-        "src/toeic/components/ToeicToday.tsx",
         "src/學科內頁呈現.css"
       ],
       "inputs": [
@@ -566,6 +536,7 @@
         "src/components/ErrorBoundary.tsx",
         "src/components/ExerciseSession.test.ts",
         "src/components/ExerciseSession.tsx",
+        "src/components/ExerciseSessionBehavior.test.tsx",
         "src/components/HabitsBar.tsx",
         "src/components/HeroArt.tsx",
         "src/components/HubShortcutHelp.test.ts",
@@ -1213,21 +1184,14 @@
         "node_modules/vite/bin/vite.js"
       ],
       "changes": [
-        "index.html",
-        "public/manifest.webmanifest",
-        "src/components/ExerciseSession.test.ts",
         "src/components/ExerciseSession.tsx",
+        "src/components/ExerciseSessionBehavior.test.tsx",
         "src/components/UpdateNotification.tsx",
-        "src/components/學科內頁呈現契約.test.tsx",
         "src/i18n/messages.ts",
-        "src/i18n/toeicRender.test.tsx",
+        "src/i18n/messagesExercise.ts",
         "src/index.css",
-        "src/main.tsx",
-        "src/math/components/MathFormula.tsx",
-        "src/toeic/components/ToeicChunkLab.tsx",
         "src/toeic/components/ToeicPractice.tsx",
         "src/toeic/components/ToeicSidebar.tsx",
-        "src/toeic/components/ToeicToday.tsx",
         "src/學科內頁呈現.css"
       ],
       "inputs": [
@@ -1492,6 +1456,7 @@
         "src/components/ErrorBoundary.tsx",
         "src/components/ExerciseSession.test.ts",
         "src/components/ExerciseSession.tsx",
+        "src/components/ExerciseSessionBehavior.test.tsx",
         "src/components/HabitsBar.tsx",
         "src/components/HeroArt.tsx",
         "src/components/HubShortcutHelp.tsx",
@@ -1882,21 +1847,14 @@
         "scripts/generate-precache.mjs"
       ],
       "changes": [
-        "index.html",
-        "public/manifest.webmanifest",
-        "src/components/ExerciseSession.test.ts",
         "src/components/ExerciseSession.tsx",
+        "src/components/ExerciseSessionBehavior.test.tsx",
         "src/components/UpdateNotification.tsx",
-        "src/components/學科內頁呈現契約.test.tsx",
         "src/i18n/messages.ts",
-        "src/i18n/toeicRender.test.tsx",
+        "src/i18n/messagesExercise.ts",
         "src/index.css",
-        "src/main.tsx",
-        "src/math/components/MathFormula.tsx",
-        "src/toeic/components/ToeicChunkLab.tsx",
         "src/toeic/components/ToeicPractice.tsx",
         "src/toeic/components/ToeicSidebar.tsx",
-        "src/toeic/components/ToeicToday.tsx",
         "src/學科內頁呈現.css"
       ],
       "inputs": [
@@ -2161,6 +2119,7 @@
         "src/components/ErrorBoundary.tsx",
         "src/components/ExerciseSession.test.ts",
         "src/components/ExerciseSession.tsx",
+        "src/components/ExerciseSessionBehavior.test.tsx",
         "src/components/HabitsBar.tsx",
         "src/components/HeroArt.tsx",
         "src/components/HubShortcutHelp.tsx",
@@ -2551,21 +2510,14 @@
         "scripts/verify-dist.mjs"
       ],
       "changes": [
-        "index.html",
-        "public/manifest.webmanifest",
-        "src/components/ExerciseSession.test.ts",
         "src/components/ExerciseSession.tsx",
+        "src/components/ExerciseSessionBehavior.test.tsx",
         "src/components/UpdateNotification.tsx",
-        "src/components/學科內頁呈現契約.test.tsx",
         "src/i18n/messages.ts",
-        "src/i18n/toeicRender.test.tsx",
+        "src/i18n/messagesExercise.ts",
         "src/index.css",
-        "src/main.tsx",
-        "src/math/components/MathFormula.tsx",
-        "src/toeic/components/ToeicChunkLab.tsx",
         "src/toeic/components/ToeicPractice.tsx",
         "src/toeic/components/ToeicSidebar.tsx",
-        "src/toeic/components/ToeicToday.tsx",
         "src/學科內頁呈現.css"
       ],
       "inputs": [
@@ -2831,6 +2783,7 @@
         "src/components/ErrorBoundary.tsx",
         "src/components/ExerciseSession.test.ts",
         "src/components/ExerciseSession.tsx",
+        "src/components/ExerciseSessionBehavior.test.tsx",
         "src/components/HabitsBar.tsx",
         "src/components/HeroArt.tsx",
         "src/components/HubShortcutHelp.tsx",
