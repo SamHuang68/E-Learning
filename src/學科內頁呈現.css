@@ -15,7 +15,14 @@
 .learning-course .topbar { align-items: flex-start; }
 .learning-course .topbar h1 { line-height: 1.35; }
 .learning-course .eyebrow { letter-spacing: 0.08em; }
-.learning-course .locale-toggle button,
+.learning-course .locale-toggle {
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+}
+.learning-course .locale-toggle button {
+  min-width: min(var(--touch-min), 100%);
+  white-space: nowrap;
+}
 .learning-course.toeic-shell .sidebar .pill-btn {
   min-width: min(var(--touch-min), 100%);
   max-width: 100%;
@@ -40,6 +47,33 @@
 .learning-course .sidebar nav button.active {
   background: var(--surface-soft);
   box-shadow: inset 3px 0 var(--course-accent);
+}
+.learning-course.toeic-shell .sidebar .toeic-nav-group {
+  margin-top: 0.35rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.35rem;
+}
+.learning-course.toeic-shell .sidebar .toeic-nav-group > summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0.35rem 0.6rem;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+  list-style: none;
+}
+.learning-course.toeic-shell .sidebar .toeic-nav-group > summary:hover {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+.learning-course.toeic-shell .sidebar .toeic-nav-group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
 }
 .learning-course :is(button, select, input, a):focus-visible {
   outline: 3px solid var(--course-accent);
@@ -238,7 +272,7 @@
 @media (max-width: 860px) {
   .learning-course .sidebar-chrome-row { display: flex; flex-wrap: wrap; align-items: center; }
   .learning-course .sidebar-chrome-row .hub-back { min-width: 0; flex: 1 1 140px; white-space: normal; }
-  .learning-course .sidebar-chrome-row .locale-toggle { width: auto; flex: 0 1 auto; }
+  .learning-course .sidebar-chrome-row .locale-toggle { width: auto; flex: 0 0 auto; }
   .learning-course .topbar { position: relative; flex-wrap: wrap; padding-right: 0; }
   .learning-course .topbar > div:first-child { width: 100%; box-sizing: border-box; }
   .learning-course .alignment-note span { display: block; overflow: visible; }

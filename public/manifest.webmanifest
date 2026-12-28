@@ -1,7 +1,7 @@
 {
-  "name": "E-Learning Hub 六軌學習平台",
+  "name": "E-Learning Hub 八軌學習平台",
   "short_name": "E-Learning",
-  "description": "日語、多益、數學、微積分、物理與化學的離線優先互動學習平台",
+  "description": "日語、多益、華語、數學、微積分、物理、化學與計算機概論的離線優先互動學習平台",
   "display": "standalone",
   "start_url": ".",
   "scope": ".",

@@ -85,7 +85,7 @@ describe('TOEIC 實際頁面語言', () => {
     ])
     selectLocale('zh-Hant')
     html.push(renderToStaticMarkup(createElement(ToeicBuilder)))
-    // 四證書與 24 單元內容不變；學科呈現契約核准任務前移與支援容器，保留完整 HTML 基準。
-    expect(createHash('sha256').update(html.join('\n')).digest('hex')).toBe('5991c1614fdd7aa2973d4cfa6b5d430d065771f61f2508ea2591ab40ad5e9842')
+    // 四證書與 24 單元內容不變；核准 P0/P1 繁中在地化與側欄專題折疊分組，保留完整 HTML 基準。
+    expect(createHash('sha256').update(html.join('\n')).digest('hex')).toBe('6458b58ff77dc477d1dec34e7df4a1b8a8e4cea8ee7390160d8101f18630e013')
   })
 })

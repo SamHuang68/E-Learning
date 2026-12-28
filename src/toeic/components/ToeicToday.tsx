@@ -74,7 +74,7 @@ export function ToeicToday({
               {t('todayView.start')}
             </button>
             <span>
-              Vocab {unit.words} · Listening {unit.listening} · Grammar 1
+              {t('toeicToday.meta', { words: unit.words, listening: unit.listening })}
             </span>
           </div>
         </div>
@@ -92,62 +92,60 @@ export function ToeicToday({
         >
           <div>
             <strong>{overall}%</strong>
-            <small>Unit</small>
+            <small>{t('todayView.unitProgress')}</small>
           </div>
         </div>
       </section>
 
       <div className="section-heading">
         <div>
-          <p className="eyebrow">TODAY&apos;S PLAN</p>
+          <p className="eyebrow">{t('toeicToday.planEyebrow')}</p>
           <h2>{t('todayView.planTitle')}</h2>
         </div>
-        <span>Vocab → Listening → Grammar</span>
+        <span>{t('toeicToday.planMeta')}</span>
       </div>
 
       <div className="task-grid">
         <button type="button" onClick={onStartVocab}>
           <i>V</i>
-          <span>TASK 01</span>
+          <span>{t('toeicToday.task01')}</span>
           <h3>{locale === 'en' ? unit.titleEn : unit.title}</h3>
           <p>
-            {progress.vocabDone}/{unit.words} words
+            {t('toeicToday.vocabWords', { done: progress.vocabDone, total: unit.words })}
           </p>
-          <b>Go →</b>
+          <b>{t('todayView.go')}</b>
         </button>
         <button type="button" onClick={onStartListening}>
           <i>♪</i>
-          <span>TASK 02</span>
-          <h3>Listening</h3>
+          <span>{t('toeicToday.task02')}</span>
+          <h3>{t('en.nav.listening')}</h3>
           <p>
-            {progress.listeningDone}/{unit.listening} items
+            {t('toeicToday.listeningItems', { done: progress.listeningDone, total: unit.listening })}
           </p>
-          <b>Go →</b>
+          <b>{t('todayView.go')}</b>
         </button>
         <button type="button" onClick={onStartGrammar}>
           <i>G</i>
-          <span>TASK 03</span>
-          <h3>Polite / diplomatic｜{unit.grammar}</h3>
+          <span>{t('toeicToday.task03')}</span>
+          <h3>{t('toeicToday.grammarTitle', { grammar: unit.grammar })}</h3>
           <p>
             {progress.grammarStarted
-              ? 'In progress · register, scenario, and polite choices'
-              : 'Not started · choose polite forms by scenario'}
+              ? t('toeicToday.grammarIn')
+              : t('toeicToday.grammarNew')}
           </p>
-          <b>Go →</b>
+          <b>{t('todayView.go')}</b>
         </button>
       </div>
 
       <div className="course-support-grid">
         <div className="daily-review">
           <div>
-            <p className="eyebrow">SRS · TODAY</p>
+            <p className="eyebrow">{t('toeicToday.srsEyebrow')}</p>
             <h2>
-              {streak}-day streak · {dailyDone}/{dailyGoal} cards
+              {t('todayView.streak', { streak, done: dailyDone, goal: dailyGoal })}
             </h2>
             <span>
-              Today candidate queue: {dueCount} cards. Practice matches the current
-              unit, then saves spacing, daily goal progress, and achievements when
-              the session is completed.
+              {t('todayView.due', { count: dueCount })}
             </span>
           </div>
           <div className="daily-review-actions">
@@ -175,7 +173,7 @@ export function ToeicToday({
         {cert.id === 'orange' && (
           <div className="daily-review">
             <div>
-              <p className="eyebrow">FOUNDATION</p>
+              <p className="eyebrow">{t('toeicToday.foundationEyebrow')}</p>
               <h2>{t('en.foundationTitle')}</h2>
               <span>{t('en.foundationBody')}</span>
             </div>
@@ -193,38 +191,38 @@ export function ToeicToday({
       <div className="result-panel">
         <div>
           <strong>{overall}%</strong>
-          <span>Unit {unit.id}</span>
+          <span>{t('todayView.complete', { id: unit.id })}</span>
         </div>
         <ul>
           <li>
-            Vocab: {progress.vocabDone}/{unit.words}
+            {t('todayView.vocabMastery', { done: progress.vocabDone, total: unit.words })}
           </li>
           <li>
-            Listening: {progress.listeningDone}/{unit.listening}
+            {t('toeicToday.listeningMastery', { done: progress.listeningDone, total: unit.listening })}
           </li>
           <li>
-            Polite patterns:{' '}
-            {progress.grammarStarted ? 'In progress' : 'Pending'}
+            {t('toeicToday.grammarLabel')}
+            {progress.grammarStarted ? t('todayView.inProgress') : t('todayView.notStarted')}
           </li>
         </ul>
         <p>{displayCert.audience}</p>
         <button type="button" className="text-link" onClick={onOpenBuilder}>
-          Open lesson builder →
+          {t('todayView.builder')}
         </button>
         {onStartPlacement && (
           <button type="button" className="text-link" onClick={onStartPlacement}>
-            Retake placement →
+            {t('todayView.placement')}
           </button>
         )}
       </div>
 
       <button type="button" className="unit-test-card" onClick={onStartMock}>
-        <span>FINAL CHECKPOINT</span>
+        <span>{t('toeicToday.checkpointEyebrow')}</span>
         <div>
-          <strong>Unit mock · 15 questions</strong>
-          <small>Vocab, listening, and polite pattern mixed review</small>
+          <strong>{t('todayView.mockTitle')}</strong>
+          <small>{t('toeicToday.mockMeta')}</small>
         </div>
-        <b>Start mock →</b>
+        <b>{t('todayView.startTest')}</b>
       </button>
 
       <div className="unit-map">

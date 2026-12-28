@@ -90,11 +90,25 @@ export function ToeicSidebar({
   const isJa = supportLang === 'ja'
   const displayCert = localizeToeicCertificate(cert, locale)
 
-  const items: { id: ToeicNavId; icon: string; label: string; badge?: string }[] = [
+  const coreItems: { id: ToeicNavId; icon: string; label: string; badge?: string }[] = [
     { id: 'today', icon: '★', label: isJa ? '今日学習' : t('en.nav.today') },
+    { id: 'vocab', icon: 'V', label: isJa ? '単語練習' : t('en.nav.vocab') },
+    { id: 'listening', icon: '♪', label: isJa ? 'リスニング' : t('en.nav.listening') },
+    { id: 'grammar', icon: 'G', label: isJa ? '文法クラス' : t('en.nav.grammar') },
+    { id: 'phonics', icon: 'Aa', label: isJa ? '発音基礎' : t('en.nav.phonics') },
+    { id: 'mock', icon: 'M', label: isJa ? '模擬試験' : t('en.nav.mock') },
+    { id: 'placement', icon: 'L', label: isJa ? 'レベル判定' : t('en.nav.placement') },
+    { id: 'errors', icon: '📕', label: isJa ? '誤答ノート' : t('en.nav.errors'), badge: errorCount > 0 ? `${errorCount}` : undefined },
+    { id: 'story', icon: '📖', label: isJa ? 'ストーリー復習' : t('en.nav.story') },
+    { id: 'scenario', icon: '◇', label: isJa ? 'シチュエーション' : t('en.nav.scenario') },
+    { id: 'speaking', icon: '◉', label: isJa ? 'シャドーイング' : t('en.nav.speaking') },
     { id: 'synthesis', icon: 'Σ', label: isJa ? '英語の整理シリーズ' : t('en.nav.synthesis') },
     { id: 'chunks', icon: '⚡', label: isJa ? 'ビジネスチャンク' : t('en.nav.chunks') },
     { id: 'signals', icon: '🎯', label: isJa ? '3秒解答シグナル' : t('en.nav.signals') },
+    { id: 'builder', icon: '✎', label: isJa ? 'コースビルダー' : t('en.nav.builder') },
+  ]
+
+  const topicItems: { id: ToeicNavId; icon: string; label: string; badge?: string }[] = [
     { id: 'double-passage', icon: '📑', label: isJa ? '複数文書読解' : t('en.nav.double') },
     { id: 'charts', icon: '📊', label: isJa ? '図表読解ラボ' : t('en.nav.charts') },
     { id: 'negotiation', icon: '🤝', label: isJa ? '交渉・スモールトーク' : t('en.nav.negotiation') },
@@ -130,18 +144,12 @@ export function ToeicSidebar({
     { id: 'antitrust-hhi', icon: '📊', label: isJa ? 'HHI独禁審査・企業結合' : t('en.nav.hhi') },
     { id: 'business-interruption', icon: '🏭', label: isJa ? '休業損害保険・BII理賠' : t('en.nav.bii') },
     { id: 'letter-of-credit', icon: '📜', label: isJa ? '信用状（L/C）・ディスクレ' : t('en.nav.lc') },
-    { id: 'errors', icon: '📕', label: isJa ? '誤答ノート' : t('en.nav.errors'), badge: errorCount > 0 ? `${errorCount}` : undefined },
-    { id: 'story', icon: '📖', label: isJa ? 'ストーリー復習' : t('en.nav.story') },
-    { id: 'phonics', icon: 'Aa', label: isJa ? '発音基礎' : t('en.nav.phonics') },
-    { id: 'builder', icon: '✎', label: isJa ? 'コースビルダー' : t('en.nav.builder') },
-    { id: 'vocab', icon: 'V', label: isJa ? '単語練習' : t('en.nav.vocab') },
-    { id: 'listening', icon: '♪', label: isJa ? 'リスニング' : t('en.nav.listening') },
-    { id: 'grammar', icon: 'G', label: isJa ? '文法クラス' : t('en.nav.grammar') },
-    { id: 'placement', icon: 'L', label: isJa ? 'レベル判定' : t('en.nav.placement') },
-    { id: 'mock', icon: 'M', label: isJa ? '模擬試験' : t('en.nav.mock') },
-    { id: 'scenario', icon: '◇', label: isJa ? 'シチュエーション' : t('en.nav.scenario') },
-    { id: 'speaking', icon: '◉', label: isJa ? 'シャドーイング' : t('en.nav.speaking') },
   ]
+
+  const isTopicActive = topicItems.some((item) => item.id === nav)
+  const topicsGroupLabel = isJa
+    ? `ビジネス・法務トピック（${topicItems.length}）`
+    : t('toeicNav.topicsGroup', { count: topicItems.length })
 
   return (
     <aside className="sidebar">
@@ -191,7 +199,7 @@ export function ToeicSidebar({
       </div>
 
       <nav aria-label="TOEIC menu">
-        {items.map((item) => (
+        {coreItems.map((item) => (
           <button
             key={item.id}
             type="button"
@@ -203,6 +211,23 @@ export function ToeicSidebar({
             {item.label}
           </button>
         ))}
+        <details className="toeic-nav-group" open={isTopicActive || undefined}>
+          <summary>{topicsGroupLabel}</summary>
+          <div className="toeic-nav-group-list">
+            {topicItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={nav === item.id ? 'active' : ''}
+                aria-current={nav === item.id ? 'page' : undefined}
+                onClick={() => onNav(item.id)}
+              >
+                <span aria-hidden="true">{item.icon}</span>
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </details>
       </nav>
 
       <div className="course-summary">

@@ -98,11 +98,11 @@ describe('多益內頁呈現契約', () => {
     expect(host.querySelector('.progress-ring strong')?.textContent).toBe('0%')
     expect(host.querySelector('.result-panel strong')?.textContent).toBe('0%')
     expect(host.querySelector('.unit-banner h2')?.textContent).toBe(props.unit.titleEn)
-    expect(host.querySelector('.banner-actions span')?.textContent).toBe(`Vocab ${props.unit.words} · Listening ${props.unit.listening} · Grammar 1`)
+    expect(host.querySelector('.banner-actions span')?.textContent).toBe(`單字 ${props.unit.words} · 聽力 ${props.unit.listening} · 文法 1`)
     const tasks = host.querySelectorAll('.task-grid button')
-    expect(tasks[0].querySelector('p')?.textContent).toBe(`0/${props.unit.words} words`)
-    expect(tasks[1].querySelector('p')?.textContent).toBe(`0/${props.unit.listening} items`)
-    expect(tasks[2].querySelector('p')?.textContent).toBe('Not started · choose polite forms by scenario')
+    expect(tasks[0].querySelector('p')?.textContent).toBe(`0/${props.unit.words} 字`)
+    expect(tasks[1].querySelector('p')?.textContent).toBe(`0/${props.unit.listening} 題`)
+    expect(tasks[2].querySelector('p')?.textContent).toBe('尚未開始・依商務情境選擇得體說法')
     await click(button(translate('zh-Hant', 'todayView.start'), host.querySelector('.unit-banner')!))
     expect(speakEnglish).toHaveBeenCalledExactlyOnceWith(props.unit.titleEn)
     expect(props.onStartVocab).toHaveBeenCalledTimes(1)
@@ -118,11 +118,11 @@ describe('多益內頁呈現契約', () => {
     // 真實橘證書首單元為六個詞彙、三題聽力；既有加權方式得到 41%。
     expect(host.querySelector('.progress-ring strong')?.textContent).toBe('41%')
     expect(host.querySelector('.result-panel strong')?.textContent).toBe('41%')
-    expect(host.querySelector('.result-panel')?.textContent).toContain('Vocab: 3/6')
-    expect(host.querySelector('.result-panel')?.textContent).toContain('Listening: 1/3')
-    expect(host.querySelector('.task-grid button:last-child p')?.textContent).toBe('In progress · register, scenario, and polite choices')
-    expect(host.textContent).toContain('7-day streak · 2/10 cards')
-    expect(host.textContent).toContain('Today candidate queue: 4 cards.')
+    expect(host.querySelector('.result-panel')?.textContent).toContain('單字熟練：3/6')
+    expect(host.querySelector('.result-panel')?.textContent).toContain('聽力作答：1/3')
+    expect(host.querySelector('.task-grid button:last-child p')?.textContent).toBe('進行中・練習語域、情境與商務禮貌說法')
+    expect(host.textContent).toContain('7 日連續 · 2/10 張')
+    expect(host.textContent).toContain('今日候選佇列 4 張')
     const review = button(translate('zh-Hant', 'todayView.review'))
     expect(review.disabled).toBe(false)
     await click(review)
@@ -136,7 +136,7 @@ describe('多益內頁呈現契約', () => {
     const tasks = [...grid.querySelectorAll<HTMLButtonElement>('button')]
     expect(tasks).toHaveLength(3)
     expect(tasks.map((item) => item.querySelector('h3')?.textContent)).toEqual([
-      props.unit.title, 'Listening', `Polite / diplomatic｜${props.unit.grammar}`,
+      props.unit.title, '聽力練習', `商務禮貌／語域｜${props.unit.grammar}`,
     ])
     for (const [index, callback] of [props.onStartVocab, props.onStartListening, props.onStartGrammar].entries()) {
       await click(tasks[index])
@@ -191,8 +191,8 @@ describe('多益內頁呈現契約', () => {
     expect(units[0].classList.contains('active')).toBe(true)
     await click(units[1])
     expect(props.onSelectUnit).toHaveBeenCalledExactlyOnceWith(props.cert.units[1].id)
-    await click(button('Open lesson builder →'))
-    await click(button('Retake placement →'))
+    await click(button(translate('en', 'todayView.builder')))
+    await click(button(translate('en', 'todayView.placement')))
     await click(host.querySelector<HTMLButtonElement>('.unit-test-card')!)
     expect(props.onOpenBuilder).toHaveBeenCalledTimes(1)
     expect(props.onStartPlacement).toHaveBeenCalledTimes(1)

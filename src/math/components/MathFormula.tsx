@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react'
 import katex from 'katex'
+import 'katex/dist/katex.min.css'
 
 export type MathFormulaProps = {
   /** LaTeX 數學算式或包含 $...$ / $$...$$ 的混和文字 */

@@ -38,7 +38,7 @@ jobs:
       - name: 設定 Python
         uses: actions/setup-python@v6
         with:
-          python-version: '3.12.10'
+          python-version: '3.12'
 
       - name: 讀取必要環境
         id: prepare

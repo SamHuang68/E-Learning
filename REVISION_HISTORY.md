@@ -1,5 +1,15 @@
 # Revision history
 
+## 2026-12-28｜線上評估更新 P0+P1｜答題防劇透、TOEIC 導覽分組與中繼資料同步
+
+- 修正 `ExerciseSession` 於 `recognize`、`listenSelect`、`passageQuiz` 三類選意題型在作答前即顯示翻譯例句 `promptZh` 的劇透問題，改為作答後才顯示回饋例句，並補齊繁中聽力提示與防劇透回歸斷言。
+- 修正 `#toeic` 商務語塊步驟 2 錯字（「看著英文算式」→「看著英文例句」），並將 `ToeicToday`、`ToeicPractice` 繁中模式殘留英文全面改接既有與補齊之 `i18n` 鍵；同步更新 `學科內頁呈現契約.test.tsx` 與 `toeicRender.test.tsx` 核准基準。
+- 改善版面與可及性：語言切換鈕於中寬度維持單行水平膠囊（EN 模式改為對稱 `ZH | EN`）、SW 更新提示條移至底部置中避免遮擋右上按鈕、390 像素手機頂部無障礙列融入暖米底色、提高 `#privacy` 主標題對比度。
+- 對齊正式網域與品牌規範：`index.html` 的 OG／JSON-LD URL 更新為 `https://learn.samhuang68.org/` 並統一「臺灣華語」用字；`public/manifest.webmanifest` 更新為八軌學習平台；移除頁尾、隱私頁與 JSON-LD 的個人姓名署名（保留 MIT 授權與開源庫連結）。
+- `#toeic` 側欄將 15 項核心練習／複習工具置頂，35 項商務與法遵專題收合於原生無障礙 `<details>` 群組（保留全部 50 項入口）；`katex/dist/katex.min.css` 自首頁啟動檔移入懶載入的 `MathFormula` 元件，並保留既有 `audio/` 與 `archify/` 離線預快取契約。
+- 同步更新 `AGENTS.md` 至八軌路由與現行測試路徑，並依使用者授權移除根目錄三份歷史／殘留雜檔（`WAVE9_LOG.md`、異常檔名 `R02_RECEIPT.md`、`語音診斷-2026-10-10T16-29-52-069Z.json`）。
+- 局部驗證：9 檔 `oxlint --deny-warnings` 通過（0 errors / 0 warnings）、5 組受影響契約測試 56 項通過、`npm run build` 與 `npm run verify:dist` 通過（`buildId: 6467a74fffb520f3`，305 檔）；本機 `http://localhost:5173/` 實機瀏覽器於 1280×800、720×800、390×844 驗證 5 項檢查全數通過、0 console errors。未執行產品全套測試；此條為推送前紀錄。
+
 ## 2026-10-15｜練習實驗室呈現.1｜共用題卡與操作面板
 
 - 延續首頁與學科內頁的暖白、深綠、圓角及字型；改善日語、多益、數學、物理、化學、計概、華語及微積分的受影響練習／實驗室容器，不變更題庫、評分、儲存、語音或模擬計算。

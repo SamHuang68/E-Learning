@@ -250,7 +250,7 @@ export const ToeicChunkLab: React.FC<Props> = ({ onBack, onOpenStoryReview, inst
             >
               <span className="step-num">2</span>
               <span className="step-title">{copy('看著貼聲跟', '文を見ながら復唱', 'Shadow with the text')}</span>
-              <span className="step-description">{copy('看著英文算式，盡量貼著聲音節奏跟讀。', '英文を見ながら、音声のリズムに合わせて復唱します。', 'Follow the text and match the recording’s rhythm as closely as possible.')}</span>
+              <span className="step-description">{copy('看著英文例句，盡量貼著聲音節奏跟讀。', '英文を見ながら、音声のリズムに合わせて復唱します。', 'Follow the text and match the recording’s rhythm as closely as possible.')}</span>
             </button>
             <button
               type="button"
