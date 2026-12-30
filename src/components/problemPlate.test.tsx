@@ -21,6 +21,98 @@ import { enMockQuestions } from '../data/mock/en'
 import { jaMockQuestions } from '../data/mock/ja'
 import { sessionFromUnitPractice } from '../engine/exercises'
 
+// 獨立依題幹計算。以科目和題號索引，避免調整章節順序後錯配。
+function gcd(a: number, b: number): number { return b ? gcd(b, a%b) : a }
+function round(x: number, places: number) { return Number(x.toFixed(places)) }
+const expectedValues: Record<string, number> = {
+  'math:g1-1-2': 4+5,
+  'math:g1-2-2': 25+7,
+  'math:g1-2-3': 30+20,
+  'math:g2-1-1': 83-47,
+  'math:g2-1-2': 52+39,
+  'math:g2-1-3': Math.floor(245/100),
+  'math:g2-2-2': 8*6,
+  'math:g2-3-1': 100+28,
+  'math:g3-1-2': 5*3+2,
+  'math:g3-3-1': 8*5,
+  'math:g3-3-2': 2*(6+4),
+  'math:g3-3-3': 5**2,
+  'math:g4-1-2': 2*6/3,
+  'math:g4-2-1': 5.2-2.85,
+  'math:g4-3-1': 180-65-45,
+  'math:g5-1-1': gcd(24,36),
+  'math:g5-1-2': 12*18/gcd(12,18),
+  'math:g5-3-1': 20*15*10,
+  'math:g5-3-2': 3**3,
+  'math:g5-3-3': 2*(2*3+2*4+3*4),
+  'math:g6-1-3': 1.5/0.5,
+  'math:g6-2-1': 7*12/4,
+  'math:g6-2-3': 6/3,
+  'math:g6-3-1': 3.14*10**2,
+  'math:g6-3-2': 2*3.14*5,
+  'math:g6-3-3': 3.14*10**2/4,
+  'math:g7-1-2': Math.abs(-7),
+  'math:g7-1-3': -3-5,
+  'math:g7-2-1': (7+15)/(6-4),
+  'math:g7-2-2': (100-20)/4,
+  'math:g7-2-3': (7-3)*2,
+  'math:g8-1-1': (103+97)*(103-97),
+  'math:g8-2-1': Math.hypot(5,12),
+  'math:g8-2-3': Math.sqrt(100-36),
+  'math:g9-1-1': 20*(3/2)**2,
+  'math:g9-1-3': 9*2/3,
+  'math:g9-2-1': 80/2,
+  'math:g10-1-1': 2*Math.sqrt(9),
+  'math:g10-2-1': [2,-5,3,-4,7].reduce((v,c)=>2*v+c,0),
+  'math:g10-3-1': Math.log2(24*6/9),
+  'math:g10-3-2': Math.log2(8)/Math.log2(4),
+  'math:g10-3-3': Math.log2(8**2),
+  'math:g11-1-1': Math.sqrt(25+64-2*5*8*0.5),
+  'math:g11-1-2': 6/(2*Math.sin(Math.PI/6)),
+  'math:g11-2-1': (3*2-2*3)/4,
+  'math:g11-3-3': 0.2/0.4,
+  'math:g12-1-1': 4/(1-0.5),
+  'math:g12-2-1': 3*2**2-3,
+  'math:g12-3-1': 3**3-3**2+3,
+  'math:g12-3-2': -2*1,
+  'math:g12-3-3': (4+2)*2/2,
+  'math:elem-m-2': 5/6*3/10,
+  'math:elem-m-3': 3.14*20**2,
+  'math:elem-m-4': 15*24/60,
+  'math:elem-m-6': 5*4*3,
+  'math:cap-m-4': 12*2/3,
+  'math:cap-m-5': 13-3**2,
+  'math:cap-m-7': 8*(3/2)**2,
+  'math:gsat-m-2': 2*6*Math.sin(Math.PI/6),
+  'math:gsat-m-3': 1*2-2+2*2,
+  'math:gsat-m-4': (12+Math.sqrt(144-108))/6,
+  'math:gsat-m-5': 6/(1-1/3),
+  'chemistry:g7_u1_q1': 20/(20+80)*100,
+  'chemistry:g8_u4_q1': 36/18,
+  'chemistry:g8_u4_q4': 0.5*22.4,
+  'chemistry:g8_u4_q7': 2.7/27*133.5,
+  'chemistry:g8_u4_q9': Number((11.2/44*6.02e23).toPrecision(3)),
+  'chemistry:g10_u1_q3': 7/3*48/2,
+  'chemistry:g10_u2_q3': (11-10.8)*100,
+  'chemistry:g10_u3_q3': (5.4/18*2)/(4.6/46),
+  'chemistry:g10_u4_q2': 2*50/250,
+  'chemistry:g10_u5_q3': round(14+Math.log10((0.03-0.01)/0.4),1),
+  'chemistry:g11_u7_q2': 16*2**2,
+  'chemistry:g11_u8_q1': 3.6*1.86/(0.372*0.1),
+  'chemistry:g11_u9_q3': round(4*1.28/Math.SQRT2,2),
+  'chemistry:g11_u10_q2': 800*0.5**(60/15),
+  'chemistry:g11_u11_q2': 2*Math.sqrt(0.25)/(1+2*Math.sqrt(0.25)),
+  'chemistry:g12_u12_q1': -Math.log10(Math.sqrt(0.1*1e-5)),
+  'chemistry:g12_u13_q1': 4.74+Math.log10(0.01/(0.02-0.01)),
+  'chemistry:g12_u13_q3': 0.1*20/0.1,
+  'chemistry:g12_u14_q1': Math.cbrt(4e-12/4),
+  'chemistry:g12_u15_q1': 0.34-(-0.76),
+  'chemistry:g12_u16_q1': round(9.65*1000/96500/2*63.5,2),
+  'chemistry:gsat_q2': 13/65*22.4,
+  'chemistry:ast_q2': 9.3+Math.log10(0.005/(0.01-0.005)),
+  'physics:g10_u5_q1': 4e9*(3e8)**2,
+}
+
 describe('專屬題圖與題庫對照', () => {
   it('逐題核對題號、圖解與作答資料', () => {
     const keys = new Set<string>()
@@ -35,6 +127,9 @@ describe('專屬題圖與題庫對照', () => {
         const code = subject + ':' + q.id
         expect(keys.has(code), code).toBe(false)
         keys.add(code)
+        if (Object.hasOwn(expectedValues, code)) {
+          expect(Number(q.answer), code).toBeCloseTo(expectedValues[code], 9)
+        }
         const html = renderToStaticMarkup(<SolutionFigure q={q} subject={subject} />)
         expect(html.includes('data-plate="'+code+'"'), code).toBe(Object.hasOwn(plates, code))
         expect(html, code).not.toMatch(/(?:^|[>"])NaN[<"]|>undefined<|>Infinity</)
@@ -44,6 +139,7 @@ describe('專屬題圖與題庫對照', () => {
         }
       }
     }
+    for (const code of Object.keys(expectedValues)) expect(keys.has(code), code).toBe(true)
     for (const q of CALCULUS_PROBLEMS) {
       keys.add('calc:'+q.id)
       if (q.options) expect(q.options[q.correctIndex!]).toBeTruthy()

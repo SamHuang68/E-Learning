@@ -151,9 +151,9 @@ export class MathParser {
         ident += this.next()
       }
 
-      if (['sin', 'cos', 'tan', 'exp', 'ln', 'log', 'sqrt'].includes(ident.toLowerCase())) {
+      if (['sin', 'cos', 'tan', 'asin', 'exp', 'ln', 'log', 'sqrt'].includes(ident.toLowerCase())) {
         const raw = ident.toLowerCase()
-        const funcName = (raw === 'log' ? 'ln' : raw) as 'sin' | 'cos' | 'tan' | 'exp' | 'ln' | 'sqrt'
+        const funcName = (raw === 'log' ? 'ln' : raw) as 'sin' | 'cos' | 'tan' | 'asin' | 'exp' | 'ln' | 'sqrt'
         if (this.peek() === '(') {
           this.next()
           const arg = this.parseExpression()

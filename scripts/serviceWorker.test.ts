@@ -57,9 +57,10 @@ function createWorker(options: Options = {}) {
       operations.push('delete:' + name)
       return stores.delete(name)
     }),
-    match: vi.fn(async (input: Input) => {
+    match: vi.fn(async (input: Input, options?: { cacheName?: string }) => {
       if (options.failRead) throw new Error('Storage unavailable')
-      for (const entries of stores.values()) {
+      for (const [name, entries] of stores) {
+        if (options?.cacheName && name !== options.cacheName) continue
         const response = entries.get(key(input))
         if (response) return response.clone()
       }
@@ -242,12 +243,22 @@ describe('service worker storage resilience', () => {
     expect(worker.self.skipWaiting).toHaveBeenCalledOnce()
   })
 
+  it('隔離尚未啟用的快取及其他版本的同名資源', async () => {
+    const worker = createWorker({ network: () => { throw new TypeError('Offline') } })
+    const url = './assets/main.js'
+    worker.stores.get(previousCache)!.set(worker.key(url), new Response('old'))
+    worker.stores.set(currentCache, new Map([[worker.key(url), new Response('active')]]))
+    expect(await (await worker.request(url, 'cors'))?.text()).toBe('active')
+    expect((await worker.request('./missing.js', 'cors'))?.type).toBe('error')
+  })
+
   it.each([false, true])('retains navigation offline fallback (exact cached page: %s)', async (exact) => {
     const worker = createWorker({ network: () => { throw new TypeError('Offline') } })
     const url = './?saved=lesson'
-    if (exact) worker.stores.get(previousCache)!.set(worker.key(url), new Response('saved page'))
+    worker.stores.set(currentCache, new Map([[worker.key('./index.html'), new Response('active offline shell')]]))
+    if (exact) worker.stores.get(currentCache)!.set(worker.key(url), new Response('saved page'))
     const response = await worker.request(url, 'navigate')
-    expect(await response?.text()).toBe(exact ? 'saved page' : 'previous offline shell')
+    expect(await response?.text()).toBe(exact ? 'saved page' : 'active offline shell')
   })
 
   it.each([true, false])('replays redirected HTML as a usable offline navigation (exact page: %s)', async (exact) => {

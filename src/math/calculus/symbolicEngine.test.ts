@@ -16,6 +16,45 @@ function evalAt(expr: string, x: number): number {
   return compileASTToFunction(parseMathExpression(expr))(x)
 }
 
+it('題庫預設函數皆能帶入，積分、乘積及隱函數題符合獨立推導', async () => {
+  const { CALCULUS_PROBLEMS } = await import('./data/calculusProblems')
+  for (const problem of CALCULUS_PROBLEMS) {
+    const ast = parseMathExpression(problem.defaultExpr)
+    validateSymbols(ast)
+    const x = 0.4
+    const f = compileASTToFunction(ast)
+    expect(Number.isFinite(f(x)), problem.id).toBe(true)
+    const { sin, cos, exp, log, tan, sqrt } = Math
+    const slopes: Record<string, number> = {
+      'x * sin(x)': sin(x)+x*cos(x), 'x * exp(x)': (1+x)*exp(x),
+      'sin(x) * cos(x)': cos(2*x), 'x^2 * ln(x)': x*(2*log(x)+1),
+      'exp(x) * sin(x)': exp(x)*(sin(x)+cos(x)),
+      'sqrt(25-x^2)': -x/f(x), '6/x': -f(x)/x, '2*sqrt(x)': 2/f(x),
+      'asin(x)': 1/sqrt(1-x*x), '(-x+sqrt(12-3*x^2))/2': -(2*x+f(x))/(x+2*f(x)),
+    }
+    if (problem.defaultExpr in slopes) {
+      expect(compileASTToFunction(differentiateAST(ast))(x), problem.id).toBeCloseTo(slopes[problem.defaultExpr], 8)
+    }
+    const primitives: Record<string, (z: number) => number> = {
+      'calc-prob-sub1': z => sin(z*z), 'calc-prob-sub2': z => log(1+z*z)/2,
+      'calc-prob-sub3': z => exp(sin(z)), 'calc-prob-sub4': z => log(2+z**3),
+      'calc-prob-sub5': z => log(1+tan(z)),
+    }
+    const F = primitives[problem.id]
+    const h = 1e-5
+    if (F) expect(f(x), problem.id).toBeCloseTo((F(x+h)-F(x-h))/(2*h), 8)
+  }
+})
+
+it('正切與反正弦含內函數時保留連鎖律', () => {
+  for (const x of [-0.25, 0, 0.25]) {
+    const derivative = (expr: string) => compileASTToFunction(differentiateAST(parseMathExpression(expr)))(x)
+    expect(derivative('tan(2*x)')).toBeCloseTo(2 / Math.cos(2*x)**2, 10)
+    expect(derivative('asin(2*x)')).toBeCloseTo(2 / Math.sqrt(1-4*x*x), 10)
+    expect(evalAt('asin(x)', x)).toBeCloseTo(Math.asin(x), 10)
+  }
+})
+
 describe('P0-1 calculus symbolic acceptance probes', () => {
   it('-x^2 uses unary-minus below power: f(2)=-4, f(1.5)=-2.25, f\'(1.5)=-3', () => {
     const ast = parseMathExpression('-x^2')

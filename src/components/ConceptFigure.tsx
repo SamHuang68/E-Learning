@@ -20,7 +20,7 @@ function readable(value: Response, options?: string[]) {
     if (v === null || v==='') return '—'
     if (!options?.length) return String(v)
     const i = /^[A-Z]$/i.test(String(v)) ? String(v).toUpperCase().charCodeAt(0)-65 : /^\d+$/.test(String(v)) ? Number(v) : -1
-    return options[i] !== undefined ? String.fromCharCode(65+i) + ' · ' + options[i] : String(v)
+    return options[i] !== undefined ? String.fromCharCode(65+i) + ' · ' + options[i].replace(/^[A-Z][.、]\s+/, '') : String(v)
   }).join(' / ')
 }
 

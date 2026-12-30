@@ -418,7 +418,7 @@ export const G10_CHEMISTRY_UNITS: ChemistryUnit[] = [
         strand: 'organic',
         type: 'fill',
         difficulty: 3,
-        question: '將 $1\\text{ mol}$ 的三酸甘油酯（油脂油脂分子量約 880）與 $3\\text{ mol}$ 的甲醇（$\\text{CH}_3\\text{OH}$）在氫氧化鈉催化下進行「酯交換反應」，可生成 $3\\text{ mol}$ 的脂肪酸甲酯（生質柴油）以及多少莫耳的甘油（丙三醇）副產物？',
+        question: '將 $1\\text{ mol}$ 的三酸甘油酯（油脂分子量約 880）與 $3\\text{ mol}$ 的甲醇（$\\text{CH}_3\\text{OH}$）在氫氧化鈉催化下進行「酯交換反應」，可生成 $3\\text{ mol}$ 的脂肪酸甲酯（生質柴油）以及多少莫耳的甘油（丙三醇）副產物？',
         answer: 1,
         solution: '油脂酯交換反應式為：\n$$\\text{三酸甘油酯} + 3\\text{ CH}_3\\text{OH} \\xrightarrow{\\text{NaOH}} 3\\text{ 脂肪酸甲酯 (生質柴油)} + 1\\text{ 甘油 (丙三醇)}$$\n根據化學反應式計量係數比，每消耗 $1\\text{ mol}$ 三酸甘油酯與 $3\\text{ mol}$ 甲醇，即生成 $1\\text{ mol}$ 的甘油副產物。',
         hint: '1 莫耳三酸甘油酯水解或酯交換皆生成 1 莫耳甘油（丙三醇）。',

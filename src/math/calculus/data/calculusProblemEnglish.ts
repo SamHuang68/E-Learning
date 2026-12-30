@@ -80,7 +80,7 @@ export const CALCULUS_PROBLEM_ENGLISH: Readonly<Record<string, CalculusProblemDi
   'calc-prob-sub2': {
     title: 'u-Substitution: ∫ x/(x²+1) dx',
     tierLabel: 'Two-Way Derivation',
-    questionText: 'Use u = x² + 1 to evaluate the indefinite integral.',
+    questionText: 'Use u = x² + 1 to evaluate ∫ x/(x² + 1) dx.',
     options: ['(1/2) ln|x²+1| + C', 'ln|x²+1| + C', '1/(x²+1) + C', 'arctan(x) + C'],
     explanation: 'Let u = x²+1, so du=2x dx. Then (1/2)∫du/u = (1/2)ln|u| + C.',
   },
@@ -94,14 +94,14 @@ export const CALCULUS_PROBLEM_ENGLISH: Readonly<Record<string, CalculusProblemDi
   'calc-prob-sub4': {
     title: 'u-Substitution: ∫ 3x²/(x³+2) dx',
     tierLabel: 'Two-Way Derivation',
-    questionText: 'Use u = x³ + 2 to simplify this rational-function integral.',
+    questionText: 'Use u = x³ + 2 to evaluate ∫ 3x²/(x³ + 2) dx.',
     options: ['ln|x³+2| + C', 'ln|x³+2|/3 + C', '1/(x³+2) + C', 'arctan(x³+2) + C'],
     explanation: 'Let u=x³+2, so du=3x² dx. Then ∫du/u = ln|u| + C.',
   },
   'calc-prob-sub5': {
     title: 'u-Substitution: ∫ sec²(x)/(1+tan x) dx',
     tierLabel: 'Applied Modeling',
-    questionText: 'Use u = tan x + 1 to evaluate this trigonometric integral.',
+    questionText: 'Use u = tan x + 1 to evaluate ∫ sec² x/(1 + tan x) dx.',
     options: ['ln|1+tan x| + C', 'tan x + C', 'sec x + C', 'ln|sec x| + C'],
     explanation: 'Let u=1+tan x, so du=sec²x dx. Then ∫du/u = ln|u| + C.',
   },
@@ -173,7 +173,7 @@ export const CALCULUS_PROBLEM_ENGLISH: Readonly<Record<string, CalculusProblemDi
     tierLabel: 'Implicit-Differentiation Practice',
     questionText: 'Starting with sin y = x, find y\'.',
     options: ['y\' = 1/cos y (cos y ≠ 0)', 'y\' = cos y', 'y\' = 1/sin y', 'y\' = -sin y'],
-    explanation: 'Because cos y · y\' = 1, y\' = 1/cos y, equivalently sec y. This is the implicit-function form of the arcsine derivative 1/sqrt(1-x^2). This teaching exercise does not guarantee an exam result.',
+    explanation: 'Because cos y · y\' = 1, y\' = 1/cos y, equivalently sec y. On the principal branch with −π/2 < y < π/2, cos y is positive and the derivative is 1/√(1−x²). This teaching exercise does not guarantee an exam result.',
   },
   'calc-prob-implicit5': {
     title: 'Mixed Terms: Find y\' at (1,1) from x^2 + xy + y^2 = 3',
