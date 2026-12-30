@@ -9,7 +9,7 @@ import type { UiLocale } from '../../../../i18n/locale'
 export class UndefinedSymbolError extends Error {
   readonly symbol: string
   readonly allowed: readonly string[]
-  constructor(symbol: string, allowed: readonly string[] = ['x', 'e', 'pi', 'sin', 'cos', 'tan', 'exp', 'ln', 'sqrt']) {
+  constructor(symbol: string, allowed: readonly string[] = ['x', 'e', 'pi', 'sin', 'cos', 'tan', 'asin', 'exp', 'ln', 'sqrt']) {
     const zh = `未定義符號「${symbol}」`
     const en = `Undefined symbol "${symbol}"`
     super(`${en} / ${zh}. Allowed: ${allowed.join(', ')}`)
@@ -41,7 +41,7 @@ function collectSymbols(node: ASTNode, symbols = new Set<string>()): Set<string>
 
 export function validateSymbols(ast: ASTNode, allowedVars: readonly string[] = ['x']): void {
   const symbols = collectSymbols(ast)
-  const knownFuncs = ['sin', 'cos', 'tan', 'exp', 'ln', 'sqrt']
+  const knownFuncs = ['sin', 'cos', 'tan', 'asin', 'exp', 'ln', 'sqrt']
   const knownConsts = ['e', 'pi', 'PI', 'Pi', 'E']
   for (const s of symbols) {
     const lower = s.toLowerCase()

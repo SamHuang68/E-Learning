@@ -9,7 +9,7 @@ export type ASTNode =
   | { type: 'variable'; name: string }
   | { type: 'binary'; op: '+' | '-' | '*' | '/' | '^'; left: ASTNode; right: ASTNode }
   | { type: 'unary'; op: '-'; expr: ASTNode }
-  | { type: 'func'; name: 'sin' | 'cos' | 'tan' | 'exp' | 'ln' | 'sqrt'; arg: ASTNode }
+  | { type: 'func'; name: 'sin' | 'cos' | 'tan' | 'asin' | 'exp' | 'ln' | 'sqrt'; arg: ASTNode }
 
 export function isEulerName(name: string): boolean {
   return name === 'e' || name === 'E'
@@ -66,6 +66,7 @@ export function astToLatex(node: ASTNode): string {
     case 'func':
       const argStr = astToLatex(node.arg)
       if (node.name === 'sqrt') return `\\sqrt{${argStr}}`
+      if (node.name === 'asin') return `\\arcsin(${argStr})`
       if (node.name === 'ln') return `\\ln(${argStr})`
       if (node.name === 'exp') return `e^{${argStr}}`
       return `\\${node.name}(${argStr})`
@@ -103,6 +104,7 @@ export function compileASTToFunction(node: ASTNode): (x: number) => number {
     }
     case 'func': {
       const fnArg = compileASTToFunction(node.arg)
+      if (node.name === 'asin') return (x: number) => Math.asin(fnArg(x))
       if (node.name === 'sin') return (x: number) => Math.sin(fnArg(x))
       if (node.name === 'cos') return (x: number) => Math.cos(fnArg(x))
       if (node.name === 'tan') return (x: number) => Math.tan(fnArg(x))

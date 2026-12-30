@@ -189,13 +189,21 @@ function TonePair({ words,en }: { words:string[]; en:boolean }) {
   const accents = ['\u0304','\u0301','\u030c','\u0300']
   const contours = ['M14 19H134','M14 58Q69 63 134 19','M14 78Q57 142 134 39','M14 19L134 99']
   const marks = words.map(w=>[...w.normalize('NFD')].filter(c=>accents.includes(c)))
-  if (marks.some(m=>m.length!==1)) return null
+  if (marks.some(m=>!m.length)) return null
+  const sandhi = marks.some(m=>m.length===2 && m.every(t=>t===accents[2]))
   return <figure className="reading-figure">
-    <figcaption>{en?'Citation tones · pitch over time':'單字調對照 · 由左往右看音高變化'}</figcaption>
+    <figcaption>{sandhi
+      ? (en?'水餃 · 3 + 3 → 2 + 3 in connected speech':'水餃連讀 · 三聲接三聲，前字讀二聲')
+      : (en?'Citation tones · pitch over time':'本調對照 · 由左往右看音高變化')}</figcaption>
     <svg viewBox="0 0 320 138" textAnchor="middle" role="img" aria-label={words.join(' / ')}>
       {words.map((word,i)=><g key={i} transform={'translate('+(6+160*i)+' 0)'}>
         {[19,39,59,79,99].map(y=><path key={y} d={'M10 '+y+'h128'} stroke="currentColor" opacity=".22"/>)}
-        <path d={contours[accents.indexOf(marks[i][0])]} fill="none" stroke={i?'#b5663a':'#39846f'} strokeWidth="5" strokeLinecap="round"/>
+        {marks[i].map((mark,j)=>{
+          const tone = mark===accents[2] && marks[i][j+1]===accents[2] ? 1 : accents.indexOf(mark)
+          const n = marks[i].length
+          return <path key={j} d={contours[tone]} transform={'translate('+(148*j/n)+' 0) scale('+(1/n)+' 1)'}
+            vectorEffect="non-scaling-stroke" fill="none" stroke={i?'#b5663a':'#39846f'} strokeWidth="4" strokeLinecap="round"/>
+        })}
         <text x="74" y="129" fontSize="18" fill="currentColor">{word}</text>
       </g>)}
     </svg>

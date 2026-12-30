@@ -182,6 +182,17 @@ export function differentiateAST(node: ASTNode, wrt = 'x'): ASTNode {
     case 'func': {
       // 函數連鎖律: f(g(x))' = f'(g(x)) * g'(x)
       const innerDiff = differentiateAST(node.arg, wrt)
+      if (node.name === 'tan' || node.name === 'asin') {
+        const square = (base: ASTNode): ASTNode => ({
+          type: 'binary', op: '^', left: base, right: { type: 'constant', value: 2 },
+        })
+        const denominator: ASTNode = node.name === 'tan'
+          ? square({ type: 'func', name: 'cos', arg: node.arg })
+          : { type: 'func', name: 'sqrt', arg: {
+              type: 'binary', op: '-', left: { type: 'constant', value: 1 }, right: square(node.arg),
+            } }
+        return simplifyAST({ type: 'binary', op: '/', left: innerDiff, right: denominator })
+      }
       if (node.name === 'sin') {
         return simplifyAST({
           type: 'binary',

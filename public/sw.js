@@ -64,7 +64,7 @@ async function cacheRuntimeResponse(request, response) {
 // Static hosts may redirect .html URLs before precaching the final HTML body.
 // Offline navigation uses redirect=manual and cannot replay a redirected response.
 async function cachedNavigationResponse(request) {
-  const cached = (await caches.match(request)) || (await caches.match('./index.html'))
+  const cached = (await caches.match(request, { cacheName: CACHE_NAME })) || (await caches.match('./index.html', { cacheName: CACHE_NAME }))
   if (!cached || !cached.redirected) return cached
   return new Response(cached.body, {
     status: cached.status,
@@ -139,7 +139,7 @@ self.addEventListener('fetch', (event) => {
 
   // Never serve or store an HTML fallback as executable JavaScript or CSS.
   event.respondWith(
-    caches.match(request, { ignoreVary: true }).catch(() => undefined).then(async (cached) => {
+    caches.match(request, { cacheName: CACHE_NAME, ignoreVary: true }).catch(() => undefined).then(async (cached) => {
       if (cached && canStore(request.url, cached)) return cached
       if (cached) {
         try {
@@ -149,7 +149,7 @@ self.addEventListener('fetch', (event) => {
           // A stale-cache cleanup failure must not block the network request.
         }
       }
-      const response = await fetch(request)
+      const response = await fetch(request).catch(() => Response.error())
       if (canStore(request.url, response) && new URL(request.url).origin === self.location.origin) {
         await cacheRuntimeResponse(request, response.clone())
       }

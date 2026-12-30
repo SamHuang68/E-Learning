@@ -52,7 +52,7 @@ export const jaPlacementQuestions: PlacementQuestion[] = [
   },
   {
     id: 'ja-p-08',
-    prompt: '「高い」的反義詞是？',
+    prompt: '說價格時，「高い」的反義詞是？',
     choices: ['安い', '広い', '新しい', '長い'],
     answer: '安い',
     tag: 'vocab',
