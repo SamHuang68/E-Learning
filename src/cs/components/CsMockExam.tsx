@@ -296,7 +296,7 @@ export const CsMockExam: React.FC<Props> = ({ onRecordExamScore, onEarnXp }) => 
               <strong style={{ fontSize: '0.8rem', color: '#2563eb', display: 'block', marginBottom: '0.3rem' }}>
                 {copy('💡 試題深入解析：', '💡 Detailed explanation:')}
               </strong>
-              <SolutionFigure key={currentQ.id} q={currentQ} given={userAnswers[currentQ.id]} />
+              <SolutionFigure subject="cs" key={currentQ.id} q={currentQ} given={userAnswers[currentQ.id]} />
               <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.76rem', lineHeight: 1.5, color: 'var(--text)' }}>
                 {currentQ.solution.map((step, sIdx) => (
                   <li key={sIdx}>{step}</li>

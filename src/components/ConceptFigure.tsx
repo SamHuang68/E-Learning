@@ -1,3 +1,4 @@
+import { ProblemPlate } from './ProblemPlate'
 import { useState } from 'react'
 import { useI18n } from '../i18n/i18n'
 import { MathFormula } from '../math/components/MathFormula'
@@ -6,6 +7,7 @@ import { paths } from './chapterPaths'
 
 type Response = string | number | (string | number)[] | null
 type Question = {
+  id?: string
   title: string
   answer: Exclude<Response,null>
   options?: string[]
@@ -92,7 +94,7 @@ export function ConceptFigure({ path, title, concepts, questions = [] }: {
   </figure>
 }
 
-export function SolutionFigure({ q, given }: {q:Question; given?:Response}) {
+export function SolutionFigure({ q, given, subject }: {subject?: 'math'|'physics'|'chemistry'|'cs';q:Question; given?:Response}) {
   const en = useI18n().locale === 'en'
   const steps = reasoning(q.solution)
   const [cursor,setCursor] = useState(0)
@@ -103,7 +105,8 @@ export function SolutionFigure({ q, given }: {q:Question; given?:Response}) {
       {given !== undefined && <div><small>{en ? 'Your answer' : '你的作答'}</small>{readable(given,q.options)}</div>}
       <div><small>{en ? 'Reference answer' : '參考答案'}</small><MathFormula math={readable(q.answer,q.options)}/></div>
     </div>
-    <WorkedExample q={q} />
+    {subject && q.id && <ProblemPlate code={subject+':'+q.id} label={q.title} />}
+    {subject==='math' && q.id && ['g1-1-1','g1-1-2','g1-1-3'].includes(q.id) ? null : <WorkedExample q={q} />}
     {steps.length>1 && <>
       <div className="turns">{steps.map((_,i)=><button type="button" key={i} aria-pressed={active===i} onClick={()=>setCursor(i)}>
         {i+1} {i<steps.length-1 ? '→' : '✓'}

@@ -265,7 +265,7 @@ export const MathPractice: React.FC<Props> = ({ unit, onBack, onComplete }) => {
             </div>
             <div className="solution-content">
               <strong>{copy('【逐步詳解】', 'Step-by-step solution')}</strong>
-              <SolutionFigure key={currentQ.id} q={currentQ} given={selectedOption ?? fillInput} />
+              <SolutionFigure subject="math" key={currentQ.id} q={currentQ} given={selectedOption ?? fillInput} />
               <MathFormula math={currentQ.solution} block={true} />
             </div>
             {currentQ.competency && (

@@ -1380,7 +1380,7 @@ export const ChemistryMockExam: React.FC<Props> = ({
                       : isEnglish ? '❌ Incorrect. Step-by-step solution:' : '❌ 答錯！詳細步驟解析：'}
                   </div>
                   <div className="solution-content">
-                    <SolutionFigure key={q.id} q={q} given={userAns} />
+                    <SolutionFigure subject="chemistry" key={q.id} q={q} given={userAns} />
                     <MathFormula math={q.solution} />
                   </div>
                   {q.hint && (

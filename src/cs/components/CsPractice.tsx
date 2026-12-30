@@ -177,7 +177,7 @@ export const CsPractice: React.FC<Props> = ({
                   <strong className="cs-practice-feedback-title">
                     {copy('💡 步驟式深度解析：', '💡 Step-by-step explanation:')}
                   </strong>
-                  <SolutionFigure key={q.id} q={q} given={chosenOpt} />
+                  <SolutionFigure subject="cs" key={q.id} q={q} given={chosenOpt} />
                   <ol>
                     {q.solution.map((step, sIdx) => (
                       <li key={sIdx}>{step}</li>

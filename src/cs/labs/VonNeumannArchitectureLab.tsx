@@ -14,7 +14,8 @@ export const VonNeumannArchitectureLab: React.FC<Props> = ({ onEarnXp }) => {
   const copy = (zhHant: string, en: string) => locale === 'en' ? en : zhHant
   const [cycleStep, setCycleStep] = useState<MachineCycleStep>('fetch')
   const [pc, setPc] = useState(0x0100)
-  const [ir, setIr] = useState('ADD R1, #5')
+  const [immediate, setImmediate] = useState(5)
+  const ir = `ADD R1, #${immediate}`
   const [acc, setAcc] = useState(12)
   const [r1, setR1] = useState(7)
   const [flagZ, setFlagZ] = useState(false)
@@ -22,26 +23,29 @@ export const VonNeumannArchitectureLab: React.FC<Props> = ({ onEarnXp }) => {
   const [stepCount, setStepCount] = useState(0)
   const [claimedXp, setClaimedXp] = useState(false)
 
+  const result = r1 + immediate
+  const address = (offset: number) => '0x' + (pc + offset).toString(16).toUpperCase().padStart(4, '0')
+
   const stepLabels: Record<MachineCycleStep, { title: string; desc: string; bus: string }> = {
     fetch: {
       title: copy('1. 取指階段 (Instruction Fetch)', '1. Instruction Fetch'),
-      desc: copy('CU 依據程式計數器 (PC=0x0100) 送出位址，從 RAM 讀取機器碼至指令暫存器 (IR)，再讓 PC 遞增。', 'The control unit sends PC=0x0100 on the address bus, reads the machine instruction from RAM into the instruction register, and increments the PC.'),
-      bus: copy('位址匯流排送出 0x0100；資料匯流排傳回指令編碼。', 'The address bus carries 0x0100; the data bus returns the instruction encoding.'),
+      desc: copy(`CU 依據程式計數器 (PC=${address(0)}) 送出位址，從 RAM 讀取機器碼至指令暫存器 (IR)，本輪僅示範 ADD，完成後換一組運算元與位址。`, `The control unit sends PC=${address(0)} on the address bus, reads the machine instruction from RAM into the instruction register, and starts an ADD example. Each cycle uses fresh operands and an address.`),
+      bus: copy(`位址匯流排送出 ${address(0)}；資料匯流排傳回指令編碼。`, `The address bus carries ${address(0)}; the data bus returns the instruction encoding.`),
     },
     decode: {
       title: copy('2. 解碼階段 (Instruction Decode)', '2. Instruction Decode'),
-      desc: copy('控制單元解析 IR 中 ADD R1, #5 的操作碼與運算元，並啟動內部控制訊號。', 'The control unit decodes the opcode and operands in IR instruction ADD R1, #5 and activates internal control signals.'),
+      desc: copy(`控制單元解析 IR 中 ${ir} 的操作碼與運算元，並啟動內部控制訊號。`, `The control unit decodes the opcode and operands in IR instruction ${ir} and activates internal control signals.`),
       bus: copy('控制匯流排向 ALU 與暫存器檔案發出加法控制脈衝。', 'The control bus sends an add control pulse to the ALU and register file.'),
     },
     execute: {
       title: copy('3. 執行階段 (ALU Execute)', '3. ALU Execute'),
-      desc: copy('ALU 接收 R1 的值 7 與立即值 5，計算 7 + 5 = 12，並更新條件旗標。', 'The ALU receives R1 value 7 and immediate value 5, computes 7 + 5 = 12, and updates the condition flags.'),
+      desc: copy(`ALU 接收 R1 的值 ${r1} 與立即值 ${immediate}，計算 ${r1} + ${immediate} = ${result}，並更新條件旗標。`, `The ALU receives R1 value ${r1} and immediate value ${immediate}, computes ${r1} + ${immediate} = ${result}, and updates the condition flags.`),
       bus: copy('內部暫存器匯流排將資料送入 ALU 加法器。', 'The internal register bus delivers the operands to the ALU adder.'),
     },
     writeback: {
       title: copy('4. 寫回階段 (Memory / Register Writeback)', '4. Register Writeback'),
-      desc: copy('ALU 結果 12 經內部資料匯流排寫回累加器或目標暫存器，完成指令週期。', 'The result 12 returns through the internal data bus to the accumulator or destination register, completing the instruction cycle.'),
-      bus: copy('資料匯流排將 12 寫入 ACC；處理器準備下一條指令。', 'The data bus writes 12 to ACC; the processor prepares the next instruction.'),
+      desc: copy(`ALU 結果 ${acc} 經內部資料匯流排寫回累加器或目標暫存器，完成指令週期。`, `The result ${acc} returns through the internal data bus to the accumulator or destination register, completing the instruction cycle.`),
+      bus: copy(`資料匯流排將 ${acc} 寫入 ACC；處理器準備下一條指令。`, `The data bus writes ${acc} to ACC; the processor prepares the next instruction.`),
     },
   }
 
@@ -55,14 +59,14 @@ export const VonNeumannArchitectureLab: React.FC<Props> = ({ onEarnXp }) => {
       setCycleStep('execute')
     } else if (cycleStep === 'execute') {
       setCycleStep('writeback')
-      setAcc(r1 + 5)
-      setFlagZ(r1 + 5 === 0)
-      setFlagC(r1 + 5 > 255)
+      setAcc(result)
+      setFlagZ(result === 0)
+      setFlagC(result > 255)
     } else {
       setCycleStep('fetch')
       setPc((prev) => prev + 1)
       setR1((prev) => (prev + 3) % 50)
-      setIr(`ADD R1, #${(stepCount % 7) + 2}`)
+      setImmediate((stepCount % 7) + 2)
     }
 
     if (!claimedXp && stepCount >= 3) {
@@ -74,7 +78,7 @@ export const VonNeumannArchitectureLab: React.FC<Props> = ({ onEarnXp }) => {
   function handleReset() {
     setCycleStep('fetch')
     setPc(0x0100)
-    setIr('ADD R1, #5')
+    setImmediate(5)
     setAcc(12)
     setR1(7)
     setFlagZ(false)
@@ -185,7 +189,7 @@ export const VonNeumannArchitectureLab: React.FC<Props> = ({ onEarnXp }) => {
             strokeWidth="2"
           />
           <text x="55" y="85" fill="var(--text)" fontSize="13" fontWeight="bold">🎮 {copy('控制單元 (CU)', 'Control Unit (CU)')}</text>
-          <text x="55" y="108" fill="var(--muted)" fontSize="11">{copy('程式計數器', 'Program Counter')} PC: 0x{pc.toString(16).toUpperCase()}</text>
+          <text x="55" y="108" fill="var(--muted)" fontSize="11">{copy('程式計數器', 'Program Counter')} PC: {address(0)}</text>
           <text x="55" y="128" fill="var(--muted)" fontSize="11">{copy('指令暫存器', 'Instruction Register')} IR: {ir}</text>
           <text x="55" y="148" fill="var(--muted)" fontSize="11">{copy('時序產生器', 'Clock generator')}</text>
           <text x="55" y="168" fill="var(--muted)" fontSize="11">{copy('指令解碼器', 'Instruction decoder')}</text>
@@ -216,7 +220,7 @@ export const VonNeumannArchitectureLab: React.FC<Props> = ({ onEarnXp }) => {
           <rect x="275" y="185" width="170" height="40" rx="4" fill="rgba(16, 185, 129, 0.1)" stroke="#10b981" />
           <text x="285" y="208" fill="#10b981" fontSize="11" fontWeight="bold">
             {copy('狀態：', 'State:')}{cycleStep === 'execute'
-              ? copy('⚡ 運算中 (R1 + 5)', '⚡ Executing R1 + 5')
+              ? copy(`⚡ 運算中 (R1 + ${immediate})`, `⚡ Executing R1 + ${immediate}`)
               : cycleStep === 'writeback'
                 ? copy('💾 結果寫回 ACC', '💾 Writing result to ACC')
                 : copy('待命', 'Idle')}
@@ -235,15 +239,15 @@ export const VonNeumannArchitectureLab: React.FC<Props> = ({ onEarnXp }) => {
           />
           <text x="525" y="85" fill="var(--text)" fontSize="13" fontWeight="bold">💾 {copy('記憶體單元 (MU)', 'Memory Unit (MU)')}</text>
           <text x="525" y="108" fill="var(--muted)" fontSize="11">{copy('主記憶體', 'Main memory')} (RAM: DRAM)</text>
-          <text x="525" y="128" fill="var(--muted)" fontSize="11">[0x0100]: ADD R1, #5</text>
-          <text x="525" y="148" fill="var(--muted)" fontSize="11">[0x0101]: MOV R2, ACC</text>
-          <text x="525" y="168" fill="var(--muted)" fontSize="11">[0x0102]: HALT</text>
+          <text x="525" y="128" fill="var(--muted)" fontSize="11">[{address(0)}]: {ir}</text>
+          <text x="525" y="148" fill="var(--muted)" fontSize="11">[{address(1)}]: MOV R2, ACC</text>
+          <text x="525" y="168" fill="var(--muted)" fontSize="11">[{address(2)}]: HALT</text>
           <rect x="525" y="185" width="200" height="40" rx="4" fill="rgba(217, 119, 6, 0.1)" stroke="#d97706" />
           <text x="535" y="208" fill="#d97706" fontSize="11" fontWeight="bold">
             {copy('存取：', 'Access:')}{cycleStep === 'fetch'
-              ? copy('讀取 0x0100 指令', 'read instruction at 0x0100')
+              ? copy(`讀取 ${address(0)} 指令`, `read instruction at ${address(0)}`)
               : cycleStep === 'writeback'
-                ? copy('儲存暫存資料', 'store temporary data')
+                ? copy('寫回處理器內部', 'internal register write')
                 : copy('維持現況', 'no memory transfer')}
           </text>
 

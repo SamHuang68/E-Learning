@@ -541,7 +541,7 @@ export const ChemistryErrorVault: React.FC<ChemistryErrorVaultProps> = ({
                   </div>
 
                   <div className="vault-solution-body katex-scroll-protection">
-                    <SolutionFigure key={q.id} q={q} />
+                    <SolutionFigure subject="chemistry" key={q.id} q={q} />
                     <MathFormula math={q.solution} />
                   </div>
 
@@ -595,7 +595,7 @@ export const ChemistryErrorVault: React.FC<ChemistryErrorVaultProps> = ({
 
                         </div>
                         <div className="vault-step-content-text katex-scroll-protection">
-                          <SolutionFigure key={q.id} q={q} />
+                          <SolutionFigure subject="chemistry" key={q.id} q={q} />
                           <MathFormula math={q.solution} />
                         </div>
                       </div>

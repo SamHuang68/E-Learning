@@ -275,7 +275,7 @@ export const MathErrorVault: React.FC<Props> = ({ onBack }) => {
             {feedback === 'wrong' && (
               <div className="feedback-badge wrong" role="alert">
                 <p>❌ {t('vault.wrong')}</p>
-                <SolutionFigure key={selectedQuestion.id} q={selectedQuestion} />
+                <SolutionFigure subject="math" key={selectedQuestion.id} q={selectedQuestion} />
                 <MathFormula math={selectedQuestion.solution} block={true} />
               </div>
             )}

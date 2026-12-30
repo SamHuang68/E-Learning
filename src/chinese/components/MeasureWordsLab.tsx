@@ -1,4 +1,5 @@
-﻿import { AnswerPair } from '../../components/ReadingFigure'
+import { ProblemPlate } from '../../components/ProblemPlate'
+import { AnswerPair } from '../../components/ReadingFigure'
 import React, { useState } from 'react'
 import { CHINESE_SUPPORT_EN, MEASURE_WORDS, type MeasureWordItem } from '../data/measureWords'
 import { playCorrectSound, playWrongSound } from '../../engine/audioSynthesizer'
@@ -185,7 +186,7 @@ export const MeasureWordsLab: React.FC<Props> = ({ onEarnXp }) => {
             })}
           </div>
 
-          {submittedQuiz[activeItem.id] && <AnswerPair given={activeItem.quiz.options[selectedQuizAnswers[activeItem.id]]} answer={activeItem.quiz.options[activeItem.quiz.correctIndex]} />}
+          {submittedQuiz[activeItem.id] && <><ProblemPlate code={'zh:'+activeItem.id} label={activeItem.quiz.nounZh} /><AnswerPair given={activeItem.quiz.options[selectedQuizAnswers[activeItem.id]]} answer={activeItem.quiz.options[activeItem.quiz.correctIndex]} /></>}
           {submittedQuiz[activeItem.id] && (
             <div style={{ background: 'var(--surface-soft)', padding: '0.6rem', borderRadius: '8px', border: '1px solid var(--line)', fontSize: '0.76rem', color: 'var(--muted)', lineHeight: 1.45 }}>
               <p style={{ margin: 0 }}>
