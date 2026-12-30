@@ -4717,6 +4717,13 @@ footer {
   border: 1px solid #047857;
 }
 
+.pythagoras-visual-box .pyth-svg { max-width: 100%; height: auto; }
+
+.tiles-workspace-grid > * { min-width: 0; overflow-wrap: anywhere; }
+.tiles-canvas-box { overflow-x: auto; align-items: safe center; }
+.tiles-legend { flex-wrap: wrap; }
+.tiles-puzzle-container { width: max-content; min-width: 100%; }
+
 /* MultiplicationLab */
 .mult-table-grid {
   display: grid;

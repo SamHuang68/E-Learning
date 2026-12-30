@@ -1,0 +1,14 @@
+.problem-plate {
+  --plate-a: var(--course-accent, #25716b);
+  --plate-b: #b55224;
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  height: auto;
+  color: var(--ink);
+  margin: .75rem auto;
+  background: var(--surface-soft);
+  border-radius: 12px;
+}
+.problem-plate text { font: 600 16px system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+[data-theme="dark"] .problem-plate { --plate-a: #7dded3; --plate-b: #ffba80; }

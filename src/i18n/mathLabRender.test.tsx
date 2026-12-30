@@ -55,7 +55,7 @@ const baselines: Record<string, string> = {
   "CoordinateLab": "28db0351b2a4285528ab92121b4fe15791ac8aa06607bc624c2761649876cd12",
   "FractionLab": "f162f08611cb9f787c998bc4133e46438d6078a66c9a99bf473d4b4d5d46ac5e",
   "MultiplicationLab": "355503bed0cefcf7e57cb064a515e529062c97ba77d19a223906fd76103a4bfe",
-  "PythagorasLab": "167285788155409258ae0a7282d2db1efbd169fd0f6ca4f8bf693f616a6e4811",
+  "PythagorasLab": "2dc5fa6b9512a04280a5affb61f480598c2821518fc3bae9f3dc619920e5dd37",
   "UnitCircleLab": "ed2017497b85641ff4e643167acd429c5f21e45e0a1f6d1b0f3def20bf2abbf3",
   "AlgebraTilesLab": "f40957507a8a20a369d80b62f7d2956a3100ddb6f657a7b0c44012eaf60acbe1",
   "BalanceScaleSolver": "05341da782e094e83051caecb79b195b1cd4e696dd6309388025f557b90a891d",

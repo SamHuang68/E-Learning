@@ -1,3 +1,4 @@
+import { ProblemPlate } from './ProblemPlate'
 import { AnswerPair } from './ReadingFigure'
 import { useMemo, useState } from 'react'
 import { enPlacementQuestions } from '../data/placement/en'
@@ -81,7 +82,7 @@ export function PlacementTest({ lang, questions: suppliedQuestions, onComplete, 
         <div className="practice-card">
           <div className="flash-face">
             <strong>{resultLabel(result)}</strong>
-            {questions.map((q,i) => <details key={q.id}><summary>{i+1} · {q.prompt}</summary><AnswerPair given={q.choices[answers[q.id]]} answer={q.answer}/></details>)}
+            {questions.map((q,i) => <details key={q.id}><summary>{i+1} · {q.prompt}</summary><><ProblemPlate code={q.id.split('-')[0]+':'+q.id} label={q.prompt} /><AnswerPair given={q.choices[answers[q.id]]} answer={q.answer}/></></details>)}
             <span className="flash-meaning">
               {isEn ? 'Score' : '得分'} {result.score} / {questions.length}
             </span>

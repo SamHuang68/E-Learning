@@ -383,7 +383,7 @@ export const PhysicsPractice: React.FC<Props> = ({
                     : locale === 'en' ? '❌ Incorrect — review the solution:' : '❌ 答錯了，請研讀解析：'}
                 </div>
                 <div className="sol-body">
-                  <SolutionFigure key={q.id} q={q} given={selectedOption} />
+                  <SolutionFigure subject="physics" key={q.id} q={q} given={selectedOption} />
                   <MathFormula math={q.solution} />
                 </div>
               </div>

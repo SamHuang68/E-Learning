@@ -1,3 +1,4 @@
+import { ProblemPlate } from './ProblemPlate'
 import { AnswerPair } from './ReadingFigure'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
@@ -221,7 +222,7 @@ export function ExerciseSession({
           submitAnswer,
         })}
 
-        {feedback !== null && <AnswerPair given={selectedChoice} answer={exercise.answer} />}
+        {feedback !== null && <><ProblemPlate code={exercise.lang+':'+exercise.card.id} label={exercise.prompt} /><AnswerPair given={selectedChoice} answer={exercise.answer} /></>}
         {feedback !== null && (
           <p
             id="exercise-grade-status"

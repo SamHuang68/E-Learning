@@ -596,7 +596,7 @@ export const PhysicsErrorVault: React.FC<PhysicsErrorVaultProps> = ({
                   </div>
 
                   <div className="vault-solution-body katex-scroll-protection">
-                    <SolutionFigure key={q.id} q={q} />
+                    <SolutionFigure subject="physics" key={q.id} q={q} />
                     <MathFormula math={q.solution} />
                   </div>
 
@@ -650,7 +650,7 @@ export const PhysicsErrorVault: React.FC<PhysicsErrorVaultProps> = ({
 
                         </div>
                         <div className="vault-step-content-text katex-scroll-protection">
-                          <SolutionFigure key={q.id} q={q} />
+                          <SolutionFigure subject="physics" key={q.id} q={q} />
                           <MathFormula math={q.solution} />
                         </div>
                       </div>

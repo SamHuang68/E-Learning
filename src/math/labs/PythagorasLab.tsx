@@ -48,7 +48,7 @@ export const PythagorasLab: React.FC = () => {
 
       <div className="pythagoras-layout">
         <div className="pythagoras-visual-box">
-          <svg width="340" height="340" viewBox="0 0 340 340" className="pyth-svg">
+          <svg width="340" height="340" viewBox={`${145-legB*20-10} ${155-legB*20-10} ${(legA+legB)*20+20} ${(legA+legB)*20+20}`} className="pyth-svg">
             {/* 繪製直角三角形與三邊正方形，原點平移至 (145, 155) 防裁切 */}
             <g transform="translate(145, 155)">
               {/* 三角形 */}
@@ -71,7 +71,7 @@ export const PythagorasLab: React.FC = () => {
                 stroke="#2563eb"
                 strokeWidth="2"
               />
-              <text x={legA * 10} y={legA * 10 + 5} textAnchor="middle" fill="#1e3a8a" fontWeight="bold" fontSize="13">
+              <text x={legA * 10} y={legA * 10 + 5} textAnchor="middle" fill="#1e3a8a" fontWeight="bold" fontSize={Math.min(15,legA*4,legB*4)}>
                 a² = {areaA}
               </text>
 
@@ -85,7 +85,7 @@ export const PythagorasLab: React.FC = () => {
                 stroke="#059669"
                 strokeWidth="2"
               />
-              <text x={-legB * 10} y={-legB * 10 + 5} textAnchor="middle" fill="#064e3b" fontWeight="bold" fontSize="13">
+              <text x={-legB * 10} y={-legB * 10 + 5} textAnchor="middle" fill="#064e3b" fontWeight="bold" fontSize={Math.min(15,legA*4,legB*4)}>
                 b² = {areaB}
               </text>
             </g>
@@ -129,7 +129,7 @@ export const PythagorasLab: React.FC = () => {
               aria-label={copy('畢氏定理股長 a', 'Pythagorean leg a')}
               aria-valuetext={copy(`${legA} 長度單位`, `${legA} length units`)}
               min="2"
-              max="6"
+              max="12"
               step="1"
               value={legA}
               onChange={(e) => setLegA(Number(e.target.value))}
@@ -145,7 +145,7 @@ export const PythagorasLab: React.FC = () => {
               aria-label={copy('畢氏定理股長 b', 'Pythagorean leg b')}
               aria-valuetext={copy(`${legB} 長度單位`, `${legB} length units`)}
               min="2"
-              max="6"
+              max="12"
               step="1"
               value={legB}
               onChange={(e) => setLegB(Number(e.target.value))}
