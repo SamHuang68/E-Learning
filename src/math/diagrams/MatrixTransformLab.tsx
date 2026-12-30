@@ -1,3 +1,4 @@
+import { Measure } from '../../components/LabFigure'
 import React, { useState, useEffect, useRef } from 'react'
 import { MATRIX_PRESETS, type MatrixTransformPreset } from '../data/diagramPresets'
 import { MATRIX_PRESETS_EN } from '../data/diagramPresets.en'
@@ -247,6 +248,7 @@ export const MatrixTransformLab: React.FC = () => {
           </div>
         </div>
       </div>
+      <Measure name={['單位正方形的面積變化', 'Area scaling of a unit square']} rows={[['1',1],['|det|',Math.abs(det)]]} unit="" />
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import { SolutionFigure } from '../../components/ConceptFigure'
 import { stemVaultCopy } from '../../i18n/stemVaultCopy'
 import { teachingCopy } from '../../i18n/teachingCopy'
 import React, { useEffect, useRef, useState } from 'react'
@@ -274,6 +275,7 @@ export const MathErrorVault: React.FC<Props> = ({ onBack }) => {
             {feedback === 'wrong' && (
               <div className="feedback-badge wrong" role="alert">
                 <p>❌ {t('vault.wrong')}</p>
+                <SolutionFigure key={selectedQuestion.id} q={selectedQuestion} />
                 <MathFormula math={selectedQuestion.solution} block={true} />
               </div>
             )}

@@ -1,4 +1,5 @@
-﻿import React, { useState } from 'react'
+﻿import { ReadingFigure } from '../../components/ReadingFigure'
+import React, { useState } from 'react'
 import { CHINESE_SUPPORT_EN, TAIWANESE_LOANWORDS, type LoanwordItem } from '../data/taiwaneseLoanwords'
 import { playCorrectSound } from '../../engine/audioSynthesizer'
 import { useI18n } from '../../i18n/i18n'
@@ -194,6 +195,7 @@ export const TaiwanMenuLab: React.FC<Props> = ({ onEarnXp }) => {
                 <span style={{ fontSize: '2rem' }}>{selectedFood.emoji}</span>
                 <div>
                   <h3 style={{ margin: 0, fontSize: '1.2rem' }}>{selectedFood.nameZh}</h3>
+                  <ReadingFigure text={selectedFood.nameZh} />
                   <div style={{ fontSize: '0.76rem', color: '#f59e0b' }}><span lang="zh-Latn">{selectedFood.pinyin}</span> · {selectedFood.bopomofo}</div>
                 </div>
               </div>
@@ -276,6 +278,7 @@ export const TaiwanMenuLab: React.FC<Props> = ({ onEarnXp }) => {
             <div style={{ background: 'rgba(16, 185, 129, 0.08)', padding: '0.6rem', borderRadius: '8px', border: '1px solid rgba(16, 185, 129, 0.3)' }}>
               <span style={{ fontSize: '0.72rem', color: '#10b981', fontWeight: 700 }}>{locale === 'en' ? 'Target example:' : '例文：'}</span>
               <div style={{ fontSize: '0.86rem', fontWeight: 700, margin: '0.2rem 0' }}>{selectedLoanword.exampleZh}</div>
+              <ReadingFigure text={selectedLoanword.exampleZh} focus={selectedLoanword.wordZh} />
               <div lang={locale === 'en' ? 'en' : 'ja'} style={{ fontSize: '0.76rem', color: 'var(--muted)' }}>{localizedLoanword.exampleJa}</div>
             </div>
           </div>

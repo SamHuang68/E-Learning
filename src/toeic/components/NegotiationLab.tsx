@@ -1,4 +1,5 @@
-﻿import React, { useState } from 'react'
+﻿import { ReadingFigure } from '../../components/ReadingFigure'
+import React, { useState } from 'react'
 import { NEGOTIATION_CHUNKS, type NegotiationChunkItem } from '../data/negotiationChunks'
 import { playCorrectSound } from '../../engine/audioSynthesizer'
 import { useMemo } from 'react'
@@ -169,6 +170,7 @@ export const NegotiationLab: React.FC<Props> = ({ onEarnXp, instructionLang = 'z
               {activeChunk.exampleSentenceEn}
             </div>
             <div style={{ fontSize: '0.76rem', color: 'var(--muted)' }}>
+              <ReadingFigure text={activeChunk.exampleSentenceEn} focus={activeChunk.chunk} />
               {isJa ? activeChunk.exampleSentenceJa : activeChunk.exampleSentenceZh}
             </div>
           </div>

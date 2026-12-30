@@ -1,3 +1,4 @@
+import { ConceptFigure } from '../../components/ConceptFigure'
 import React from 'react'
 import type { PhysicsGradeInfo, PhysicsUnit } from '../data/curriculum'
 import type { PhysicsProgressState } from '../utils/physicsStorage'
@@ -132,6 +133,7 @@ export const PhysicsToday: React.FC<Props> = ({
       </section>
 
       {/* 當前單元核心概念速讀 Concept Cards */}
+      <ConceptFigure path={currentUnit.key} key={currentUnit.key} title={currentUnit.title} concepts={currentUnit.concepts} questions={currentUnit.questions} />
       <section className="concepts-section">
         <h3>💡 {locale === 'en'
           ? `Unit ${currentUnit.id}: Core Concepts and Essential Physics Equations`

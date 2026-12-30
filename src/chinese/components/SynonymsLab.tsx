@@ -1,4 +1,5 @@
-﻿import React, { useState } from 'react'
+﻿import { AnswerPair } from '../../components/ReadingFigure'
+import React, { useState } from 'react'
 import { CHINESE_SUPPORT_EN, SYNONYM_ITEMS, type SynonymItem } from '../data/synonyms'
 import { playCorrectSound, playWrongSound } from '../../engine/audioSynthesizer'
 import { useI18n } from '../../i18n/i18n'
@@ -202,6 +203,7 @@ export const SynonymsLab: React.FC<Props> = ({ onEarnXp }) => {
             })}
           </div>
 
+          {submitted[activeItem.id] && <AnswerPair given={activeItem.quiz.options[selectedOption[activeItem.id]]} answer={activeItem.quiz.options[activeItem.quiz.correctIndex]} />}
           {submitted[activeItem.id] && (
             <div style={{ marginTop: '0.6rem', padding: '0.6rem', borderRadius: '8px', background: 'var(--surface-soft)', fontSize: '0.76rem', color: 'var(--muted)', lineHeight: 1.45 }}>
               💡 <strong>{locale === 'en' ? 'Explanation: ' : '解説：'}</strong><span lang={locale === 'en' ? 'en' : 'ja'}>{localizedItem.quiz.explanationJa}</span>

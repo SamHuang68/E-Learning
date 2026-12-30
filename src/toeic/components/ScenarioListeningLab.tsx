@@ -1,3 +1,4 @@
+import { AnswerPair, ReadingFigure } from '../../components/ReadingFigure'
 import { useState } from 'react'
 import { playCorrectSound, playWrongSound } from '../../engine/audioSynthesizer'
 
@@ -182,6 +183,7 @@ export function ScenarioListeningLab<T extends ScenarioListeningItem>({
           {showScript && (
             <div lang="en" style={{ background: 'var(--surface-soft)', padding: '0.8rem', borderRadius: '8px', border: '1px solid var(--line)', textAlign: 'left', fontSize: '0.78rem', lineHeight: 1.55, color: 'var(--text)', marginTop: '0.4rem', whiteSpace: 'pre-line' }}>
               {activeItem.audioScript}
+              <ReadingFigure key={activeItem.audioScript} text={activeItem.audioScript} script />
             </div>
           )}
 
@@ -232,6 +234,7 @@ export function ScenarioListeningLab<T extends ScenarioListeningItem>({
               {submitted[question.id] && (
                 <div aria-live="polite" style={{ marginTop: '0.6rem', padding: '0.6rem', borderRadius: '8px', background: 'var(--surface-soft)', fontSize: '0.76rem', color: 'var(--muted)', lineHeight: 1.45 }}>
                   💡 <strong>{chrome.explanation}</strong> {isJa ? question.explanationJa : question.explanationZh}
+                  <AnswerPair given={question.options[selectedAnswers[question.id]]} answer={question.options[question.correctIndex]} />
                 </div>
               )}
             </div>

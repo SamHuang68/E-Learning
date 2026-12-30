@@ -1,3 +1,4 @@
+import { Measure } from '../../components/LabFigure'
 import React, { useState } from 'react'
 import { PROOF_PRESETS } from '../data/diagramPresets'
 import { PROOF_PRESETS_EN } from '../data/diagramPresets.en'
@@ -145,6 +146,7 @@ export const GeometricProofsLab: React.FC = () => {
           </div>
         </div>
       </div>
+      <Measure name={['算術與幾何平均', 'Arithmetic and geometric means']} rows={[['a',valA],['b',valB],['AM',am],['GM',gm]]} unit="" />
     </div>
   )
 }

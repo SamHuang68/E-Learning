@@ -1,3 +1,4 @@
+import { Measure } from '../../components/LabFigure'
 import React, { useState } from 'react'
 import { ALGEBRA_TILE_PRESETS } from '../data/diagramPresets'
 import { ALGEBRA_TILE_PRESETS_EN } from '../data/diagramPresets.en'
@@ -145,6 +146,7 @@ export const AlgebraTilesLab: React.FC = () => {
           </div>
         </div>
       </div>
+      <Measure name={['各項係數的絕對值', 'Coefficient magnitudes']} rows={[['x²',1],['x',preset.b],['1',preset.c]]} unit="" />
     </div>
   )
 }

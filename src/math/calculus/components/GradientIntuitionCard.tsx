@@ -1,3 +1,4 @@
+import { Surface } from '../../../components/LabFigure'
 import { useI18n } from '../../../i18n/i18n'
 import { MathFormula } from '../../components/MathFormula'
 import { GRADIENT_INTUITION_SHEET } from '../data/gradientIntuition'
@@ -30,6 +31,7 @@ export function GradientIntuitionCard() {
           ))}
         </div>
       </div>
+    <Surface />
     </section>
   )
 }

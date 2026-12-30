@@ -1,3 +1,4 @@
+import { ReadingFigure } from '../../components/ReadingFigure'
 import { useEffect, useState } from 'react'
 import { SpeakButton } from '../../components/SpeakButton'
 import { AudioLesson } from '../../components/AudioLesson'
@@ -236,6 +237,7 @@ export function ToeicPractice({
               </span>
             )}
             <p lang="en">{card.sentence}</p>
+            <ReadingFigure text={card.sentence} focus={card.head} />
             {card.sentenceZh && card.sentenceZh !== card.sentence && (
               <span className="flash-sentence-zh" lang={locale === 'en' ? 'en' : 'zh-Hant'}>{card.sentenceZh}</span>
             )}

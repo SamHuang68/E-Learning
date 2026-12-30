@@ -1,3 +1,4 @@
+import { Measure } from '../../components/LabFigure'
 import React, { useState, useMemo } from 'react'
 import { useI18n } from '../../i18n/i18n'
 import { pickUi } from '../../i18n/pickUi'
@@ -511,6 +512,7 @@ export const TitrationLab: React.FC = () => {
           </div>
         </div>
       </div>
+      <Measure name={['中和反應｜起始酸量與加入鹼量', 'Neutralization · initial acid and added base']} rows={[[acidType==='weak'?'CH₃COOH':'HCl',cAcid*vAcid],['NaOH',cBase*vTitrant]]} unit="mmol" />
     </div>
   )
 }

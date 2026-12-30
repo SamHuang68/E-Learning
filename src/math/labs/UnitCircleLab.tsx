@@ -1,3 +1,4 @@
+import { Measure } from '../../components/LabFigure'
 import React, { useState } from 'react'
 import { useI18n } from '../../i18n/i18n'
 
@@ -201,6 +202,7 @@ export const UnitCircleLab: React.FC = () => {
           </div>
         </div>
       </div>
+      <Measure name={['投影平方和', 'Squared projections']} rows={[['sin² θ',Math.sin(angleRad)**2],['cos² θ',Math.cos(angleRad)**2],['sin² θ + cos² θ',1]]} unit="" />
     </div>
   )
 }

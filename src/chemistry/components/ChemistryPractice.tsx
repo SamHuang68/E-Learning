@@ -1,3 +1,5 @@
+import { SolutionFigure, ConceptFigure } from '../../components/ConceptFigure'
+import { Reaction } from '../../components/LabFigure'
 import React, { useState } from 'react'
 import type { ChemistryUnit } from '../data/curriculum'
 import { chemistryStrandMessageKey } from '../data/curriculum'
@@ -216,6 +218,8 @@ export const ChemistryPractice: React.FC<Props> = ({
             </p>
           </div>
 
+          <ConceptFigure path={unit.key} key={unit.id} title={unit.title} concepts={unit.concepts} questions={unit.questions} />
+          {(unit.strand === 'reactions' || unit.strand === 'equilibrium_kinetics') && <Reaction />}
           {/* 第一性原理與核心觀念清單 */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#34d399', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
@@ -451,6 +455,7 @@ export const ChemistryPractice: React.FC<Props> = ({
                     : locale === 'en' ? '❌ Incorrect — review the solution:' : '❌ 答錯了，請研讀解析：'}
                 </div>
                 <div className="sol-body">
+                  <SolutionFigure key={q.id} q={q} given={response} />
                   <MathFormula math={q.solution} />
                 </div>
               </div>

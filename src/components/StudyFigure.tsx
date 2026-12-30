@@ -202,7 +202,7 @@ export function StudyFigure({id,preview}:Props) {
       {preview && drawing(art)}
       <span>{label}{preview && ' · '+name} <span aria-hidden="true">↗</span></span>
     </button>
-    {open && createPortal(
+    {open && typeof document !== 'undefined' && createPortal(
       <dialog ref={showFigure} onClose={()=>setOpen(false)} data-subject={id} className="study-figure" aria-labelledby={heading}>
         <header>
           <h2 id={heading}>{name}</h2>

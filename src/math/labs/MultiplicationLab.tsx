@@ -1,3 +1,4 @@
+import { Measure } from '../../components/LabFigure'
 import React, { useState } from 'react'
 import { useI18n } from '../../i18n/i18n'
 
@@ -166,6 +167,7 @@ export const MultiplicationLab: React.FC<Props> = ({ onXp }) => {
           </div>
         </div>
       )}
+      {!quizMode && selectedRow && selectedCol ? <Measure name={['逐列累加','Repeated addition']} rows={Array.from({length:selectedRow},(_,i):[string,number]=>[(i+1)+' × '+selectedCol,(i+1)*selectedCol])} /> : null}
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import { Sampling } from '../../components/LabFigure'
 import React, { useState, useEffect, useRef, useCallback } from 'react'
 import { RIEMANN_PRESETS } from '../data/diagramPresets'
 import { RIEMANN_PRESETS_EN } from '../data/diagramPresets.en'
@@ -215,6 +216,7 @@ export const RiemannCalculusLab: React.FC = () => {
           </div>
         </div>
       </div>
+      <Sampling f={evalFn} x={preset.rangeA} h={dx} area b={preset.rangeB} n={slicesN} />
     </div>
   )
 }

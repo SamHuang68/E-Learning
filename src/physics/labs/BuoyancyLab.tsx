@@ -1,3 +1,4 @@
+import { Measure } from '../../components/LabFigure'
 import React, { useState } from 'react'
 
 /**
@@ -399,6 +400,7 @@ export const BuoyancyLab: React.FC = () => {
           </div>
         </div>
       </div>
+      <Measure name={['靜止受力平衡｜重量與兩個向上分力', 'Static balance · weight and upward forces']} rows={[['W',weight],['B',buoyancy],['N',Math.max(0,weight-buoyancy)]]} unit="gw" />
     </div>
   )
 }

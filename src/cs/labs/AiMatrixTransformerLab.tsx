@@ -1,3 +1,4 @@
+import { Attention } from '../../components/LabFigure'
 import React, { useState } from 'react'
 import { playCorrectSound } from '../../engine/audioSynthesizer'
 import { MathFormula } from '../../math/components/MathFormula'
@@ -213,6 +214,7 @@ export const AiMatrixTransformerLab: React.FC<Props> = ({ onEarnXp }) => {
           </div>
         </div>
       </div>
+      <Attention tokens={TOKENS} weights={ATTENTION_MATRIX[selectedTokenIdx]} at={selectedTokenIdx} />
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import { SolutionFigure } from '../../components/ConceptFigure'
 /**
  * 臺灣 108 課綱化學 · 錯題弱點診斷與實驗室直通筆記本 (Chemistry Error Vault & Lab Teleportation)
  *
@@ -540,6 +541,7 @@ export const ChemistryErrorVault: React.FC<ChemistryErrorVaultProps> = ({
                   </div>
 
                   <div className="vault-solution-body katex-scroll-protection">
+                    <SolutionFigure key={q.id} q={q} />
                     <MathFormula math={q.solution} />
                   </div>
 
@@ -593,6 +595,7 @@ export const ChemistryErrorVault: React.FC<ChemistryErrorVaultProps> = ({
 
                         </div>
                         <div className="vault-step-content-text katex-scroll-protection">
+                          <SolutionFigure key={q.id} q={q} />
                           <MathFormula math={q.solution} />
                         </div>
                       </div>
@@ -658,4 +661,3 @@ export const ChemistryErrorVault: React.FC<ChemistryErrorVaultProps> = ({
     </div>
   )
 }
-

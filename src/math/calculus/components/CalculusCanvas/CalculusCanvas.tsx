@@ -1,3 +1,4 @@
+import { Sampling } from '../../../../components/LabFigure'
 import React, { useId, useMemo } from 'react'
 import { CoordinateViewport } from './CoordinateViewport'
 import {
@@ -749,6 +750,9 @@ export const CalculusCanvas: React.FC<CalculusCanvasProps> = ({
         </svg>
       </div>
 
+      {ast && ['tangent_secant','limit_epsilon','riemann_sum','ftc_accumulation'].includes(mode) &&
+        <Sampling f={f} x={mode==='riemann_sum'||mode==='ftc_accumulation'?intA:x0} h={deltaX}
+          area={mode==='riemann_sum'||mode==='ftc_accumulation'} b={mode==='ftc_accumulation'?x0:intB} n={slicesN} />}
       <p className="sr-only" aria-live="polite">{graphSummary}</p>
 
       <div className="canvas-footer-legend">

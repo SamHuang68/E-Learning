@@ -1,3 +1,4 @@
+import { ReadingFigure } from './ReadingFigure'
 import { useEffect, useMemo, useState } from 'react'
 import { n5Kanji, type KanjiEntry } from '../data/kanji'
 import { SpeakButton } from './SpeakButton'
@@ -166,6 +167,7 @@ export function KanjiLab({ entries = n5Kanji, mastered, onMaster }: Props) {
                   <span lang="ja">{active.readings.join(' / ')}</span> · {active.meaning}
                 </span>
                 <p lang="ja">{active.words.join('、')}</p>
+                <ReadingFigure text={active.words.join("、")} focus={active.char} />
               </>
             ) : (
               <p>先說出讀音與意思，再翻面確認。</p>

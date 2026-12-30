@@ -1,4 +1,5 @@
-﻿import React, { useState } from 'react'
+﻿import { Measure } from '../../components/LabFigure'
+import React, { useState } from 'react'
 import { playCorrectSound } from '../../engine/audioSynthesizer'
 import { useI18n } from '../../i18n/i18n'
 
@@ -210,6 +211,7 @@ export const PipelineHazardLab: React.FC<Props> = ({ onEarnXp }) => {
           </div>
         </div>
       </div>
+      <Measure name={['管線週期分解', 'Pipeline cycle breakdown']} rows={[[['基準','Base'],5],[['停頓','Stalls'],stallCycles],[['總計','Total'],totalCycles]]} unit="" />
     </div>
   )
 }

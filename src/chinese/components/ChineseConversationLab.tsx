@@ -1,4 +1,5 @@
-﻿import React, { useEffect, useMemo, useRef, useState } from 'react'
+﻿import { ReadingFigure } from '../../components/ReadingFigure'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { CHINESE_SUPPORT_EN, CONVERSATION_SCENES, type ConversationScene, type DialogueLine } from '../data/conversations'
 import { playCorrectSound } from '../../engine/audioSynthesizer'
 import { useI18n } from '../../i18n/i18n'
@@ -170,6 +171,7 @@ export const ChineseConversationLab: React.FC<Props> = ({ onEarnXp }) => {
 
       {/* 對話句子清單 */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '0.8rem' }}>
+        <ReadingFigure key={selectedSceneId} text="" turns={activeScene.dialogue} />
         {activeScene.dialogue.map((line: DialogueLine, idx: number) => {
           const localizedLine = localizedScene.dialogue[idx]
           const isCurrentActive = activeLineIdx === idx

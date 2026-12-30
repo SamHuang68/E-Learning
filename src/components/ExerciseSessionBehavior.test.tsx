@@ -127,6 +127,7 @@ describe('ExerciseSession DOM spoiler & localization behavior', () => {
     }
     await mountSession([ex], 'ja', 'zh-Hant')
     expect(host.textContent).toContain('はじめまして')
+    expect(host.querySelector('.answer-pair')).toBeNull()
     expect(host.textContent).not.toContain('初次見面，我是田中。')
 
     const choiceBtn = [...host.querySelectorAll<HTMLButtonElement>('.choice-btn')].find((b) =>
@@ -136,5 +137,6 @@ describe('ExerciseSession DOM spoiler & localization behavior', () => {
       choiceBtn?.click()
     })
     expect(host.textContent).toContain('初次見面，我是田中。')
+    expect(host.querySelector('.answer-pair')?.textContent).toContain(ex.answer)
   })
 })

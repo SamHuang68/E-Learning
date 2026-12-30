@@ -1,4 +1,5 @@
-﻿import React, { useState } from 'react'
+﻿import { ReadingFigure, AnswerPair } from '../../components/ReadingFigure'
+import React, { useState } from 'react'
 import { EMAIL_TEMPLATES, type EmailTemplateItem } from '../data/emailTemplates'
 import { playCorrectSound, playWrongSound } from '../../engine/audioSynthesizer'
 import { useMemo } from 'react'
@@ -157,6 +158,7 @@ export const EmailMasterLab: React.FC<Props> = ({ onEarnXp, instructionLang = 'z
             <span style={{ fontSize: '0.74rem', color: '#38bdf8', fontWeight: 700 }}>
               📌 {copy('Part 7 核心必背句型：', 'Part 7 必須キーフレーズ：', 'Essential Part 7 phrases:')}
             </span>
+            <ReadingFigure script text={styleMode === 'formal' ? activeEmail.formalBody : activeEmail.semiFormalBody} />
             {activeEmail.keyPhrases.map((kp, kIdx) => (
               <div key={kIdx} style={{ background: 'var(--surface-soft)', padding: '0.5rem 0.65rem', borderRadius: '8px', border: '1px solid var(--line)' }}>
                 <strong style={{ fontSize: '0.82rem', color: '#38bdf8', display: 'block' }}>{kp.phraseEn}</strong>
@@ -222,6 +224,7 @@ export const EmailMasterLab: React.FC<Props> = ({ onEarnXp, instructionLang = 'z
               })}
             </div>
 
+            {submittedQuiz[activeEmail.id] && <AnswerPair given={activeEmail.quiz.options[selectedQuizAnswers[activeEmail.id]]} answer={activeEmail.quiz.options[activeEmail.quiz.correctIndex]} />}
             {submittedQuiz[activeEmail.id] && (
               <div style={{ marginTop: '0.4rem', padding: '0.6rem', borderRadius: '8px', background: 'var(--surface-soft)', fontSize: '0.76rem', color: 'var(--muted)', lineHeight: 1.45 }}>
                 💡 <strong>{copy('解析：', '解説：', 'Explanation:')}</strong>{activeEmail.quiz.clueExplanationJa}

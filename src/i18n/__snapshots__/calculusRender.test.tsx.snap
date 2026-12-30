@@ -1,37 +1,37 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：參數、SVG、圖形描述 ftc_accumulation 1`] = `"9e67d05d81d7ab19c59c9a5a4b84d862c05f5c8c28c1e9ae135958af8022015f"`;
+exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：參數、SVG、圖形描述 ftc_accumulation 1`] = `"3f59edf7d4fc11ecefb7cec02ebeb2a2cc47fb0babbe2a9a8f14877c4764b27a"`;
 
-exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：參數、SVG、圖形描述 limit_epsilon 1`] = `"2c142096a7f977cbefcfa89c926ffab32de924b4774569d21120a7ae549815df"`;
+exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：參數、SVG、圖形描述 limit_epsilon 1`] = `"d3bf35d8ca25d112d341a457253b9b521a7af147f005695f224677e49897192b"`;
 
 exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：參數、SVG、圖形描述 newton_slope_field 1`] = `"b9bc34d71db093e3934c64cfc700da403cfab9d198234dfeccb675b4a065ae98"`;
 
 exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：參數、SVG、圖形描述 optimization_mvt 1`] = `"e6626a25300d9fbdaca20896141d2a002c7c96ed22597e69a0ba00ee29898136"`;
 
-exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：參數、SVG、圖形描述 riemann_sum 1`] = `"10ebd5dc960328ecea9ee7f04195817d3587cfb4562849bbeceb104ef932ff2d"`;
+exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：參數、SVG、圖形描述 riemann_sum 1`] = `"739a3afaa9e2b1888dc2e0824506504965544f8f2a45dfa215c6164c9f68775b"`;
 
 exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：參數、SVG、圖形描述 solids_revolution 1`] = `"8e756965da6b25f05414f7e1247083ff0bfda7d7ff73146f78ead65e8763dbc7"`;
 
-exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：參數、SVG、圖形描述 tangent_secant 1`] = `"c3ba832d1d3401cee6206f5ceeeab11cf379e12a479b9c90b4e75fab4c144a66"`;
+exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：參數、SVG、圖形描述 tangent_secant 1`] = `"40805cbfcbb9d8269c94a69ae128633680e48ecdc1b16d1b0a3928c0c5dcd8ed"`;
 
 exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：參數、SVG、圖形描述 taylor_series 1`] = `"e12f032c290206d5e6418f6acc7f0a2381e0dca3df8cb73d90ca2a50dc5ee03f"`;
 
-exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：微積分教具 derivative 1`] = `"9aea73d0a658905ede29c0516c5ef2adb95d0d0c85e77b399389ea957a1e216f"`;
+exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：微積分教具 derivative 1`] = `"a3639607efa02ed24d556a9d5efef04b11cacb9978131c59032061e05d6f7682"`;
 
-exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：微積分教具 integral 1`] = `"f79870cc8c6258b1069c1a550bad8c45ad15d5164f0dd09caa2d1dd38fb6659b"`;
+exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：微積分教具 integral 1`] = `"c6d54686f2e21289c41100e3b9112cb152a6f04f099dcf44ca720141f8bd4eb3"`;
 
-exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：數學工作台 adaptive_practice 1`] = `"4f6b3b8fe3406766e13d9dfcd244776016de7ce3e3d1055e6dc7ef2a54dd729b"`;
+exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：數學工作台 adaptive_practice 1`] = `"e3b70879edf033fc9051175084faf97293ac3f229a64a578e817a5339ec4365b"`;
 
-exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：數學工作台 canvas_lab 1`] = `"ad53d549be0e62ac4143d68daa67ee2ed80d450d48c2bc4473af3b3db915b548"`;
+exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：數學工作台 canvas_lab 1`] = `"3ec5da489c7123e9f32a4bbdb513d4f94646fea4c39062589fbf3c3ae6ad0af2"`;
 
-exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：數學工作台 step_solver 1`] = `"813b7eac16140a917ca1c9eabe10160389b666246931d694156cb3cf5fcb9946"`;
+exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：數學工作台 step_solver 1`] = `"3028c9151e9397233788dcfde58c6266af1b5d99a7222a2b5d2d2f0a17f20144"`;
 
-exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：獨立路由 adaptive_practice 1`] = `"7db51a60a5b04feaa99f278d37409eacf187cce3235c62f303437612dd46cc2a"`;
+exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：獨立路由 adaptive_practice 1`] = `"f7289fefb068454d0e2462dbea2e89fef3759e7dd2062abc98deff76f2c0a5d4"`;
 
-exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：獨立路由 badges 1`] = `"2a8dbb8a7a40f8c416d44c16a375a93113250ec32fdca95205c7009c3c7dad92"`;
+exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：獨立路由 badges 1`] = `"79599b176325431322943406508c56d36b6c8385da12db688ba547934077e20d"`;
 
-exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：獨立路由 canvas_lab 1`] = `"ef2e58729e09b5c76543a699cb7e03d40d996f73ec2decf20391e0daea21f2ce"`;
+exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：獨立路由 canvas_lab 1`] = `"8a971038deebc1754d769ee4206bc872ab3b81a82c1ea4d515323682cc143b14"`;
 
-exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：獨立路由 step_solver 1`] = `"2b3af5e43316479cf9602475fbbba6d4c77e48c443d00361dbeb30b143f24db7"`;
+exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：獨立路由 step_solver 1`] = `"40d39352992e2a4e325be191b6aed64572a8ed1167e6386abd9ee4eee0b5c6ab"`;
 
-exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：黎曼和教具 1`] = `"8ef19f3dd5e809b3c815a4d9eaec34542d2a1b8a5e7fd2a54e8527f1886ff4a2"`;
+exports[`微積分實際畫面英文與繁中回歸 > 繁中基準：黎曼和教具 1`] = `"2e89cba1ed67b112ef6c7220e873771b03dac86f6fd1f68ded78f2497e7b982a"`;

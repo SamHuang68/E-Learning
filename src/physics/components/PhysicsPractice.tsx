@@ -1,3 +1,4 @@
+import { SolutionFigure, ConceptFigure } from '../../components/ConceptFigure'
 import { useI18n } from '../../i18n/i18n'
 import React, { useState } from 'react'
 import type { PhysicsUnit } from '../data/curriculum'
@@ -184,6 +185,7 @@ export const PhysicsPractice: React.FC<Props> = ({
             </p>
           </div>
 
+          <ConceptFigure path={unit.key} key={unit.id} title={unit.title} concepts={unit.concepts} questions={unit.questions} />
           {/* 第一性原理與核心觀念清單 */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#34d399', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
@@ -381,6 +383,7 @@ export const PhysicsPractice: React.FC<Props> = ({
                     : locale === 'en' ? '❌ Incorrect — review the solution:' : '❌ 答錯了，請研讀解析：'}
                 </div>
                 <div className="sol-body">
+                  <SolutionFigure key={q.id} q={q} given={selectedOption} />
                   <MathFormula math={q.solution} />
                 </div>
               </div>

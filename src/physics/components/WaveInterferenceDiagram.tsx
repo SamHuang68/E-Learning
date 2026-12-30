@@ -1,3 +1,4 @@
+import { Interference } from '../../components/LabFigure'
 import { useI18n } from '../../i18n/i18n'
 
 /** Teaching-only Young double-slit sketch. Not a lab measurement. */
@@ -57,6 +58,7 @@ export function WaveInterferenceDiagram() {
           {t('physics.interference.svgNote')}
         </text>
       </svg>
+      <Interference />
       <figcaption>
         <strong>{t('physics.interference.caption')}</strong>
         <span>{t('physics.interference.honesty')}</span>

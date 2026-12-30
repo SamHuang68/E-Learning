@@ -1,3 +1,4 @@
+import { ReadingFigure } from '../../components/ReadingFigure'
 import React, { useState } from 'react'
 import { BOBA_DIALOGUES, CHINESE_SUPPORT_EN, type BobaDialogueItem } from '../data/bobaZhDialogues'
 import { playCorrectSound } from '../../engine/audioSynthesizer'
@@ -201,6 +202,7 @@ export const BobaZhLab: React.FC<Props> = ({ onEarnXp }) => {
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', marginTop: '0.3rem' }}>
+            <ReadingFigure key={localizedItem.dialogueLines[0]?.zh} text="" turns={localizedItem.dialogueLines} />
             {localizedItem.dialogueLines.map((line, lIdx) => (
               <div
                 key={lIdx}

@@ -1,3 +1,4 @@
+import { ReadingFigure } from '../../components/ReadingFigure'
 import React, { useState } from 'react'
 import { CHINESE_SUPPORT_EN, RECHAO_DIALOGUES, type RechaoDialogueItem } from '../data/rechaoZhDialogues'
 import { playCorrectSound } from '../../engine/audioSynthesizer'
@@ -151,6 +152,7 @@ export const RechaoZhLab: React.FC<Props> = ({ onEarnXp }) => {
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', marginTop: '0.3rem' }}>
+            <ReadingFigure key={localizedItem.dialogueLines[0]?.zh} text="" turns={localizedItem.dialogueLines} />
             {activeItem.dialogueLines.map((line, lIdx) => (
               <div
                 key={lIdx}
