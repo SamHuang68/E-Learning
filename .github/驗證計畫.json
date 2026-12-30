@@ -16,7 +16,7 @@
   "cases": [
     {
       "id": "逐題圖解及互動回歸",
-      "reason": "核對各科真實題庫與圖解鍵、答後顯示、物理題解、手機版教具、計概指令週期及畫面基準。",
+      "reason": "核對各科真實題庫與圖解鍵、答後顯示、物理題解、手機版教具、計概指令週期及畫面基準。 核對開發工具安全修補後的相容性。",
       "kind": "command",
       "command": [
         "node",
@@ -44,6 +44,7 @@
         "src/cs/components/csSecondaryEnglishRender.test.tsx"
       ],
       "changes": [
+        "package-lock.json",
         "src/chemistry/components/ChemistryErrorVault.tsx",
         "src/chemistry/components/ChemistryMockExam.tsx",
         "src/chemistry/components/ChemistryPractice.tsx",
@@ -1787,7 +1788,7 @@
     },
     {
       "id": "網站產品建置",
-      "reason": "保留八科教材更新所需資產、型別、產品建置、離線快取與完整性門檻。",
+      "reason": "保留八科教材更新所需資產、型別、產品建置、離線快取與完整性門檻。 核對開發工具安全修補後的相容性。",
       "kind": "command",
       "command": [
         "node",
@@ -1798,6 +1799,7 @@
         "node_modules/vite/bin/vite.js"
       ],
       "changes": [
+        "package-lock.json",
         "src/chemistry/components/ChemistryErrorVault.tsx",
         "src/chemistry/components/ChemistryMockExam.tsx",
         "src/chemistry/components/ChemistryPractice.tsx",
