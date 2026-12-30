@@ -1,4 +1,5 @@
-﻿import React, { useState } from 'react'
+﻿import { ReadingFigure } from '../../components/ReadingFigure'
+import React, { useState } from 'react'
 import { CHINESE_SUPPORT_EN, GHOST_FESTIVAL_DIALOGUES, type GhostFestivalDialogueItem } from '../data/ghostFestivalZhDialogues'
 import { playCorrectSound, playWrongSound } from '../../engine/audioSynthesizer'
 import { useI18n } from '../../i18n/i18n'
@@ -207,6 +208,7 @@ export const GhostFestivalZhLab: React.FC<Props> = ({ onEarnXp }) => {
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', marginTop: '0.3rem' }}>
+            <ReadingFigure key={localizedItem.dialogueLines[0]?.zh} text="" turns={localizedItem.dialogueLines} />
             {localizedItem.dialogueLines.map((line, lIdx) => (
               <div
                 key={lIdx}

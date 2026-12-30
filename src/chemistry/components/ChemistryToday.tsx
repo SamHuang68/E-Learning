@@ -1,3 +1,4 @@
+import { ConceptFigure } from '../../components/ConceptFigure'
 import React from 'react'
 import type { ChemistryGradeInfo, ChemistryUnit } from '../data/curriculum'
 import { chemistryStrandMessageKey } from '../data/curriculum'
@@ -137,6 +138,7 @@ export const ChemistryToday: React.FC<Props> = ({
       </section>
 
       {/* 當前單元核心概念速讀 Concept Cards */}
+      <ConceptFigure path={currentUnit.key} key={currentUnit.key} title={currentUnit.title} concepts={currentUnit.concepts} questions={currentUnit.questions} />
       <section className="concepts-section">
         <h3>
           💡 {locale === 'en'

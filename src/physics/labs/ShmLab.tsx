@@ -1,3 +1,4 @@
+import { Measure } from '../../components/LabFigure'
 import React, { useState } from 'react'
 import { MeasurementUncertaintyCallout } from '../components/MeasurementUncertaintyCallout'
 
@@ -405,6 +406,7 @@ export const ShmLab: React.FC = () => {
           <Checklist />
         </div>
       </div>
+      <Measure name={['擺動中的能量轉換', 'Pendulum energy transfer']} rows={[['Eₚ',pe],['Eₖ',ke],['E',totalEnergy]]} unit="J" />
     </div>
   )
 }

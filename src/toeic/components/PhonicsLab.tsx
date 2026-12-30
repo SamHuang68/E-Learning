@@ -1,3 +1,4 @@
+import { MouthFigure } from '../../components/ReadingFigure'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   isSpeechSupported,
@@ -224,6 +225,7 @@ export function PhonicsLab({ mastered, onMaster, onXp }: Props) {
           </div>
         </div>
       </header>
+      <MouthFigure />
 
       <div className="kana-toolbar">
         <div className="mode-tabs">

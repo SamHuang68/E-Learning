@@ -1,3 +1,4 @@
+import { Measure } from './LabFigure'
 import { jaTeachingCopy } from '../i18n/jaTeachingCopy'
 import type { CSSProperties } from 'react'
 import type { JlptLevel, Unit } from '../data/course'
@@ -227,6 +228,7 @@ export function TodayView({
         <b>{t('todayView.startTest')}</b>
       </button>
 
+      <Measure name={['本單元完成比例', 'Unit completion']} rows={[[['單字','Vocabulary'],vocabPct],[['閱讀','Reading'],readingPct]]} unit="%" />
       <div className="unit-map">
         <h3>{jlptMapTitle(level, t)}</h3>
         <p>{jlptMapDesc(level, t)}</p>

@@ -1,3 +1,4 @@
+import { ConceptFigure } from '../../components/ConceptFigure'
 import { useRef, useState } from 'react'
 import { CS_TEXTBOOK_CHAPTERS, type TextbookChapter } from '../data/textbookData'
 import { csStrandMessageKey } from '../data/curriculum'
@@ -244,6 +245,7 @@ export function CsTextbookReader({ onOpenArchMap }: Props = {}) {
             </div>
           </div>
 
+          <ConceptFigure path={"cs" + currentChapter.chapterNumber} key={currentChapter.id} title={currentChapter.title} concepts={currentChapter.architecturalDeepDive.keySubsystems.map(sub => sub.name + " · " + sub.role + " — " + sub.technicalMechanism)} />
           <div
             role="group"
             aria-label={ui.filter}

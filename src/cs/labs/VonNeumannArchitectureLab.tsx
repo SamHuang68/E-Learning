@@ -1,4 +1,5 @@
-﻿import React, { useState } from 'react'
+﻿import '../../components/readingFigure.css'
+import React, { useState } from 'react'
 import { playCorrectSound } from '../../engine/audioSynthesizer'
 import { useI18n } from '../../i18n/i18n'
 
@@ -276,6 +277,7 @@ export const VonNeumannArchitectureLab: React.FC<Props> = ({ onEarnXp }) => {
           <span style={{ fontSize: '0.72rem', color: 'var(--muted)' }}>{copy('GPU 顯示輸出與 DAC 揚聲器音訊', 'GPU display output and DAC speaker audio')}</span>
         </div>
       </div>
+      <figure className="reading-figure"><figcaption>{currentInfo.bus}</figcaption><div className="word-parts">{Object.entries(stepLabels).map(([id,step])=><span key={id} className={cycleStep===id?'focus-word':''}>{step.title}</span>)}</div><p>{currentInfo.desc}</p></figure>
     </div>
   )
 }

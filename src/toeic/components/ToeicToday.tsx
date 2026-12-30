@@ -1,3 +1,4 @@
+import { Measure } from '../../components/LabFigure'
 import type { CSSProperties } from 'react'
 import type { ToeicCertificate, ToeicUnit } from '../data/certificates'
 import type { ToeicProgress } from '../../utils/storage'
@@ -225,6 +226,7 @@ export function ToeicToday({
         <b>{t('todayView.startTest')}</b>
       </button>
 
+      <Measure name={['本單元完成比例', 'Unit completion']} rows={[[['單字','Vocabulary'],vocabPct],[['聽力','Listening'],listenPct]]} unit="%" />
       <div className="unit-map">
         <h3>{displayCert.mapTitle}</h3>
         <p>{displayCert.mapDesc}</p>

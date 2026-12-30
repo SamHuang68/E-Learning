@@ -1,4 +1,5 @@
-﻿import React, { useState } from 'react'
+﻿import { Measure } from '../../components/LabFigure'
+import React, { useState } from 'react'
 import { playCorrectSound } from '../../engine/audioSynthesizer'
 import { useI18n } from '../../i18n/i18n'
 
@@ -254,6 +255,7 @@ export const CacheMappingLab: React.FC<Props> = ({ onEarnXp }) => {
           </div>
         </div>
       </div>
+      <Measure name={['位址欄位分配', 'Address fields']} rows={[['Tag',tagBits],['Index',indexBits],['Offset',offsetBits]]} unit="bit" />
     </div>
   )
 }

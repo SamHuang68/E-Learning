@@ -1,3 +1,4 @@
+import { SolutionFigure } from '../../components/ConceptFigure'
 import React, { useLayoutEffect, useRef, useState } from 'react'
 import { CS_CURRICULUM, type CsQuestion } from '../data/curriculum'
 import { CS_MOCK_EXAMS } from '../data/mockExams'
@@ -146,6 +147,7 @@ export const CsErrorVault: React.FC<Props> = ({ errorQuestionIds = [], onRemoveE
                 <strong style={{ fontSize: '0.76rem', color: '#2563eb', display: 'block', marginBottom: '0.25rem' }}>
                   💡 <span lang={locale}>{t('vault.explain')}</span>
                 </strong>
+                <SolutionFigure key={q.id} q={q} />
                 <ol style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.74rem', lineHeight: 1.5, color: 'var(--text)' }}>
                   {q.solution.map((step, sIdx) => (
                     <li key={sIdx}>{step}</li>

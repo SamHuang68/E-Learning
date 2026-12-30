@@ -1,3 +1,4 @@
+import { Measure } from '../../components/LabFigure'
 import React, { useState } from 'react'
 import { BAR_MODEL_PRESETS } from '../data/diagramPresets'
 import { BAR_MODEL_PRESETS_EN } from '../data/diagramPresets.en'
@@ -157,6 +158,7 @@ export const BarModelSolver: React.FC = () => {
           </div>
         </div>
       </div>
+      <Measure name={['解題步驟', 'Solution steps']} rows={[[['已展開','Shown'],currentStep],[['全部','Total'],preset.solutionSteps.length]]} unit="" />
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import { AnswerPair } from './ReadingFigure'
 import { useMemo, useState } from 'react'
 import {
   enScenarios,
@@ -137,6 +138,7 @@ export function ScenarioPlayer({ track, scenarios, onComplete, onExit }: Props) 
           segments={audioSegments}
         />
         <div className="choice-grid">
+          {picked && <AnswerPair given={picked.text} answer={beat.options.find(o => o.correct)?.text ?? picked.text} />}
           {beat.options.map((option) => {
             const done = pickedText !== null
             const isPicked = pickedText === option.text

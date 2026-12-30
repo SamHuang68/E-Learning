@@ -1,3 +1,4 @@
+import { SolutionFigure } from '../../components/ConceptFigure'
 import { useI18n } from '../../i18n/i18n'
 /**
  * 臺灣 108 課綱物理 · 錯題弱點診斷與實驗室直通筆記本 (Physics Error Vault & Lab Teleportation)
@@ -595,6 +596,7 @@ export const PhysicsErrorVault: React.FC<PhysicsErrorVaultProps> = ({
                   </div>
 
                   <div className="vault-solution-body katex-scroll-protection">
+                    <SolutionFigure key={q.id} q={q} />
                     <MathFormula math={q.solution} />
                   </div>
 
@@ -648,6 +650,7 @@ export const PhysicsErrorVault: React.FC<PhysicsErrorVaultProps> = ({
 
                         </div>
                         <div className="vault-step-content-text katex-scroll-protection">
+                          <SolutionFigure key={q.id} q={q} />
                           <MathFormula math={q.solution} />
                         </div>
                       </div>
@@ -711,4 +714,3 @@ export const PhysicsErrorVault: React.FC<PhysicsErrorVaultProps> = ({
     </div>
   )
 }
-

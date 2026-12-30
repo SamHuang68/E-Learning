@@ -1,3 +1,4 @@
+import { ReadingFigure } from './ReadingFigure'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { SpeakableCard } from '../data/practiceTypes'
 import { useI18n } from '../i18n/i18n'
@@ -117,6 +118,7 @@ export function SpeakingLab({ prompts, lang = 'ja', onComplete }: Props) {
         <div className="flash-face">
           <strong lang={promptLang(prompt, lang)}>{promptTitle(prompt)}</strong>
           <p lang={promptLang(prompt, lang)}>{promptText(prompt)}</p>
+          <ReadingFigure text={promptText(prompt)} />
           {'meaning' in prompt ? (
             <span className="flash-meaning">{prompt.meaning}</span>
           ) : null}

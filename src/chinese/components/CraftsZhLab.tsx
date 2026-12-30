@@ -1,4 +1,5 @@
-﻿import React, { useState } from 'react'
+﻿import { ReadingFigure } from '../../components/ReadingFigure'
+import React, { useState } from 'react'
 import { CHINESE_SUPPORT_EN, CRAFTS_DIALOGUES, type CraftsDialogueItem } from '../data/craftsZhDialogues'
 import { playCorrectSound } from '../../engine/audioSynthesizer'
 import { useI18n } from '../../i18n/i18n'
@@ -146,6 +147,7 @@ export const CraftsZhLab: React.FC<Props> = ({ onEarnXp }) => {
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', marginTop: '0.3rem' }}>
+            <ReadingFigure key={localizedItem.dialogueLines[0]?.zh} text="" turns={localizedItem.dialogueLines} />
             {activeItem.dialogueLines.map((line, lIdx) => (
               <div
                 key={lIdx}

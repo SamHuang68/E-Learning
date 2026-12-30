@@ -1,3 +1,4 @@
+import { Measure } from '../../components/LabFigure'
 import React, { useState } from 'react'
 import { useI18n } from '../../i18n/i18n'
 
@@ -172,6 +173,7 @@ export const BlocksLab: React.FC<Props> = ({ onXp }) => {
           {copy(`連續挑戰成功：${streak} 次`, `Successful streak:${streak}`)}
         </p>
       )}
+      <Measure name={['位值分解', 'Place values']} rows={[['10 × '+tens,tens*10],['1 × '+ones,ones]]} unit="" />
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import { Measure } from '../../components/LabFigure'
 import React, { useState } from 'react'
 import { useI18n } from '../../i18n/i18n'
 import { pickUi } from '../../i18n/pickUi'
@@ -470,6 +471,7 @@ export const GasLawLab: React.FC = () => {
           </div>
         </div>
       </div>
+      <Measure name={['等溫比較｜體積加倍，壓力減半', 'Isothermal comparison · double volume halves pressure']} rows={[['V',pressureAtm],['2V',pressureAtm/2],['3V',pressureAtm/3]]} unit="atm" />
     </div>
   )
 }

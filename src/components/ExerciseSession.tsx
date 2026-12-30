@@ -1,3 +1,4 @@
+import { AnswerPair } from './ReadingFigure'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   gradeAnswer,
@@ -220,6 +221,7 @@ export function ExerciseSession({
           submitAnswer,
         })}
 
+        {feedback !== null && <AnswerPair given={selectedChoice} answer={exercise.answer} />}
         {feedback !== null && (
           <p
             id="exercise-grade-status"

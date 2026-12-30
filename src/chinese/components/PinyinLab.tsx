@@ -1,4 +1,5 @@
-﻿import React, { useEffect, useMemo, useRef, useState } from 'react'
+﻿import { MouthFigure } from '../../components/ReadingFigure'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import {
   CHINESE_SUPPORT_EN,
   CHINESE_TONES,
@@ -453,6 +454,7 @@ export const PinyinLab: React.FC<Props> = ({ onEarnXp }) => {
           segments={audioSegments}
         />
       )}
+      <MouthFigure />
     </div>
   )
 }

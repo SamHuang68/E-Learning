@@ -1,3 +1,4 @@
+import { AnswerPair } from '../../../../components/ReadingFigure'
 import React, { useState } from 'react'
 import { CALCULUS_PROBLEMS } from '../../data/calculusProblems'
 import { localizeCalculusProblem } from '../../data/calculusProblemEnglish'
@@ -114,6 +115,7 @@ export const CalculusAssessmentWidget: React.FC<Props> = ({
               <strong>{selectedOpt === activeProblem.correctIndex
                 ? copy('回答正確！', 'Correct!')
                 : copy('解析與幾何破題引導：', 'Explanation and geometric strategy:')}</strong>
+              {activeProblem.options && activeProblem.correctIndex !== undefined && <AnswerPair given={selectedOpt === null ? null : activeProblem.options[selectedOpt]} answer={activeProblem.options[activeProblem.correctIndex]} />}
               <p>{activeProblem.explanation}</p>
             </div>
           </div>

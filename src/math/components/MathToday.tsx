@@ -1,3 +1,4 @@
+import { ConceptFigure } from '../../components/ConceptFigure'
 import { localizeMathStrand, mathTeachingCopy } from '../../i18n/mathTeachingCopy'
 import React from 'react'
 import type { MathGradeInfo, MathUnit } from '../data/curriculum'
@@ -134,6 +135,7 @@ export const MathToday: React.FC<Props> = ({
       </section>
 
       {/* 當前單元核心概念速讀 Concept Cards */}
+      <ConceptFigure path={currentUnit.key} key={currentUnit.key} title={currentUnit.title} concepts={currentUnit.concepts} questions={currentUnit.questions} />
       <section className="concepts-section">
         <h3>💡 {t('math.today.concepts', { n: currentUnit.id })}</h3>
         <div className="concept-cards-grid">

@@ -1,3 +1,4 @@
+import { AnswerPair } from './ReadingFigure'
 import { useEffect, useMemo, useState } from 'react'
 import { enMockQuestions } from '../data/mock/en'
 import { jaMockQuestions } from '../data/mock/ja'
@@ -124,6 +125,7 @@ export function MockExam({
                 : '請依弱項標籤回到練習區複習。'}
             </p>
           </div>
+          {summary.results.map((r,i) => <details key={r.id}><summary>{i+1} · {bank[i].prompt}</summary><AnswerPair given={r.selected} answer={bank[i].answer} /></details>)}
           <div className="flash-actions">
             {onExit ? (
               <button type="button" className="primary-btn inline" onClick={onExit}>

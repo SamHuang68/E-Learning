@@ -1,3 +1,4 @@
+import { StudyFigure } from './StudyFigure'
 import type { LangId } from '../utils/storage'
 import { useI18n } from '../i18n/i18n'
 import { LocaleToggle } from '../i18n/LocaleComponents'
@@ -42,6 +43,7 @@ export function TrackSwitcher({ current, onBackHub, onSwitchLang }: Props) {
           ))}
         </select>
       </label>
+      <StudyFigure key={current} id={current} />
     </div>
   )
 }

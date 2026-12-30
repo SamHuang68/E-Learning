@@ -1,3 +1,4 @@
+import { ReadingFigure } from '../../components/ReadingFigure'
 import React, { useState } from 'react'
 import { CHINESE_SUPPORT_EN, FALSE_FRIENDS_DATA, type FalseFriendItem } from '../data/falseFriends'
 import { useI18n } from '../../i18n/i18n'
@@ -183,6 +184,7 @@ export const FalseFriendsLab: React.FC<Props> = ({ onEarnXp }) => {
               </button>
             </div>
             <strong style={{ fontSize: '0.9rem', display: 'block' }}>{selectedItem.exampleSentenceZh}</strong>
+            <ReadingFigure text={selectedItem.exampleSentenceZh} />
             <div lang="zh-Latn" style={{ fontSize: '0.72rem', color: '#f59e0b' }}>{selectedItem.examplePinyin}</div>
             <div lang={locale === 'en' ? 'en' : 'ja'} style={{ fontSize: '0.74rem', color: 'var(--muted)', marginTop: '0.2rem' }}>
               {localizedItem.exampleTranslationJa}

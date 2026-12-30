@@ -1,3 +1,4 @@
+import { StudyFigure } from './components/StudyFigure'
 import { localizeTrackRadar } from './i18n/radarI18n'
 import { localizeBadge } from './i18n/badgeI18n'
 import { useState, useEffect, useMemo, useCallback } from 'react'
@@ -345,6 +346,7 @@ export function Hub({ onChoose, onOpenPrivacy }: Props) {
           >
             {t('hub.todayCta', { cta: todayTrack.cta })}
           </button>
+          <StudyFigure key={todayId} id={todayId} />
         </div>
       </section>
         </div>
@@ -394,6 +396,7 @@ export function Hub({ onChoose, onOpenPrivacy }: Props) {
         <div className="hub-grid eight-track-grid">
           {visibleTracks.map((track) => (
             <article key={track.id} className={`hub-card ${track.extraClass}`} data-track={track.id}>
+              <StudyFigure id={track.id} preview />
               <button type="button" className="hub-card-hit" onClick={track.onClick}>
                 <div className="hub-card-header">
                   <div className={`hub-card-mark ${track.markClass}`}>{track.mark}</div>

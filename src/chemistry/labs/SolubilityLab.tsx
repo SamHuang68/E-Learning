@@ -1,3 +1,4 @@
+import { Measure } from '../../components/LabFigure'
 import React, { useState, useMemo } from 'react'
 import { useI18n } from '../../i18n/i18n'
 import { pickUi } from '../../i18n/pickUi'
@@ -455,6 +456,7 @@ export const SolubilityLab: React.FC = () => {
           </div>
         </div>
       </div>
+      <Measure name={['質量守恆', 'Mass balance']} rows={[[['加入','Added'],soluteAdded],[['溶解','Dissolved'],dissolved],[['未溶','Solid'],precipitated]]} unit="g" />
     </div>
   )
 }

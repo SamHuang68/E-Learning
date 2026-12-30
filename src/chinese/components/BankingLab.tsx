@@ -1,4 +1,5 @@
-﻿import React, { useState } from 'react'
+﻿import { ReadingFigure } from '../../components/ReadingFigure'
+import React, { useState } from 'react'
 import { BANKING_DIALOGUES, CHINESE_SUPPORT_EN, type BankingDialogueItem } from '../data/bankingDialogues'
 import { playCorrectSound } from '../../engine/audioSynthesizer'
 import { useI18n } from '../../i18n/i18n'
@@ -138,6 +139,7 @@ export const BankingLab: React.FC<Props> = ({ onEarnXp }) => {
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', marginTop: '0.3rem' }}>
+            <ReadingFigure key={localizedItem.dialogueLines[0]?.zh} text="" turns={localizedItem.dialogueLines} />
             {activeItem.dialogueLines.map((line, lIdx) => (
               <div
                 key={lIdx}

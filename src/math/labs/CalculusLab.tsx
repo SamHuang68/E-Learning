@@ -1,3 +1,4 @@
+import { Sampling } from '../../components/LabFigure'
 import { useCalculusCopy } from '../../i18n/calculusCopy'
 import React, { useState } from 'react'
 import { MathFormula } from '../components/MathFormula'
@@ -268,6 +269,7 @@ export const CalculusLab: React.FC = () => {
           )}
         </div>
       </div>
+      <Sampling f={f} x={labMode==='integral'?intA:x0} h={1} area={labMode==='integral'} b={intB} n={8} />
     </div>
   )
 }

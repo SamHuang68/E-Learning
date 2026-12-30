@@ -1,4 +1,5 @@
-﻿import React, { useState } from 'react'
+﻿import { AnswerPair } from '../../components/ReadingFigure'
+import React, { useState } from 'react'
 import { CHINESE_SUPPORT_EN, TONE_DRILLS, type ToneDrillItem } from '../data/toneDrills'
 import { playCorrectSound, playWrongSound } from '../../engine/audioSynthesizer'
 import { useI18n } from '../../i18n/i18n'
@@ -156,6 +157,8 @@ export const ToneListeningLab: React.FC<Props> = ({ onEarnXp }) => {
         </div>
 
         {/* 提交後的辨析解析 */}
+        {hasSubmitted && <TonePair words={[currentDrill.pairA.pinyin,currentDrill.pairB.pinyin]} en={locale==='en'} />}
+        {hasSubmitted && <AnswerPair given={selectedAnswer==='A'?currentDrill.pairA.pinyin:currentDrill.pairB.pinyin} answer={isPlayingTarget==='A'?currentDrill.pairA.pinyin:currentDrill.pairB.pinyin} />}
         {hasSubmitted && (
           <div className="tone-drill-feedback">
             <div className="tone-drill-result" style={{ color: selectedAnswer === isPlayingTarget ? '#10b981' : '#ef4444' }}>
@@ -180,4 +183,21 @@ export const ToneListeningLab: React.FC<Props> = ({ onEarnXp }) => {
       </div>
     </div>
   )
+}
+
+function TonePair({ words,en }: { words:string[]; en:boolean }) {
+  const accents = ['\u0304','\u0301','\u030c','\u0300']
+  const contours = ['M14 19H134','M14 58Q69 63 134 19','M14 78Q57 142 134 39','M14 19L134 99']
+  const marks = words.map(w=>[...w.normalize('NFD')].filter(c=>accents.includes(c)))
+  if (marks.some(m=>m.length!==1)) return null
+  return <figure className="reading-figure">
+    <figcaption>{en?'Citation tones · pitch over time':'單字調對照 · 由左往右看音高變化'}</figcaption>
+    <svg viewBox="0 0 320 138" textAnchor="middle" role="img" aria-label={words.join(' / ')}>
+      {words.map((word,i)=><g key={i} transform={'translate('+(6+160*i)+' 0)'}>
+        {[19,39,59,79,99].map(y=><path key={y} d={'M10 '+y+'h128'} stroke="currentColor" opacity=".22"/>)}
+        <path d={contours[accents.indexOf(marks[i][0])]} fill="none" stroke={i?'#b5663a':'#39846f'} strokeWidth="5" strokeLinecap="round"/>
+        <text x="74" y="129" fontSize="18" fill="currentColor">{word}</text>
+      </g>)}
+    </svg>
+  </figure>
 }

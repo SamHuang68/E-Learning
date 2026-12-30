@@ -1,3 +1,4 @@
+import { SolutionFigure } from '../../components/ConceptFigure'
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import {
   MOCK_EXAMS,
@@ -421,6 +422,7 @@ export const MathMockExam: React.FC<Props> = ({ onExit }) => {
             </div>
           )}
 
+          {exam.questions.map((q, idx) => <details key={q.id}><summary>{idx + 1} · {q.title}</summary><SolutionFigure key={q.id} q={q} given={answers[idx]} /><MathFormula math={q.solution} block /></details>)}
           <div className="result-actions">
             <button type="button" className="btn-primary" onClick={() => setIsStarted(false)}>
               {copy('再測一次', 'Try again')}

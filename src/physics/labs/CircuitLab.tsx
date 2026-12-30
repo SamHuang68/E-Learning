@@ -1,3 +1,4 @@
+import { Measure } from '../../components/LabFigure'
 import React, { useState } from 'react'
 
 /**
@@ -303,6 +304,8 @@ export const CircuitLab: React.FC = () => {
           </div>
         </div>
       </div>
+      <Measure name={['支路電流與總電流', 'Resistor and supply currents']} rows={[['I₁',i1],['I₂',i2],['I',totalCurrent]]} unit="A" />
+      <Measure name={['電阻兩端電壓與電源', 'Voltage drops and supply']} rows={[['V₁',v1],['V₂',v2],['V',voltage]]} unit="V" />
     </div>
   )
 }

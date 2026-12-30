@@ -1,3 +1,4 @@
+import { SolutionFigure, ConceptFigure } from '../../components/ConceptFigure'
 import React, { useState } from 'react'
 import { CS_CURRICULUM, csStrandMessageKey, type CsUnit, type CsQuestion } from '../data/curriculum'
 import { playCorrectSound, playWrongSound } from '../../engine/audioSynthesizer'
@@ -75,6 +76,7 @@ export const CsPractice: React.FC<Props> = ({
               {t(csStrandMessageKey(currentUnit.strand))} · {csTeachingCopy(locale, currentUnit.band)}
             </span>
             <h3>{currentUnit.title}</h3>
+            <ConceptFigure path={"cs" + currentUnit.id.split("-")[2]} key={currentUnit.id} title={currentUnit.title} concepts={currentUnit.concepts} questions={currentUnit.questions} />
             <span className="cs-practice-overview-subtitle">{currentUnit.subtitle}</span>
           </div>
         </div>
@@ -175,6 +177,7 @@ export const CsPractice: React.FC<Props> = ({
                   <strong className="cs-practice-feedback-title">
                     {copy('💡 步驟式深度解析：', '💡 Step-by-step explanation:')}
                   </strong>
+                  <SolutionFigure key={q.id} q={q} given={chosenOpt} />
                   <ol>
                     {q.solution.map((step, sIdx) => (
                       <li key={sIdx}>{step}</li>

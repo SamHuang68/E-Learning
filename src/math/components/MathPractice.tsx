@@ -1,3 +1,4 @@
+import { SolutionFigure } from '../../components/ConceptFigure'
 import React, { useState } from 'react'
 import type { MathQuestion, MathUnit } from '../data/curriculum'
 import { MathFormula } from './MathFormula'
@@ -264,6 +265,7 @@ export const MathPractice: React.FC<Props> = ({ unit, onBack, onComplete }) => {
             </div>
             <div className="solution-content">
               <strong>{copy('【逐步詳解】', 'Step-by-step solution')}</strong>
+              <SolutionFigure key={currentQ.id} q={currentQ} given={selectedOption ?? fillInput} />
               <MathFormula math={currentQ.solution} block={true} />
             </div>
             {currentQ.competency && (

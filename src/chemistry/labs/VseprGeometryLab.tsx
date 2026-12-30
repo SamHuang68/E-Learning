@@ -1,3 +1,4 @@
+import { Orbit } from '../../components/LabFigure'
 import React, { useState } from 'react'
 import { useI18n } from '../../i18n/i18n'
 import { pickUi } from '../../i18n/pickUi'
@@ -386,6 +387,7 @@ export const VseprGeometryLab: React.FC = () => {
           </div>
         </div>
       </div>
+      <Orbit bp={bp} lp={lp} />
     </div>
   )
 }

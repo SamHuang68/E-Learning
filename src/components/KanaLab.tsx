@@ -1,3 +1,4 @@
+import { MouthFigure } from './ReadingFigure'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   LEARN_ORDER,
@@ -270,6 +271,7 @@ export function KanaLab({ onXp, onProgressChange }: Props) {
           </button>
         </div>
       </header>
+      <MouthFigure />
 
       <div className="kana-toolbar">
         <div className="mode-tabs">

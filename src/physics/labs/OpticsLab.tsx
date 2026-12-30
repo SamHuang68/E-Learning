@@ -1,3 +1,4 @@
+import { Measure } from '../../components/LabFigure'
 import React, { useState } from 'react'
 
 /**
@@ -442,6 +443,7 @@ export const OpticsLab: React.FC = () => {
           </div>
         </div>
       </div>
+      <Measure name={['入射與折射角｜全反射時無折射光', 'Angles · no transmitted ray during total reflection']} rows={[['θ₁',theta1Deg],...(isTir?[]:[['θ₂',theta2Deg] as [string,number]])]} unit="°" />
     </div>
   )
 }

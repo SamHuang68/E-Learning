@@ -1,4 +1,5 @@
-﻿import React, { useState } from 'react'
+﻿import { AnswerPair, ReadingFigure } from '../../components/ReadingFigure'
+import React, { useState } from 'react'
 import { AI_CLOUD_SCENARIOS, type AiCloudScenarioItem } from '../data/aiCloudDialogues'
 import { useI18n } from '../../i18n/i18n'
 import { playCorrectSound, playWrongSound } from '../../engine/audioSynthesizer'
@@ -134,6 +135,7 @@ export const AiCloudLab: React.FC<Props> = ({ onEarnXp, instructionLang = 'zh' }
           {showScript && (
             <div style={{ background: 'var(--surface-soft)', padding: '0.8rem', borderRadius: '8px', border: '1px solid var(--line)', textAlign: 'left', fontSize: '0.78rem', lineHeight: 1.55, color: 'var(--text)', marginTop: '0.4rem', whiteSpace: 'pre-line' }}>
               {activeItem.audioScript}
+              <ReadingFigure key={activeItem.audioScript} text={activeItem.audioScript} script />
             </div>
           )}
 
@@ -199,6 +201,7 @@ export const AiCloudLab: React.FC<Props> = ({ onEarnXp, instructionLang = 'zh' }
               {submitted[q.id] && (
                 <div style={{ marginTop: '0.6rem', padding: '0.6rem', borderRadius: '8px', background: 'var(--surface-soft)', fontSize: '0.76rem', color: 'var(--muted)', lineHeight: 1.45 }}>
                   💡 <strong>{copy('解析：', '解説：', 'Explanation: ')}</strong> {isJa ? q.explanationJa : q.explanationZh}
+                  <AnswerPair given={q.options[selectedAnswers[q.id]]} answer={q.options[q.correctIndex]} />
                 </div>
               )}
             </div>

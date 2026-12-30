@@ -1,0 +1,59 @@
+.reading-figure, .answer-pair {
+  box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; margin: .9rem 0;
+  padding: clamp(.65rem, 2vw, 1.1rem); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 14px; color: var(--ink);
+  font: 400 .94rem/1.6 var(--font-body, sans-serif); text-align: start; overflow-wrap: anywhere;
+}
+.reading-figure figcaption, .answer-pair small { display: block; font-weight: 750; color: var(--navy); margin-bottom: .55rem; }
+.reading-figure > svg { display: block; width: 100%; max-width: 28rem; height: auto; margin: auto; }
+.reading-figure .turns, .word-parts, .answer-pair { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+.reading-figure .turns { margin: .5rem 0; }
+.reading-figure .turns button, .word-parts span {
+  color: var(--ink); background: var(--surface-soft); padding: .3rem .55rem; border-radius: 8px;
+  border: 1px solid var(--line); font-size: inherit; max-width: 100%; white-space: normal;
+}
+.reading-figure .turns button { min-height: 42px; min-width: 42px; cursor: pointer; }
+.reading-figure .turns i { display:block; height: 3px; border-radius: 2px; background: currentColor; margin-top: .25rem; }
+.reading-figure .turns button[aria-pressed=true], .reading-figure .focus-word { color: var(--surface); background: var(--navy); text-decoration: underline; text-underline-offset: .2em; }
+.reading-figure button:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.reading-figure p { margin: .55rem 0; }
+.answer-pair { align-items: stretch; }
+.answer-pair > div { flex: 1 1 10rem; min-width: 0; border-inline-start: 4px solid #b36c49; padding-inline-start: .65rem; }
+.answer-pair > div:last-child { border-color: #47886d; }
+.reading-figure .measure { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr) auto; gap: .55rem; align-items: center; margin-block: .35rem; }
+.measure > i { background: var(--surface-soft); height: .9rem; border-radius: 5px; overflow: hidden; }
+.measure b { display: block; background: #42836f; height: 100%; }
+.reading-figure input[type=range] { width: 100%; accent-color: var(--navy); }
+.reading-figure .walk { padding: .45rem .75rem; border-inline-start: 3px solid var(--navy); overflow-x: auto; }
+.reading-figure summary { cursor: pointer; padding: .4rem; }
+
+.reading-figure .figure-path {
+  display: flex; gap: 1.6rem; align-items: stretch; list-style: none;
+  padding: 0; margin: .8rem 0; flex-wrap: wrap;
+}
+.figure-path li {
+  display: grid; place-items: center; position: relative; min-width: 0;
+  flex: 1 1 7rem; text-align: center; border-radius: 12px; padding: .9rem .55rem;
+  color: var(--ink); background: var(--surface-soft); font-size: 1.04rem; font-weight: 650;
+}
+.figure-path .math-formula { max-width: 100%; overflow: auto; }
+.figure-path li:last-child { background: var(--navy); color: var(--surface); }
+.figure-path li + li::before {
+  content: '→'; color: var(--ink); position: absolute; left: -1.55rem; top: calc(50% - .9rem); width: 1.5rem;
+}
+.reading-figure { container-type: inline-size; }
+@container (max-width: 30rem) {
+  .reading-figure .figure-path { flex-direction: column; }
+  .figure-path li { flex: auto; padding: .5rem; }
+  .figure-path li + li::before { content: '↓'; top: -1.7rem; left: calc(50% - .75rem); }
+}
+
+/* 詳解的通用 span 換行規則會破壞 KaTeX 內部的算式群組。 */
+.solution-content .katex-html, .solution-content .katex-base, .solution-content .katex-base span {
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+.solution-content .katex { display: inline-block; white-space: nowrap; }
+
+.reading-figure .measure > strong { font-size: .94rem; }

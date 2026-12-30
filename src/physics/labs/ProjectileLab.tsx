@@ -1,3 +1,4 @@
+import { Measure } from '../../components/LabFigure'
 import React, { useState, useMemo } from 'react'
 import { MeasurementUncertaintyCallout } from '../components/MeasurementUncertaintyCallout'
 
@@ -492,6 +493,7 @@ export const ProjectileLab: React.FC = () => {
         </div>
       </div>
       <MeasurementUncertaintyCallout labId="projectile" />
+      <Measure name={['速度分量大小｜負號表示向下', 'Velocity magnitudes · negative is downward']} rows={[['vₓ',vx],['vᵧ',curVy],['|v|',Math.hypot(vx,curVy)]]} unit="m/s" />
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import { ReadingFigure } from '../../components/ReadingFigure'
 import React, { useEffect, useRef, useState } from 'react'
 import { TOEIC_CHUNK_WEEKS, type BusinessChunk } from '../data/chunks'
 import './ToeicChunkLab.css'
@@ -352,6 +353,7 @@ export const ToeicChunkLab: React.FC<Props> = ({ onBack, onOpenStoryReview, inst
         {/* Mini-Dialog */}
         <div className="mini-dialog-section">
           <h3>{copy('情境迷你對話 (Mini-Dialogue)', '場面別ミニ対話 (Mini-Dialogue)', 'Scenario Mini-Dialogue')}</h3>
+          <ReadingFigure text={activeChunk.miniDialog.speakerA.en + " " + activeChunk.miniDialog.speakerB.en} script />
           <div className="dialog-box">
             <div className="turn-a">
               <span className="avatar">A</span>

@@ -1,3 +1,4 @@
+import { AnswerPair } from '../../../../components/ReadingFigure'
 import React, { useState } from 'react'
 import { MathFormula } from '../../../components/MathFormula'
 import type { DerivationStep } from '../../types'
@@ -101,6 +102,7 @@ export const FormulaStepCard: React.FC<Props> = ({
                 )
               })}
             </div>
+            {hasAnswered && selectedOption !== null && <AnswerPair given={step.checkpoint.options[selectedOption]} answer={step.checkpoint.options[step.checkpoint.correctIndex]} />}
             {hasAnswered && (
               <p className="checkpoint-hint" role="status" aria-atomic="true">
                 {selectedOption === step.checkpoint.correctIndex

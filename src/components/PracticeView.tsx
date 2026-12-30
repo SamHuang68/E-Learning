@@ -1,3 +1,4 @@
+import { ReadingFigure } from './ReadingFigure'
 import { useI18n } from '../i18n/i18n'
 import { jaTeachingCopy, localizeJaPractice } from '../i18n/jaTeachingCopy'
 import { useEffect, useMemo, useState } from 'react'
@@ -227,6 +228,7 @@ export function PracticeView({
               </span>
             )}
             <p lang="ja">{card.sentence}</p>
+            <ReadingFigure text={card.sentence} focus={card.head} />
             {card.sentenceZh && (
               <span className="flash-sentence-zh" lang={locale}>{card.sentenceZh}</span>
             )}

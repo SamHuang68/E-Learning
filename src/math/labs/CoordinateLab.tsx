@@ -1,3 +1,4 @@
+import { Measure } from '../../components/LabFigure'
 import React, { useState, useMemo } from 'react'
 import { MathFormula } from '../components/MathFormula'
 import { useI18n } from '../../i18n/i18n'
@@ -263,6 +264,7 @@ export const CoordinateLab: React.FC = () => {
           )}
         </div>
       </div>
+      <Measure name={['函數取樣｜長條表示絕對值', 'Function samples · absolute lengths']} rows={[...[-1,0,1].map((x):[string,number]=>['f('+x+')',mode==='linear'?linearA*x+linearB:quadA*(x-quadH)**2+quadK])]} unit="" />
     </div>
   )
 }

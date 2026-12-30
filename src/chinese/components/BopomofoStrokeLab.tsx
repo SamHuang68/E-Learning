@@ -1,4 +1,5 @@
-﻿import React, { useState, useRef, useEffect, useCallback } from 'react'
+﻿import { MouthFigure } from '../../components/ReadingFigure'
+import React, { useState, useRef, useEffect, useCallback } from 'react'
 import { CHINESE_SUPPORT_EN as STROKE_SUPPORT_EN, STROKE_CHARACTERS, type ChineseStrokeItem } from '../data/strokeOrders'
 import { CHINESE_SUPPORT_EN as PINYIN_SUPPORT_EN, INITIALS_DATA, FINALS_DATA } from '../data/pinyinBopomofo'
 import { playCorrectSound } from '../../engine/audioSynthesizer'
@@ -341,6 +342,7 @@ export const BopomofoStrokeLab: React.FC<Props> = ({ onEarnXp }) => {
           </div>
         </div>
       )}
+      <MouthFigure />
     </div>
   )
 }

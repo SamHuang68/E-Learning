@@ -1,3 +1,4 @@
+import { Measure } from '../../components/LabFigure'
 import React, { useState, useMemo } from 'react'
 import { PERIODIC_TABLE_ELEMENTS } from '../data/interactiveTools'
 import { useI18n } from '../../i18n/i18n'
@@ -416,6 +417,7 @@ export const PeriodicTableLab: React.FC = () => {
           )}
         </div>
       </div>
+      <Measure name={['各層電子數','Electrons per shell']} rows={current.shells.map((n,i):[string,number]=>['KLMNOPQ'[i],n])} />
     </div>
   )
 }

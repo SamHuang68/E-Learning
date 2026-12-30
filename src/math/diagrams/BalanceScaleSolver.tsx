@@ -1,3 +1,4 @@
+import { Measure } from '../../components/LabFigure'
 import { BALANCE_STEP_TEMPLATES, useMathLabCopy } from '../../i18n/mathLabCopy'
 import React, { useState } from 'react'
 import { BALANCE_PRESETS, type BalanceEquationPreset } from '../data/diagramPresets'
@@ -306,6 +307,7 @@ export const BalanceScaleSolver: React.FC = () => {
           </div>
         </div>
       </div>
+      <Measure name={['天平兩側的重量', 'Weight on each side']} rows={[[['左側','Left'],totalLeftWeight],[['右側','Right'],totalRightWeight]]} unit="" />
     </div>
   )
 }
