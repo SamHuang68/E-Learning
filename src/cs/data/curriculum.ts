@@ -1256,7 +1256,7 @@ export const CS_CURRICULUM: CsUnit[] = [
       {
         id: 'cs-q-406',
         title: 'Linux 完全公平排程器 (CFS) 與紅黑樹 vruntime',
-        question: '現代 Linux 核心的預設 CPU 排程器——完全公平排程器 (Completely Fair Scheduler, CFS)，其決定下一個獲得 CPU 執行權之行程的依據與底層資料結構為何？',
+        question: '在 Linux 傳統的完全公平排程器 (Completely Fair Scheduler, CFS)，決定下一個獲得 CPU 執行權之行程的依據與底層資料結構為何？',
         options: [
           '利用先進先出 (FIFO) 單向鏈結佇列，永遠挑選等待時間最長者',
           '維護一棵以「虛擬運行時間 (vruntime)」為鍵值的紅黑樹 (Red-Black Tree)，每次總是挑選樹中最左側節點 (Leftmost Node, 即 vruntime 最小者) 投入執行',
@@ -1267,7 +1267,7 @@ export const CS_CURRICULUM: CsUnit[] = [
         solution: [
           '第一步：CFS 的設計哲學是模擬「完全理想的多工處理硬體」，讓所有行程獲得與其權重成正比的 CPU 份額。',
           '第二步：CFS 為每個任務追蹤虛擬運行時間 (vruntime = 實際運行時間 × NICE_0_LOAD / 權重)。高優先權任務 vruntime 增長慢，低優先權增長快。',
-          '第三步：就緒任務掛載於自平衡紅黑樹 (O(log N)) 中，最左側節點代表獲得 CPU 服務最少的任務，排程器直接以 O(1) 拾取最左側節點執行。選項 B 完全正確。',
+          '第三步：就緒任務掛載於自平衡紅黑樹 (O(log N)) 中，最左側節點代表虛擬執行時間最小的就緒任務，排程器直接以 O(1) 拾取最左側節點執行。選項 B 完全正確。',
         ],
         explanation: 'Linux CFS 以紅黑樹維護 vruntime，每次調度 vruntime 最小的最左側任務，實現動態嚴格公平性。',
         difficulty: 4,
@@ -1468,7 +1468,7 @@ export const CS_CURRICULUM: CsUnit[] = [
         title: 'Linux 核心並發安全：Lockdep 鎖依賴有向無環圖 (DAG) 驗證',
         question: '在多執行緒與作業系統核心開發中，ABBA 死結 (Deadlock) 極難透過事後日誌重現。Linux 核心內建的「Lockdep (Lock Dependency Validator, Molnar et al.)」如何甚至在死結尚未真實發生前，即可靜態或動態預警潛在死結風險？',
         options: [
-          '為系統中每個鎖定義唯一的「鎖類別 (Lock-Class)」；在每次持鎖期間動態追蹤所有嵌套獲取 (Nested Acquisition) 的前後因果關係，於核心內部構建全局的「鎖依賴有向圖 (Directed Acyclic Graph, DAG)」；每次加鎖前利用圖演算法檢測是否存在環路（Cycle Detection），一旦發現形如 $A \\to B$ 與 $B \\to A$ 的反向加鎖路徑，即使當時並未真正發生死鎖阻塞，Lockdep 也會立即觸發警告並印出完整的鎖調用堆疊',
+          '將遵循相同鎖定規則的鎖歸入同一鎖類別；在每次持鎖期間動態追蹤所有嵌套獲取 (Nested Acquisition) 的前後因果關係，於核心內部構建全局的「鎖相依有向圖 (Directed Graph)」；每次加鎖前利用圖演算法檢測是否存在環路（Cycle Detection），一旦發現形如 $A \\to B$ 與 $B \\to A$ 的反向加鎖路徑，即使當時並未真正發生死鎖阻塞，Lockdep 也會立即觸發警告並印出完整的鎖調用堆疊',
           'Lockdep 會將所有的互斥鎖自動替換為整數 1',
           '在檢測到死結時自動對電腦主機板進行物理降溫',
           '規定作業系統只能使用一個全局大鎖，禁止多執行緒',
@@ -1922,7 +1922,7 @@ export const CS_CURRICULUM: CsUnit[] = [
         title: 'TPU 脈動陣列權重平穩 (Weight-Stationary) 資料流機制',
         question: 'Google TPU 等專用 AI 加速晶片的脈動陣列 (Systolic Array) 廣泛採用「權重平穩 (Weight-Stationary)」資料流架構，其最主要目的為何？',
         options: [
-          '將神經網絡權重永久預載並固定在各個處理單元 (PE) 的暫存器中，讓輸入特徵與部分和 (Partial Sums) 在網格中流動，極大化權重複用率並大幅壓低訪存功耗',
+          '在同一資料區塊的計算期間，將可重用的權重保留在各個處理單元 (PE) 的暫存器中，讓輸入特徵與部分和 (Partial Sums) 在網格中流動，極大化權重複用率並大幅壓低訪存功耗',
           '每次計算一個乘法就立即將權重寫回 DRAM 記憶體',
           '讓晶片所有乘法器每隔 1 微秒重新開機一次',
           '將權重矩陣全部轉換為音訊波形透過揚聲器廣播',

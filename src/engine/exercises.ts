@@ -229,8 +229,8 @@ function buildExercise(
       ...base,
       prompt:
         lang === 'ja'
-          ? `場面「${card.scenario}」に合うレジスターを選んでください。`
-          : `Choose the register for this scenario: ${card.scenario}.`,
+          ? `場面「${card.scenario}」。文末と敬語表現に注目してください。`
+          : `In this setting (${card.scenario}), identify the tone of the wording.`,
       promptZh: card.sentenceZh,
       choices: REGISTERS.map((register) => REGISTER_LABELS[register][lang]),
       answer,

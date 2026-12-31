@@ -345,7 +345,7 @@ export const POS_TABLE: TeachTable = {
     { id: 'conj', cells: [
       { zh: '連接詞', en: 'Conjunction', ja: '接続詞' },
       { zh: '對等（and, but, or）、從屬、相關（both...and）。', en: 'Coordinating, subordinating, and correlative pairs.', ja: '等位・従属・相関。' },
-      { zh: '對等連接詞兩邊的詞性要對得上。', en: 'The two sides of a coordinating conjunction should match.', ja: '等位接続詞の両側は形を揃える。' },
+      { zh: '對等連接詞兩邊的詞性要對得上。', en: 'Parallel infinitives can repeat to or share it. “She likes to write and to read” and “She likes to write and read” are both grammatical.', ja: '等位接続詞の両側は形を揃える。' },
     ] },
     { id: 'det', cells: [
       { zh: '限定詞', en: 'Determiner', ja: '限定詞' },
@@ -534,7 +534,7 @@ export const SOUND_TABLE: TeachTable = {
     { id: 'weak', cells: [
       { zh: '弱讀', en: 'Weak forms', ja: '弱形' },
       en('a, of, to → /ə/'),
-      { zh: '字典音不是語流音。', en: 'A dictionary vowel is not the vowel in fast speech.', ja: '辞書の母音は速い話の母音ではない。' },
+      { zh: '常聽到 /tə/ 與 /əv/。兩者的母音都是 /ə/，子音仍可保留。', en: 'The weak forms /tə/ and /əv/ share the vowel /ə/. Their consonants can remain audible.', ja: '弱形 /tə/ と /əv/ は母音 /ə/ を共有し、子音は残ることがあります。' },
     ] },
     { id: 'link', cells: [
       { zh: '連音', en: 'Linking', ja: '連音' },
@@ -1000,10 +1000,10 @@ export const NONFINITE_DRILLS: PrepDrill[] = [
 export const TRANSITION_DRILLS: PrepDrill[] = [
   {
     id: 'add',
-    stem: { zh: 'The file is late. ___, we sent a copy.（補充）', en: 'The file is late. ___, we sent a copy. (add)', ja: 'The file is late. ___, we sent a copy.（追加）' },
+    stem: { zh: 'The file is late. ___, two pages are missing.（補充）', en: 'The file is late. ___, two pages are missing. (add)', ja: 'The file is late. ___, two pages are missing.（追加）' },
     choices: ['Furthermore', 'However', 'In conclusion'],
     answer: 'Furthermore',
-    why: { zh: '補充。前面已經有一句。', en: 'Addition. A sentence already came first.', ja: '追加。前に文がある。' },
+    why: { zh: '延遲和缺頁都是問題，後句補充第二個缺失。', en: 'Missing pages are a second problem in addition to the delay.', ja: '遅れに加えて、ページの欠落という別の問題を挙げています。' },
   },
   {
     id: 'however',
@@ -1160,10 +1160,10 @@ export const SOUND_DRILLS: PrepDrill[] = [
   },
   {
     id: 'weak',
-    stem: { zh: 'to / of 在快語流裡常變成什麼？', en: 'What do to and of often become in fast speech?', ja: '速い発話で to と of は何になりやすい？' },
+    stem: { zh: '在非重讀音節中，to 與 of 的母音常弱化為哪一種音？', en: 'Which vowel is common in unstressed forms of to and of?', ja: '弱く発音される to と of の母音はどの音になりやすいですか。' },
     choices: ['a weak schwa', 'the dictionary vowel', 'silent'],
     answer: 'a weak schwa',
-    why: { zh: '字典音不是語流音。', en: 'A dictionary vowel is not the vowel in fast speech.', ja: '辞書の母音は速い話の母音ではない。' },
+    why: { zh: '常聽到 /tə/ 與 /əv/。兩者的母音都是 /ə/，子音仍可保留。', en: 'The weak forms /tə/ and /əv/ share the vowel /ə/. Their consonants can remain audible.', ja: '弱形 /tə/ と /əv/ は母音 /ə/ を共有し、子音は残ることがあります。' },
   },
   {
     id: 'link',
@@ -1508,9 +1508,9 @@ export const POS_DRILLS: PrepDrill[] = [
   {
     id: 'and',
     stem: { zh: 'She likes to write and ___.', en: 'She likes to write and ___.', ja: 'She likes to write and ___.' },
-    choices: ['to read', 'reading', 'read'],
+    choices: ['to read', 'reads', 'to reading'],
     answer: 'to read',
-    why: { zh: '對等連接詞兩邊的形式要對得上。', en: 'The two sides of a coordinating conjunction should match.', ja: '等位接続詞の両側は形を揃える。' },
+    why: { zh: 'to write 和 to read 是並列不定詞。也可以共用第一個 to，寫成 to write and read。', en: 'Parallel infinitives can repeat to or share it. “She likes to write and to read” and “She likes to write and read” are both grammatical.', ja: '不定詞を並べます。to write and read のように to を共有することもできます。' },
   },
   {
     id: 'some',

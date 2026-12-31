@@ -258,7 +258,7 @@ export const n5n4Practice: Record<string, UnitPractice> = {
         sentence: '友達と映画を見ました。',
         sentenceZh: '和朋友看了電影。',
         scenario: '朋友',
-        register: 'casual',
+        register: 'polite',
       },
       {
         id: 'n5n4-2-g4',
@@ -802,7 +802,7 @@ export const n5n4Practice: Record<string, UnitPractice> = {
       },
       {
         id: 'n5n4-6-g4',
-        head: 'もう〜ました／まだ〜ません',
+        head: 'もう〜ました／まだ〜ていません',
         meaning: '已經〜了／還沒〜',
         sentence: 'もう帰りましたか。いいえ、まだです。',
         sentenceZh: '已經回去了嗎？還沒。',

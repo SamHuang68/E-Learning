@@ -295,6 +295,7 @@ function renderPrompt(
       <>
         <strong>{copy.registerPrompt}</strong>
         <p lang={exercise.lang}>{exercise.prompt}</p>
+        <p lang={exercise.lang}>{exercise.card.sentence.split('→').at(-1)?.trim()}</p>
       </>
     )
   }

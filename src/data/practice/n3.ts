@@ -67,8 +67,8 @@ export const n3Practice: Record<string, UnitPractice> = {
     passage: [
       {
         id: 'n3-1-p1',
-        head: '転職の話',
-        meaning: '轉職話題',
+        head: '異動の話',
+        meaning: '公司內部調動',
         sentence:
           '来月から東京の支社に異動することになりました。新しい環境に早く慣れるように、毎日日本語のニュースを聞いています。',
         sentenceZh:
@@ -144,7 +144,7 @@ export const n3Practice: Record<string, UnitPractice> = {
         head: 'はやい',
         reading: 'はやい',
         meaning: '快的',
-        sentence: '彼女は話が早いです。',
+        sentence: '彼女は話すのが速いです。',
         sentenceZh: '她說話很快。',
         scenario: '同事',
         register: 'casual',
@@ -258,7 +258,7 @@ export const n3Practice: Record<string, UnitPractice> = {
         sentence: '友達の誕生日を忘れてしまいました。',
         sentenceZh: '不小心忘了朋友的生日。',
         scenario: '朋友',
-        register: 'casual',
+        register: 'polite',
       },
       {
         id: 'n3-2-g4',
@@ -402,7 +402,7 @@ export const n3Practice: Record<string, UnitPractice> = {
         sentence: 'キャンセルしたのは、予算が足りないためです。',
         sentenceZh: '取消是因為預算不足。',
         scenario: '客戶',
-        register: 'business',
+        register: 'polite',
       },
     ],
   },
@@ -411,9 +411,9 @@ export const n3Practice: Record<string, UnitPractice> = {
     vocab: [
       {
         id: 'n3-4-v1',
-        head: '上司（普通）→ 上司（尊敬）',
-        reading: 'じょうし',
-        meaning: '上司 → お上司／部長（敬稱）',
+        head: '部長',
+        reading: 'ぶちょう',
+        meaning: '部門主管（可直接以職稱稱呼）',
         sentence: '部長は今、会議室にいらっしゃいます。',
         sentenceZh: '部長現在在會議室。（尊敬語）',
         scenario: '職場',
@@ -529,8 +529,8 @@ export const n3Practice: Record<string, UnitPractice> = {
         id: 'n3-4-g4',
         head: '言う → 申す（謙讓）',
         meaning: '說 → 說（謙讓語）',
-        sentence: '私どもと申します。',
-        sentenceZh: '敝姓〜。（普通：言う → 謙讓：申す）',
+        sentence: '田中と申します。',
+        sentenceZh: '敝姓田中。（自我介紹的謙讓語）',
         scenario: '商務',
         register: 'kenjougo',
       },
@@ -793,7 +793,7 @@ export const n3Practice: Record<string, UnitPractice> = {
         sentence: '大雪が降った。そのため、電車が止まった。',
         sentenceZh: '下大雪了。因此電車停駛。',
         scenario: '新聞',
-        register: 'polite',
+        register: 'casual',
       },
       {
         id: 'n3-6-g4',
@@ -802,7 +802,7 @@ export const n3Practice: Record<string, UnitPractice> = {
         sentence: '都市部は便利だ。一方で、家賃が高い。',
         sentenceZh: '都市區方便。另一方面，房租高。',
         scenario: '討論',
-        register: 'polite',
+        register: 'casual',
       },
     ],
   },

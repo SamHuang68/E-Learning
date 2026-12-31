@@ -488,7 +488,7 @@ const G9_UNITS: PhysicsUnit[] = [
         strand: 'electromagnetism',
         type: 'choice',
         difficulty: 3,
-        question: '甲、乙兩燈泡規格分別為「110V、100W」與「110V、50W」。若將兩燈泡「串聯」後接到 110V 的家用電源上，則哪一個燈泡較亮？',
+        question: '甲、乙兩燈泡規格分別為「110V、100W」與「110V、50W」。假設電阻維持額定值，亮度隨耗電功率增加。若將兩燈泡「串聯」後接到 110V 的家用電源上，則哪一個燈泡較亮？',
         options: [
           'A. 甲燈泡較亮 (100W)',
           'B. 乙燈泡較亮 (50W)',
@@ -673,7 +673,7 @@ const G10_UNITS: PhysicsUnit[] = [
         strand: 'electromagnetism',
         type: 'choice',
         difficulty: 2,
-        question: '將一條形磁鐵 N 極垂直快速插向水平銅線圈。由上往下俯視線圈，感應電流方向為何？受力方向為何？',
+        question: '條形磁鐵位於水平銅線圈正上方，N 極朝下並快速靠近線圈。由上往下俯視，感應電流方向與線圈所受磁力方向為何？',
         options: [
           'A. 順時針，向下排斥力',
           'B. 逆時針，向下排斥力',
@@ -811,7 +811,7 @@ const G11_UNITS: PhysicsUnit[] = [
         strand: 'mechanics',
         type: 'choice',
         difficulty: 3,
-        question: '滑輪兩端掛 $m_1 = 3\\text{ kg}$ 與 $m_2 = 2\\text{ kg}$ ($g=10\\text{ m/s}^2$)，木塊加速度與繩張力為何？',
+        question: '用無質量且不可伸長的繩子跨過無摩擦、無質量的定滑輪，兩端掛 $m_1 = 3\\text{ kg}$ 與 $m_2 = 2\\text{ kg}$ ($g=10\\text{ m/s}^2$)，木塊加速度與繩張力為何？',
         options: [
           'A. $a = 2\\text{ m/s}^2, T = 24\\text{ N}$',
           'B. $a = 2\\text{ m/s}^2, T = 20\\text{ N}$',

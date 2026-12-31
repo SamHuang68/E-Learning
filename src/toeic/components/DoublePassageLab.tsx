@@ -1,3 +1,4 @@
+import { ProblemPlate } from '../../components/ProblemPlate'
 import { AnswerPair } from '../../components/ReadingFigure'
 import React, { useState } from 'react'
 import { DOUBLE_PASSAGE_SETS, type DoublePassageSet } from '../data/doublePassages'
@@ -164,6 +165,7 @@ export const DoublePassageLab: React.FC<Props> = ({ onEarnXp, instructionLang = 
                   🔍 {copy('交叉比對定位點：', 'クロス参照の根拠：', 'Cross-reference evidence:')} {q.clueLocation}
                 </div>
                 <div>{isJa ? q.explanationJa : q.explanationZh}</div>
+                <ProblemPlate code={'en:'+q.id} label={q.question} />
                 <AnswerPair given={q.options[selectedAnswers[q.id]]} answer={q.options[q.correctIndex]} />
               </div>
             )}
