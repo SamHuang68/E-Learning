@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import ts from 'typescript'
 import { describe, expect, it } from 'vitest'
-import { CALCULUS_PROBLEMS } from './data/calculusProblems'
+import { CALCULUS_PROBLEMS, calculusOptionOrder } from './data/calculusProblems'
 import { CALCULUS_PROBLEM_ENGLISH, localizeCalculusProblem } from './data/calculusProblemEnglish'
 import { CALCULUS_BADGES } from './data/calculusBadges'
 import { CALCULUS_CATALOG, CALCULUS_CATALOG_ENGLISH_NAMES, catalogPrerequisiteRows } from './data/calculusCatalog'
@@ -163,6 +163,7 @@ it('牛頓法第三次近似才符合六位小數，代換積分完整回代', (
   for (const problems of [CALCULUS_PROBLEMS, CALCULUS_PROBLEMS.map(localizeCalculusProblem)]) {
     const find = (id: string) => problems.find(p => p.id === 'calc-prob-' + id)!
     const root = find('l4-newton')
+    if (!root.options || root.correctIndex === undefined) throw new Error('牛頓法題目缺少選項或正解')
     expect(root.options[root.correctIndex]).toContain(x.toFixed(6))
     for (const value of approximations.slice(1)) expect(root.explanation).toContain(value.toFixed(9))
     const answers = ['sin(x²)', '(1/2) ln(x² + 1)', 'e^{sin x}', 'ln|x³ + 2|', 'ln|1 + tan x|']
@@ -172,4 +173,19 @@ it('牛頓法第三次近似才符合六位小數，代換積分完整回代', (
       expect(text).not.toMatch(/= (sin\(u\)|e\^u) =/)
     })
   }
+})
+
+it('四個位置均會出現正解，雙語顯示位置對應相同的原始選項', () => {
+  const counts = [0, 0, 0, 0]
+  for (const problem of CALCULUS_PROBLEMS) {
+    const { options, correctIndex, id } = problem
+    if (!options || correctIndex === undefined) throw new Error(id)
+    const order = calculusOptionOrder(id, options.length)
+    const english = localizeCalculusProblem(problem)
+    expect(calculusOptionOrder(english.id, english.options?.length ?? 0)).toEqual(order)
+    expect([...order].sort()).toEqual([0, 1, 2, 3])
+    expect(order).toContain(correctIndex)
+    counts[order.indexOf(correctIndex)]++
+  }
+  expect(Math.max(...counts) - Math.min(...counts)).toBeLessThanOrEqual(1)
 })

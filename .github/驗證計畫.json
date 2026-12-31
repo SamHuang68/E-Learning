@@ -23,15 +23,19 @@
         "node_modules/vitest/vitest.mjs",
         "run",
         "src/math/calculus/calculus.test.ts",
-        "src/math/calculus/calculusEnglishCoverage.test.ts"
+        "src/math/calculus/calculusEnglishCoverage.test.ts",
+        "src/i18n/calculusRender.test.tsx"
       ],
       "targets": [
         "src/math/calculus/calculus.test.ts",
-        "src/math/calculus/calculusEnglishCoverage.test.ts"
+        "src/math/calculus/calculusEnglishCoverage.test.ts",
+        "src/i18n/calculusRender.test.tsx"
       ],
       "changes": [
+        "src/i18n/__snapshots__/calculusRender.test.tsx.snap",
         "src/i18n/calculusContentEn.ts",
         "src/math/calculus/calculusEnglishCoverage.test.ts",
+        "src/math/calculus/components/CalculusAssessment/CalculusAssessmentWidget.tsx",
         "src/math/calculus/data/calculusCatalog.ts",
         "src/math/calculus/data/calculusProblemEnglish.ts",
         "src/math/calculus/data/calculusProblems.ts"
@@ -612,6 +616,7 @@
         "--deny-warnings",
         "src/i18n/calculusContentEn.ts",
         "src/math/calculus/calculusEnglishCoverage.test.ts",
+        "src/math/calculus/components/CalculusAssessment/CalculusAssessmentWidget.tsx",
         "src/math/calculus/data/calculusCatalog.ts",
         "src/math/calculus/data/calculusProblemEnglish.ts",
         "src/math/calculus/data/calculusProblems.ts"
@@ -619,6 +624,7 @@
       "targets": [
         "src/i18n/calculusContentEn.ts",
         "src/math/calculus/calculusEnglishCoverage.test.ts",
+        "src/math/calculus/components/CalculusAssessment/CalculusAssessmentWidget.tsx",
         "src/math/calculus/data/calculusCatalog.ts",
         "src/math/calculus/data/calculusProblemEnglish.ts",
         "src/math/calculus/data/calculusProblems.ts"
@@ -626,6 +632,7 @@
       "changes": [
         "src/i18n/calculusContentEn.ts",
         "src/math/calculus/calculusEnglishCoverage.test.ts",
+        "src/math/calculus/components/CalculusAssessment/CalculusAssessmentWidget.tsx",
         "src/math/calculus/data/calculusCatalog.ts",
         "src/math/calculus/data/calculusProblemEnglish.ts",
         "src/math/calculus/data/calculusProblems.ts"
@@ -637,6 +644,7 @@
         "package.json",
         "src/i18n/calculusContentEn.ts",
         "src/math/calculus/calculusEnglishCoverage.test.ts",
+        "src/math/calculus/components/CalculusAssessment/CalculusAssessmentWidget.tsx",
         "src/math/calculus/data/calculusCatalog.ts",
         "src/math/calculus/data/calculusProblemEnglish.ts",
         "src/math/calculus/data/calculusProblems.ts"
@@ -659,6 +667,7 @@
       ],
       "changes": [
         "src/i18n/calculusContentEn.ts",
+        "src/math/calculus/components/CalculusAssessment/CalculusAssessmentWidget.tsx",
         "src/math/calculus/data/calculusCatalog.ts",
         "src/math/calculus/data/calculusProblemEnglish.ts",
         "src/math/calculus/data/calculusProblems.ts"
@@ -714,6 +723,7 @@
         "src/index.css",
         "src/main.tsx",
         "src/math/MathApp.tsx",
+        "src/math/calculus/components/CalculusAssessment/CalculusAssessmentWidget.tsx",
         "src/math/calculus/data/calculusCatalog.ts",
         "src/math/calculus/data/calculusProblemEnglish.ts",
         "src/math/calculus/data/calculusProblems.ts",
@@ -750,6 +760,7 @@
       "changes": [
         "src/i18n/calculusContentEn.ts",
         "src/math/calculus/calculusEnglishCoverage.test.ts",
+        "src/math/calculus/components/CalculusAssessment/CalculusAssessmentWidget.tsx",
         "src/math/calculus/data/calculusCatalog.ts",
         "src/math/calculus/data/calculusProblemEnglish.ts",
         "src/math/calculus/data/calculusProblems.ts"
@@ -1673,6 +1684,7 @@
       ],
       "changes": [
         "src/i18n/calculusContentEn.ts",
+        "src/math/calculus/components/CalculusAssessment/CalculusAssessmentWidget.tsx",
         "src/math/calculus/data/calculusCatalog.ts",
         "src/math/calculus/data/calculusProblemEnglish.ts",
         "src/math/calculus/data/calculusProblems.ts"
@@ -2341,6 +2353,7 @@
       ],
       "changes": [
         "src/i18n/calculusContentEn.ts",
+        "src/math/calculus/components/CalculusAssessment/CalculusAssessmentWidget.tsx",
         "src/math/calculus/data/calculusCatalog.ts",
         "src/math/calculus/data/calculusProblemEnglish.ts",
         "src/math/calculus/data/calculusProblems.ts"
@@ -3009,6 +3022,7 @@
       ],
       "changes": [
         "src/i18n/calculusContentEn.ts",
+        "src/math/calculus/components/CalculusAssessment/CalculusAssessmentWidget.tsx",
         "src/math/calculus/data/calculusCatalog.ts",
         "src/math/calculus/data/calculusProblemEnglish.ts",
         "src/math/calculus/data/calculusProblems.ts"

@@ -1,5 +1,9 @@
 /** English calculus teaching copy. Original content remains the source of truth. */
 export const CALCULUS_CONTENT_EN: Record<string, string> = {
+  "令 u = 1 + tan x，則 du = sec² x dx。代換後得 ∫ du/u = ln|u| + C = ln|1 + tan x| + C。限於 cos x ≠ 0 且 1 + tan x ≠ 0 的區間。": "Let u = 1 + tan x, so du = sec² x dx. Then ∫ du/u = ln|u| + C = ln|1 + tan x| + C. Use intervals where cos x ≠ 0 and 1 + tan x ≠ 0.",
+  "令 u = x³ + 2，則 du = 3x² dx。代換後得 ∫ du/u = ln|u| + C = ln|x³ + 2| + C。須在 x³ + 2 ≠ 0 的各區間分別取常數。": "Let u = x³ + 2, so du = 3x² dx. Then ∫ du/u = ln|u| + C = ln|x³ + 2| + C. Choose a constant separately on each interval where x³ + 2 ≠ 0.",
+  "令 u = sin x，則 du = cos x dx。代換後得 ∫ e^u du = e^u + C = e^{sin x} + C。": "Let u = sin x, so du = cos x dx. Then ∫ e^u du = e^u + C = e^{sin x} + C.",
+  "令 u = x² + 1，則 du = 2x dx。代換後得 (1/2) ∫ du/u = (1/2) ln|u| + C = (1/2) ln(x² + 1) + C。因為 x² + 1 恆正，可省略絕對值。": "Let u = x² + 1, so du = 2x dx. Then (1/2) ∫ du/u = (1/2) ln|u| + C = (1/2) ln(x² + 1) + C. The argument x² + 1 is always positive.",
   "答對割線與切線模式的能力挑戰，記錄你的微分練習成果。": "Answer a secant-and-tangent challenge correctly to record your differentiation practice.",
   "答對至少一題割線與切線模式的能力挑戰": "Correctly answer at least one challenge in secant-and-tangent mode",
   "答對黎曼和模式的能力挑戰，記錄你的積分練習成果。": "Answer a Riemann-sum challenge correctly to record your integration practice.",
