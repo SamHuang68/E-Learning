@@ -1,3 +1,4 @@
+import { matchesFill } from '../../engine/numericAnswer'
 import { SolutionFigure, ConceptFigure } from '../../components/ConceptFigure'
 import { useI18n } from '../../i18n/i18n'
 import React, { useState } from 'react'
@@ -30,16 +31,19 @@ export const PhysicsPractice: React.FC<Props> = ({
   const [showHint, setShowHint] = useState(false)
   const [showScratchpad, setShowScratchpad] = useState(false)
 
+  const [fillInput, setFillInput] = useState('')
   const questions = unit.questions
   const q = questions[currentIdx] || questions[0]
 
   const isCompleted = q ? completedQuestions.includes(q.id) : false
-  const isCorrect = q && isSubmitted && selectedOption === q.answer
+  const isFill = q?.type === 'fill'
+  const canSubmit = isFill ? Boolean(fillInput.trim()) : selectedOption !== null
+  const isCorrect = q && (isFill ? matchesFill(fillInput, q.answer) : selectedOption === q.answer)
 
   function handleSubmit() {
-    if (!q || selectedOption === null || isSubmitted) return
+    if (!q || !canSubmit || isSubmitted) return
     setIsSubmitted(true)
-    if (selectedOption === q.answer) {
+    if (isCorrect) {
       playCorrectSound()
       onAnswerCorrect(q.id, q.difficulty * 10)
     } else {
@@ -48,6 +52,7 @@ export const PhysicsPractice: React.FC<Props> = ({
   }
 
   function handleNext() {
+    setFillInput('')
     setSelectedOption(null)
     setIsSubmitted(false)
     setShowHint(false)
@@ -75,7 +80,7 @@ export const PhysicsPractice: React.FC<Props> = ({
         if (!isSubmitted && q?.options && q.options.length > 3) setSelectedOption(3)
       } else if (k === 'enter' || k === ' ') {
         e.preventDefault()
-        if (!isSubmitted && selectedOption !== null) {
+        if (!isSubmitted && canSubmit) {
           handleSubmit()
         } else if (isSubmitted) {
           handleNext()
@@ -295,6 +300,30 @@ export const PhysicsPractice: React.FC<Props> = ({
               </div>
             </div>
 
+            {isFill && (
+              <div className="fill-input-group">
+                <label className="practice-answer-label" htmlFor="physics-fill-answer">{locale === 'en' ? 'Your answer' : '你的答案'}</label>
+                <input
+                  id="physics-fill-answer"
+                  type="text"
+                  autoComplete="off"
+                  className="fill-text-input"
+                  value={fillInput}
+                  disabled={isSubmitted}
+                  aria-invalid={isSubmitted && !isCorrect}
+                  aria-errormessage={isSubmitted && !isCorrect ? 'physics-practice-grade' : undefined}
+                  aria-describedby={isSubmitted ? 'physics-practice-grade' : undefined}
+                  onChange={event => setFillInput(event.target.value)}
+                  onKeyDown={event => {
+                    if (event.key === 'Enter' && !event.repeat && !event.nativeEvent.isComposing) {
+                      event.preventDefault()
+                      handleSubmit()
+                    }
+                  }}
+                />
+              </div>
+            )}
+
             {q.options && (
               <div className="options-grid">
                 {q.options.map((opt, idx) => {
@@ -331,7 +360,7 @@ export const PhysicsPractice: React.FC<Props> = ({
                 <button
                   type="button"
                   className="btn-primary"
-                  disabled={selectedOption === null}
+                  disabled={!canSubmit}
                   onClick={handleSubmit}
                 >
                   {locale === 'en' ? 'Submit (Enter)' : '確認送出 (Enter)'}
@@ -377,13 +406,13 @@ export const PhysicsPractice: React.FC<Props> = ({
 
             {isSubmitted && (
               <div className={`solution-box ${isCorrect ? 'sol-correct' : 'sol-wrong'}`} style={{ marginTop: '0.75rem' }}>
-                <div className="sol-header" role="status" aria-live="polite" aria-atomic="true">
+                <div id="physics-practice-grade" className="sol-header" role="status" aria-live="polite" aria-atomic="true">
                   {isCorrect
                     ? locale === 'en' ? '🎉 Correct!' : '🎉 答對了！'
                     : locale === 'en' ? '❌ Incorrect — review the solution:' : '❌ 答錯了，請研讀解析：'}
                 </div>
                 <div className="sol-body">
-                  <SolutionFigure subject="physics" key={q.id} q={q} given={selectedOption} />
+                  <SolutionFigure subject="physics" key={q.id} q={q} given={isFill ? fillInput : selectedOption} />
                   <MathFormula math={q.solution} />
                 </div>
               </div>

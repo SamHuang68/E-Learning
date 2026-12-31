@@ -1,3 +1,4 @@
+import { orderedOptions } from '../engine/optionOrder'
 import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { plates } from './plateDrawings'
@@ -146,6 +147,12 @@ describe('專屬題圖與題庫對照', () => {
         const html = renderToStaticMarkup(<SolutionFigure q={q} subject={subject} />)
         expect(html.includes('data-plate="'+code+'"'), code).toBe(Object.hasOwn(plates, code))
         expect(html, code).not.toMatch(/(?:^|[>"])NaN[<"]|>undefined<|>Infinity</)
+        if (subject === 'math' && q.options && typeof q.answer === 'number') {
+          const slot = orderedOptions(q.id, q.options).findIndex(o => o.index === q.answer)
+          const letter = String.fromCharCode(65 + slot)
+          const feedback = renderToStaticMarkup(<SolutionFigure q={q} subject="math" given={q.answer} />)
+          expect(feedback.split(letter + ' · ').length, code).toBeGreaterThanOrEqual(3)
+        }
         if (q.options?.length) for (const choice of [q.answer].flat()) {
           const index = typeof choice === 'string' ? choice.charCodeAt(0)-65 : choice
           expect(q.options[index], code).toBeTruthy()

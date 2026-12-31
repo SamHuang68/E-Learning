@@ -180,7 +180,7 @@ export const G8_CHEMISTRY_UNITS: ChemistryUnit[] = [
         difficulty: 4,
         question: '取 11.2 g $\\text{CO}_2$ (式量 44)，含有多少個 $\\text{CO}_2$ 分子？（答案用科學記號，如 1.5e23）',
         answer: '1.53e23',
-        solution: 'n = 11.2 / 44 = 0.255 mol\n粒子數 = 0.255 × 6.02e23 ≈ 1.53e23。',
+        solution: '先保留未取整的莫耳數，再換算粒子數。$N=(11.2/44)\\times 6.02\\times 10^{23}\\approx 1.53236\\times 10^{23}$，取三位有效數字得 $1.53\\times10^{23}$ 個分子。',
         hint: '質量 → 莫耳 → 粒子。',
         competency: '莫耳圖實踐：多步鏈式換算',
         tags: ['莫耳圖', '多步換算', '粒子數'],

@@ -130,7 +130,7 @@ export const G7_DATA: MathGradeInfo = {
         },
         {
           id: 'g7-3-3',
-          title: '平行線沒有交點',
+          title: '直線與方程組的解',
           strand: 'algebra',
           type: 'choice',
           difficulty: 2,
@@ -265,7 +265,7 @@ export const G8_DATA: MathGradeInfo = {
         },
         {
           id: 'g8-3-2',
-          title: '判別式為 0',
+          title: '相異實根的個數',
           strand: 'algebra',
           type: 'choice',
           difficulty: 3,
@@ -276,7 +276,7 @@ export const G8_DATA: MathGradeInfo = {
         },
         {
           id: 'g8-3-3',
-          title: '判別式小於 0',
+          title: '二次方程式的實根',
           strand: 'algebra',
           type: 'choice',
           difficulty: 3,
@@ -334,7 +334,7 @@ export const G9_DATA: MathGradeInfo = {
         },
         {
           id: 'g9-1-3',
-          title: '重心把中線分成 2 比 1',
+          title: '重心與中線',
           strand: 'geometry',
           type: 'fill',
           difficulty: 3,
@@ -376,7 +376,7 @@ export const G9_DATA: MathGradeInfo = {
         },
         {
           id: 'g9-2-3',
-          title: '內心到三邊',
+          title: '三角形的內心',
           strand: 'geometry',
           type: 'choice',
           difficulty: 2,

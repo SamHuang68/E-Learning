@@ -1,3 +1,5 @@
+import { matchesFill } from '../../engine/numericAnswer'
+import { orderedOptions } from '../../engine/optionOrder'
 import { SolutionFigure } from '../../components/ConceptFigure'
 import { stemVaultCopy } from '../../i18n/stemVaultCopy'
 import { teachingCopy } from '../../i18n/teachingCopy'
@@ -94,13 +96,7 @@ export const MathErrorVault: React.FC<Props> = ({ onBack }) => {
     if (q.type === 'choice') {
       isCorrect = Number(testInput) === q.answer
     } else {
-      const parsed = parseFloat(testInput.trim())
-      const target = typeof q.answer === 'number' ? q.answer : parseFloat(String(q.answer))
-      if (!isNaN(parsed) && !isNaN(target)) {
-        isCorrect = Math.abs(parsed - target) < 0.01
-      } else {
-        isCorrect = testInput.trim().toLowerCase() === String(q.answer).trim().toLowerCase()
-      }
+      isCorrect = matchesFill(testInput, q.answer)
     }
 
     if (isCorrect) {
@@ -240,7 +236,7 @@ export const MathErrorVault: React.FC<Props> = ({ onBack }) => {
 
             {selectedQuestion.type === 'choice' && selectedQuestion.options && (
               <div className="modal-options">
-                {selectedQuestion.options.map((opt, idx) => (
+                {orderedOptions(selectedQuestion.id, selectedQuestion.options).map(({ text: opt, index: idx }, slot) => (
                   <button
                     key={idx}
                     type="button"
@@ -249,7 +245,7 @@ export const MathErrorVault: React.FC<Props> = ({ onBack }) => {
                     aria-pressed={testInput === String(idx)}
                     onClick={() => setTestInput(String(idx))}
                   >
-                    {String.fromCharCode(65 + idx)}. <MathFormula math={opt} />
+                    {String.fromCharCode(65 + slot)}. <MathFormula math={opt} />
                   </button>
                 ))}
               </div>

@@ -1,3 +1,5 @@
+import { matchesFill } from '../../engine/numericAnswer'
+import { orderedOptions } from '../../engine/optionOrder'
 import { SolutionFigure } from '../../components/ConceptFigure'
 import React, { useState } from 'react'
 import type { MathQuestion, MathUnit } from '../data/curriculum'
@@ -33,6 +35,8 @@ export const MathPractice: React.FC<Props> = ({ unit, onBack, onComplete }) => {
   const currentQ: MathQuestion | undefined = questions[currentIndex]
   const isDiscriminantDrill = unit.concepts?.some((c) => c.includes('判別式') || c.toLowerCase().includes('discriminant')) ?? false
 
+  const choices = currentQ?.options ? orderedOptions(currentQ.id, currentQ.options) : []
+
   function handleCheckAnswer() {
     if (!currentQ || submitted) return
     if (currentQ.type === 'choice' && selectedOption === null) return
@@ -42,13 +46,7 @@ export const MathPractice: React.FC<Props> = ({ unit, onBack, onComplete }) => {
     if (currentQ.type === 'choice') {
       correct = selectedOption === currentQ.answer
     } else if (currentQ.type === 'fill') {
-      const parsedUser = parseFloat(fillInput.trim())
-      const targetAns = typeof currentQ.answer === 'number' ? currentQ.answer : parseFloat(String(currentQ.answer))
-      if (!isNaN(parsedUser) && !isNaN(targetAns)) {
-        correct = Math.abs(parsedUser - targetAns) < 0.01
-      } else {
-        correct = fillInput.trim().toLowerCase() === String(currentQ.answer).trim().toLowerCase()
-      }
+      correct = matchesFill(fillInput, currentQ.answer)
     }
 
     setIsCorrect(correct)
@@ -79,13 +77,13 @@ export const MathPractice: React.FC<Props> = ({ unit, onBack, onComplete }) => {
     if (e.target !== e.currentTarget || e.altKey || e.ctrlKey || e.metaKey || e.nativeEvent.isComposing || e.repeat) return
     const k = e.key.toLowerCase()
     if (k === 'a' || k === '1') {
-      if (!submitted && currentQ?.options && currentQ.options.length > 0) setSelectedOption(0)
+      if (!submitted && choices[0]) setSelectedOption(choices[0].index)
     } else if (k === 'b' || k === '2') {
-      if (!submitted && currentQ?.options && currentQ.options.length > 1) setSelectedOption(1)
+      if (!submitted && choices[1]) setSelectedOption(choices[1].index)
     } else if (k === 'c' || k === '3') {
-      if (!submitted && currentQ?.options && currentQ.options.length > 2) setSelectedOption(2)
+      if (!submitted && choices[2]) setSelectedOption(choices[2].index)
     } else if (k === 'd' || k === '4') {
-      if (!submitted && currentQ?.options && currentQ.options.length > 3) setSelectedOption(3)
+      if (!submitted && choices[3]) setSelectedOption(choices[3].index)
     } else if (k === 'enter' || k === ' ') {
       e.preventDefault()
       if (!submitted) {
@@ -159,7 +157,7 @@ export const MathPractice: React.FC<Props> = ({ unit, onBack, onComplete }) => {
         <div className="answer-section">
           {currentQ.type === 'choice' && currentQ.options && (
             <div className="options-grid">
-              {currentQ.options.map((opt, idx) => {
+              {choices.map(({ text: opt, index: idx }, slot) => {
                 const isSelected = selectedOption === idx
                 let optClass = 'option-btn'
                 if (isSelected) optClass += ' selected'
@@ -177,7 +175,7 @@ export const MathPractice: React.FC<Props> = ({ unit, onBack, onComplete }) => {
                     aria-pressed={isSelected}
                     disabled={submitted}
                   >
-                    <span className="opt-letter">{String.fromCharCode(65 + idx)}</span>
+                    <span className="opt-letter">{String.fromCharCode(65 + slot)}</span>
                     <span className="opt-text">
                       <MathFormula math={opt} />
                     </span>

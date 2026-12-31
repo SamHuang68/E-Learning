@@ -40,7 +40,7 @@ export const PHYSICS_MOCK_EXAMS: Record<string, PhysicsMockExam> = {
         question: '體積為 $80\\text{ cm}^3$、質量為 $200\\text{ g}$ 的固體完全沒入水中 (水密度 $1\\text{ g/cm}^3$)。在水中懸掛該物體之彈簧秤讀數為何？',
         options: ['A. 80 gw', 'B. 120 gw', 'C. 200 gw', 'D. 280 gw'],
         answer: 1,
-        solution: '【解析】浮力 $B = V_{\\text{排}} \\times D = 80 \\times 1 = 80\\text{ gw}$。水中秤重 $W\' = W - B = 200 - 80 = 120\\text{ gw}$。故選 (B)。',
+        solution: '【解析】排水質量為 $80\\text{ g}$。在標準重力下，浮力 $B = DV_{\\text{排}}g = 80\\text{ gw}$。水中秤重 $W\'= W-B=200-80=120\\text{ gw}$。故選 (B)。',
         competency: '自-J-B3: 浮力原理與秤重分析。',
       },
       {
@@ -85,7 +85,7 @@ export const PHYSICS_MOCK_EXAMS: Record<string, PhysicsMockExam> = {
         strand: 'electromagnetism',
         type: 'choice',
         difficulty: 3,
-        question: '在 110V 家用電路上並聯一台 1100W 的電暖器與一台 220W 的電視機，通過總電線的電流為多少安培？',
+        question: '一台 1100 W 的電暖器和一台 220 W 的電視機並聯在 110 V 家用電路上。若兩者同時以額定功率運轉，且功率因數均為 1，總電流的有效值為多少安培？',
         options: ['A. 6 A', 'B. 10 A', 'C. 12 A', 'D. 15 A'],
         answer: 2,
         solution: '【解析】總功率 $P = 1100 + 220 = 1320\\text{ W}$。總電流 $I = \\frac{P}{V} = \\frac{1320}{110} = 12\\text{ A}$。故選 (C)。',
@@ -118,7 +118,7 @@ export const PHYSICS_MOCK_EXAMS: Record<string, PhysicsMockExam> = {
           'D. 放射性 $\\beta$ 衰變是由強交互作用所主導',
         ],
         answer: 2,
-        solution: '【解析】接觸力微觀機制皆為電子雲間的電磁力作用。強作用力為短程力 ($< 10^{-15}\\text{ m}$)；重力強度最弱；$\\beta$ 衰變由弱作用力主導。故選 (C)。',
+        solution: '【解析】正向力與摩擦力主要來自原子間的電磁交互作用。核子間的殘餘強作用力是短程力，作用距離約為 $10^{-15}\\text{ m}$ 量級。在原子核內，質子間的重力遠弱於靜電力。$\\beta$ 衰變由弱作用力主導。故選 (C)。',
         competency: '物-U-B2: 基本交互作用綜合分析。',
       },
       {
@@ -193,7 +193,7 @@ export const PHYSICS_MOCK_EXAMS: Record<string, PhysicsMockExam> = {
         strand: 'electromagnetism',
         type: 'choice',
         difficulty: 4,
-        question: '電荷為 $+q$、質量為 $m$ 的粒子在磁場 $B$ 中做半徑為 $R$ 的等速率圓周運動。該粒子的動能為何？',
+        question: '忽略相對論效應。電荷為 $+q$、質量為 $m$ 的粒子在磁場 $B$ 中做半徑為 $R$ 的等速率圓周運動。該粒子的動能為何？',
         options: [
           'A. $\\frac{q^2 B^2 R^2}{2m}$',
           'B. $\\frac{q B R}{2m}$',

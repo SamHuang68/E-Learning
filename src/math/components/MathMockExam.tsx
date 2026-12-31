@@ -1,3 +1,5 @@
+import { matchesFill } from '../../engine/numericAnswer'
+import { orderedOptions } from '../../engine/optionOrder'
 import { SolutionFigure } from '../../components/ConceptFigure'
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import {
@@ -110,13 +112,7 @@ export const MathMockExam: React.FC<Props> = ({ onExit }) => {
       if (q.type === 'choice') {
         qCorrect = userAns === q.answer
       } else if (q.type === 'fill') {
-        const parsed = parseFloat(String(userAns || '').trim())
-        const target = typeof q.answer === 'number' ? q.answer : parseFloat(String(q.answer))
-        if (!isNaN(parsed) && !isNaN(target)) {
-          qCorrect = Math.abs(parsed - target) < 0.01
-        } else {
-          qCorrect = String(userAns || '').trim().toLowerCase() === String(q.answer).trim().toLowerCase()
-        }
+        qCorrect = matchesFill(userAns, q.answer)
       }
 
       if (qCorrect) {
@@ -353,7 +349,7 @@ export const MathMockExam: React.FC<Props> = ({ onExit }) => {
 
                 {q.type === 'choice' && q.options && (
                   <div className="mock-options">
-                    {q.options.map((opt, oIdx) => (
+                    {orderedOptions(q.id, q.options).map(({ text: opt, index: oIdx }, slot) => (
                       <button
                         key={oIdx}
                         type="button"
@@ -361,7 +357,7 @@ export const MathMockExam: React.FC<Props> = ({ onExit }) => {
                         onClick={() => handleSelectOption(idx, oIdx)}
                         aria-pressed={answers[idx] === oIdx}
                       >
-                        <span className="opt-char">{String.fromCharCode(65 + oIdx)}</span>
+                        <span className="opt-char">{String.fromCharCode(65 + slot)}</span>
                         <MathFormula math={opt} />
                       </button>
                     ))}

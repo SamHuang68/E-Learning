@@ -318,7 +318,7 @@ const G8_UNITS: PhysicsUnit[] = [
     id: 4,
     key: 'g8_u4',
     title: '液體壓力、大氣壓力與阿基米德浮力',
-    subtitle: '液壓公式 P = hd、托里切利實驗與浮力原理',
+    subtitle: '液體壓差 ΔP = Dgh、托里切利實驗與浮力原理',
     strand: 'mechanics',
     band: '國中進階',
     targetExam: '國中教育會考 (CAP)',
@@ -326,9 +326,9 @@ const G8_UNITS: PhysicsUnit[] = [
     suggestedLab: 'lab-j8-buoyancy-pressure',
     concepts: [
       '固體壓力：$P = \\frac{F}{A}$（單位：$\\text{gw/cm}^2$ 或帕斯卡 $\\text{Pa} = \\text{N/m}^2$）。',
-      '靜止液體內部壓力：$P = h \\times D$（$h$ 為液面垂直深度，$D$ 為液體密度，無特定方向且垂直於接觸面；連通管原理與帕斯卡原理）。',
+      '靜止液體的壓力隨深度增加。密度 $D$ 均勻時，深度 $h$ 處相對於液面的壓差為 $\\Delta P = Dgh$，其中 $g$ 為重力加速度。壓力是純量，壓力造成的力垂直於接觸面。連通管與帕斯卡原理都可用壓力平衡來理解。',
       '大氣壓力：$1\\text{ atm} = 76\\text{ cm-Hg} = 1033.6\\text{ gw/cm}^2 \\approx 1013\\text{ hPa}$（托里切利水銀柱實驗）。',
-      '阿基米德浮力原理：物體在流體中所受浮力等於「所排開流體的重量」 $B = V_{\\text{排}} \\times D_{\\text{液}}$。浮體浮力等於物重 ($B = W$)；沉體浮力小於物重 ($B = W - W\'$)。',
+      '阿基米德原理指出，浮力等於排開流體的重量 $B = D_{\\text{液}} V_{\\text{排}} g$。靜止漂浮時 $B = W$。物體浸沒並由秤懸吊靜止時，秤的讀數為 $W\' = W-B$。',
     ],
     questions: [
       {
@@ -343,9 +343,9 @@ const G8_UNITS: PhysicsUnit[] = [
         solution:
           '【解析】\n' +
           '1. 金屬塊完全沉入水中，排開水體積 $V_{\\text{排}} = 100\\text{ cm}^3$。\n' +
-          '2. 所受浮力 $B = V_{\\text{排}} \\times D_{\\text{水}} = 100 \\times 1 = 100\\text{ gw}$。\n' +
+          '2. 排水質量為 $100\\text{ g}$。在標準重力下，浮力等於排開水的重量 $B = D_{\\text{水}}V_{\\text{排}}g = 100\\text{ gw}$。\n' +
           '3. 彈簧秤讀數（視重）$W\' = W - B = 350 - 100 = 250\\text{ gw}$。故選 (B)。',
-        hint: '浮力 $B = V_{\\text{排}} \\times D_{\\text{液}}$，水中秤重 $W\' = W - B$。',
+        hint: '浮力等於排開液體的重量 $B = D_{\\text{液}} V_{\\text{排}} g$，水中秤重 $W\' = W-B$。',
         competency: '自-J-B3: 綜合應用阿基米德原理與力的平衡解析物體在流體中的受力。',
       },
     ],
@@ -589,7 +589,7 @@ const G10_UNITS: PhysicsUnit[] = [
       '四大基本交互作用力：\n' +
         '1. 重力 (Gravitational force)：長程力，強度最弱 ($10^{-38}$)，決定天體運行。\n' +
         '2. 電磁力 (Electromagnetic force)：長程力，強度次強 ($10^{-2}$)，決定原子分子鍵結與一切日常接觸力。\n' +
-        '3. 強作用力 (Strong force)：短程力 ($< 10^{-15}\\text{ m}$)，強度最強 ($1$)，克服質子間靜電斥力束縛夸克與核子。\n' +
+        '3. 強作用力 (Strong force) 束縛夸克，表中的相對強度取 $1$。核子間的殘餘強作用力能束縛原子核，作用距離約為 $10^{-15}\\text{ m}$ 量級。\n' +
         '4. 弱作用力 (Weak force)：極短程力 ($< 10^{-18}\\text{ m}$)，強度約 $10^{-13}$，主導放射性 $\\beta$ 衰變與恆星核融合。',
     ],
     questions: [
@@ -710,7 +710,7 @@ const G10_UNITS: PhysicsUnit[] = [
         strand: 'modern',
         type: 'fill',
         difficulty: 3,
-        question: '太陽每秒因核融合損失 $4.0 \\times 10^9\\text{ kg}$ 質量，取 $c = 3.0 \\times 10^8\\text{ m/s}$，每秒輻射總能量為多少焦耳 (J)？(輸入科學記號如 3.6e26)',
+        question: '太陽每秒因核融合損失 $4.0 \\times 10^9\\text{ kg}$ 質量，取 $c = 3.0 \\times 10^8\\text{ m/s}$，每秒輻射總能量為多少焦耳 (J)？(輸入科學記號如 1.2e8)',
         answer: '3.6e26',
         solution: '【解析】$\\Delta E = \\Delta m \\cdot c^2 = (4.0 \\times 10^9) \\times (3.0 \\times 10^8)^2 = 3.6 \\times 10^{26}\\text{ J}$。',
         hint: '代入公式 $E = mc^2$。',
@@ -740,7 +740,7 @@ const G10_UNITS: PhysicsUnit[] = [
         strand: 'modern',
         type: 'choice',
         difficulty: 2,
-        question: '單色光照射金屬產生光電效應，若頻率不變僅光強增為 2 倍，何者正確？',
+        question: '單色光照射金屬產生光電效應。若照射面積、頻率及每個光子使電子逸出的機率不變，僅將光強增為 2 倍，何者正確？',
         options: [
           'A. 逸出光電子最大動能變為 2 倍',
           'B. 單位時間逸出光電子數變為 2 倍',
@@ -846,7 +846,7 @@ const G11_UNITS: PhysicsUnit[] = [
         strand: 'mechanics',
         type: 'choice',
         difficulty: 4,
-        question: '均勻長梯靠在光滑鉛直牆面上，地面靜摩擦係數 $\\mu_s$。長梯與地面夾角 $\\theta$ 欲維持平衡之條件？',
+        question: '均勻長梯靠在光滑鉛直牆面上，地面靜摩擦係數為 $\\mu_s>0$。梯子與地面夾角為 $\\theta$，且 $0<\\theta<90^\\circ$。下列何者為梯子維持靜力平衡的必要且充分條件？',
         options: [
           'A. $\\tan\\theta \\ge \\frac{1}{2\\mu_s}$',
           'B. $\\tan\\theta \\le \\frac{1}{2\\mu_s}$',
@@ -916,7 +916,7 @@ const G11_UNITS: PhysicsUnit[] = [
         strand: 'mechanics',
         type: 'choice',
         difficulty: 3,
-        question: '圓軌道衛星之動能 $E_k$、重力位能 $U$ 與總能量 $E$ 比例為何？',
+        question: '取無窮遠處的重力位能為零。衛星僅受萬有引力而做等速率圓周運動時，動能 $E_k$、重力位能 $U$ 與總能量 $E$ 的比例為何？',
         options: [
           'A. $E_k : U : E = 1 : -2 : -1$',
           'B. $E_k : U : E = 1 : -1 : 0$',
@@ -924,9 +924,9 @@ const G11_UNITS: PhysicsUnit[] = [
           'D. $E_k : U : E = 1 : 2 : 3$',
         ],
         answer: 0,
-        solution: '【解析】黃金比例 $E_k : U : E = 1 : -2 : -1$。故選 (A)。',
-        hint: '動能為正，位能為負且為動能2倍，總能為負且等於-動能。',
-        competency: '物-S-B2: 衛星軌道能量黃金比例。',
+        solution: '【解析】設中心天體質量為 $M$，衛星質量為 $m$，軌道半徑為 $r$。萬有引力提供向心力，$\\frac{GMm}{r^2}=\\frac{mv^2}{r}$。因此 $E_k=\\frac{1}{2}mv^2=\\frac{GMm}{2r}$，$U=-\\frac{GMm}{r}=-2E_k$，$E=E_k+U=-E_k$。故 $E_k:U:E=1:-2:-1$，選 (A)。',
+        hint: '由向心力求出動能，再與重力位能相加。',
+        competency: '物-S-B2: 推導圓軌道衛星的能量比例。',
       },
     ],
   },
@@ -1017,11 +1017,11 @@ const G12_UNITS: PhysicsUnit[] = [
         strand: 'thermodynamics',
         type: 'choice',
         difficulty: 3,
-        question: '氦氣由 $27^\\circ\\text{C}$ 升溫至 $327^\\circ\\text{C}$，方均根速率變為原本多少倍？',
+        question: '氦氣由 $27^\\circ\\text{C}$ 升溫至 $327^\\circ\\text{C}$，方均根速率約為原本多少倍？',
         options: ['A. $\\sqrt{2}$ 倍', 'B. 2 倍', 'C. $2\\sqrt{3}$ 倍', 'D. 4 倍'],
         answer: 0,
-        solution: '【解析】$T_1 = 300\\text{ K}, T_2 = 600\\text{ K}$，$\\frac{v_2}{v_1} = \\sqrt{\\frac{600}{300}} = \\sqrt{2}$ 倍。故選 (A)。',
-        hint: '絕對溫度換算 $T = ^\\circ\\text{C} + 273$。',
+        solution: '【解析】$T_1=300.15\\text{ K}$，$T_2=600.15\\text{ K}$。同種氣體的方均根速率與絕對溫度的平方根成正比，因此 $\\frac{v_2}{v_1}=\\sqrt{\\frac{600.15}{300.15}}\\approx\\sqrt{2}$。故選 (A)。',
+        hint: '攝氏溫度的數值加上 273.15，得到以 K 表示的溫度數值。',
         competency: '物-S-A6: 氣體分子動力論與絕對溫度換算。',
       },
     ],
@@ -1142,7 +1142,7 @@ const G12_UNITS: PhysicsUnit[] = [
         strand: 'electromagnetism',
         type: 'choice',
         difficulty: 3,
-        question: '動能相同的質子 ($m, +e$) 與 $\\alpha$ 粒子 ($4m, +2e$) 垂直射入均勻磁場，半徑比 $R_p : R_\\alpha$？',
+        question: '忽略相對論效應。動能相同的質子 ($m, +e$) 與 $\\alpha$ 粒子 ($4m, +2e$) 垂直射入均勻磁場，半徑比 $R_p : R_\\alpha$？',
         options: ['A. 1 : 1', 'B. 1 : 2', 'C. 1 : 4', 'D. 2 : 1'],
         answer: 0,
         solution: '【解析】$R = \\frac{\\sqrt{2mE_k}}{qB} \\propto \\frac{\\sqrt{m}}{q}$；質子 $\\frac{\\sqrt{1}}{1} = 1$，$\\alpha$ 粒子 $\\frac{\\sqrt{4}}{2} = 1$，半徑比 $1:1$。故選 (A)。',
@@ -1172,7 +1172,7 @@ const G12_UNITS: PhysicsUnit[] = [
         strand: 'modern',
         type: 'choice',
         difficulty: 4,
-        question: '靜止電子經電位差 $V$ 加速後，其德布羅意物質波長 $\\lambda$ 為何？',
+        question: '忽略相對論效應。靜止電子經電位差 $V$ 加速後，其德布羅意物質波長 $\\lambda$ 為何？',
         options: [
           'A. $\\lambda = \\frac{h}{\\sqrt{2m e V}}$',
           'B. $\\lambda = \\frac{h}{2m e V}$',

@@ -118,7 +118,7 @@ export const CHEMISTRY_QUESTION_EN_JUNIOR: Record<string, ChemistryQuestionCopy>
   g8_u4_q9: {
     title: 'Mass-to-Mole-to-Particle Conversion',
     question: 'How many carbon dioxide molecules are in $11.2\\text{ g}$ of $CO_2$ with formula mass 44? Enter scientific notation such as 1.5e23.',
-    solution: '$n=11.2/44=0.255\\text{ mol}$, so $N=0.255(6.02\\times10^{23})\\approx1.53\\times10^{23}$ molecules.',
+    solution: 'Keep the unrounded mole value. $N=(11.2/44)\\times 6.02\\times 10^{23}\\approx 1.53236\\times 10^{23}$, or $1.53\\times 10^{23}$ molecules to three significant figures.',
     hint: 'Convert mass to moles, then moles to particles.',
     competency: 'Complete a multistep mass-mole-particle conversion.',
     tags: ['mole map', 'multistep conversion', 'particle count'],

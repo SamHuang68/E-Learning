@@ -159,12 +159,12 @@ const PHYSICS_UNIT_EN: Record<string, UnitCopy> = {
   },
   g8_u4: {
     title: 'Fluid Pressure, Atmospheric Pressure, and Buoyancy',
-    subtitle: 'Pressure P = hd, Torricelli\'s experiment, and Archimedes\' principle',
+    subtitle: 'Hydrostatic pressure difference ΔP = Dgh, Torricelli\'s experiment, and Archimedes\' principle',
     concepts: [
       'Solid pressure is $P = \\frac{F}{A}$, measured in $\\text{gw/cm}^2$ or pascals, $\\text{Pa}=\\text{N/m}^2$.',
-      'Hydrostatic pressure is $P=hD$, where $h$ is vertical depth and $D$ is liquid density. It acts in all directions normal to a surface.',
+      'In a liquid of uniform density $D$, the pressure at depth $h$ exceeds the surface pressure by $\\Delta P=Dgh$, where $g$ is gravitational acceleration. Pressure is a scalar. The force it exerts is normal to the surface.',
       'Atmospheric pressure is $1\\text{ atm}=76\\text{ cm-Hg}=1033.6\\text{ gw/cm}^2\\approx1013\\text{ hPa}$, as in Torricelli\'s mercury-column experiment.',
-      'Archimedes\' principle states that buoyancy equals the weight of displaced fluid: $B=V_{\\text{disp}}D_{\\text{liq}}$. A floating object has $B=W$; an immersed object has apparent weight $W\'=W-B$.',
+      'Archimedes\' principle gives the buoyant force as the weight of displaced fluid, $B=D_{\\text{liq}}V_{\\text{disp}}g$. A freely floating object at rest has $B=W$. For a suspended object at rest under water, the scale reads $W\'=W-B$.',
     ],
   },
   g9_u1: {
@@ -219,7 +219,7 @@ const PHYSICS_UNIT_EN: Record<string, UnitCopy> = {
     subtitle: 'Nuclear structure, the quark model, and four fundamental forces',
     concepts: [
       'Matter is organized from atoms ($\\sim10^{-10}\\text{ m}$) to nuclei ($\\sim10^{-15}\\text{ m}$), nucleons, and quarks. An up quark has $+2/3e$, a down quark $-1/3e$; a proton is $uud$ and a neutron $udd$.',
-      'The four interactions are gravity, a long-range force governing celestial motion; electromagnetism, governing atoms, bonds, and contact forces; the short-range strong interaction binding quarks and nuclei; and the very-short-range weak interaction governing beta decay and stellar fusion.',
+      'The four interactions are gravity, a long-range force governing celestial motion; electromagnetism, governing atoms, bonds, and contact forces; the strong interaction binding quarks and its short-range residual force binding nucleons; and the very-short-range weak interaction governing beta decay and stellar fusion.',
     ],
   },
   g10_u3: {
@@ -417,8 +417,8 @@ const PHYSICS_QUESTION_EN: Record<string, QuestionCopy> = {
     title: 'Buoyancy and Apparent Weight',
     question: 'A metal block of volume $100\\text{ cm}^3$ and mass $350\\text{ g}$ is fully submerged in water of density $1\\text{ g/cm}^3$. What does the supporting spring scale read?',
     options: ['A. 100 gw', 'B. 250 gw', 'C. 350 gw', 'D. 450 gw'],
-    solution: 'Solution: The displaced volume is $100\\text{ cm}^3$, so $B=100(1)=100\\text{ gw}$. The apparent weight is $W\'=350-100=250\\text{ gw}$. Choose B.',
-    hint: 'Use $B=V_{\\text{disp}}D_{\\text{liq}}$ and $W\'=W-B$.',
+    solution: 'Solution: Displaced water has mass $100\\text{ g}$. Under standard gravity its weight gives a buoyant force $B=D_{\\text{water}}V_{\\text{disp}}g=100\\text{ gw}$. The scale reads $W\'=350-100=250\\text{ gw}$. Choose B.',
+    hint: 'Use the weight of displaced liquid, $B=D_{\\text{liq}}V_{\\text{disp}}g$, then $W\'=W-B$.',
     competency: 'J-B3: Combine Archimedes\' principle with force equilibrium.',
   },
   g9_u1_q1: {
@@ -495,14 +495,14 @@ const PHYSICS_QUESTION_EN: Record<string, QuestionCopy> = {
   },
   g10_u5_q1: {
     title: 'Mass-Energy Conversion in Solar Fusion',
-    question: 'The Sun loses $4.0\\times10^9\\text{ kg}$ of mass each second through fusion. With $c=3.0\\times10^8\\text{ m/s}$, how many joules are radiated per second? Enter scientific notation such as 3.6e26.',
+    question: 'The Sun loses $4.0\\times10^9\\text{ kg}$ of mass each second through fusion. With $c=3.0\\times10^8\\text{ m/s}$, how many joules are radiated per second? Enter scientific notation such as 1.2e8.',
     solution: 'Solution: $\\Delta E=\\Delta mc^2=(4.0\\times10^9)(3.0\\times10^8)^2=3.6\\times10^{26}\\text J$.',
     hint: 'Substitute into $E=mc^2$.',
     competency: 'U-C2: Apply mass-energy equivalence to nuclear energy.',
   },
   g10_u6_q1: {
     title: 'Intensity and Frequency in the Photoelectric Effect',
-    question: 'Monochromatic light causes photoemission from a metal. If frequency stays fixed while intensity doubles, which statement is correct?',
+    question: 'Monochromatic light causes photoemission from a metal. The illuminated area, frequency and probability of emission per photon stay fixed. What happens when the intensity doubles?',
     options: ['A. Maximum electron kinetic energy doubles', 'B. Electrons emitted per unit time double', 'C. The work function doubles', 'D. The stopping voltage doubles'],
     solution: 'Solution: Doubling intensity doubles the incident photon count and therefore the emission rate. Maximum kinetic energy and stopping voltage depend on frequency and remain unchanged. Choose B.',
     hint: 'Intensity controls photon count; frequency controls energy per photon.',
@@ -526,7 +526,7 @@ const PHYSICS_QUESTION_EN: Record<string, QuestionCopy> = {
   },
   g11_u3_q1: {
     title: 'Critical Angle for a Ladder in Equilibrium',
-    question: 'A uniform ladder rests against a smooth vertical wall. The floor has static-friction coefficient $\\mu_s$. What condition on the angle $\\theta$ between ladder and floor maintains equilibrium?',
+    question: 'A uniform ladder rests against a smooth vertical wall. The floor has static-friction coefficient $\\mu_s>0$. For an angle $0<\\theta<90^\\circ$ between ladder and floor, which condition is necessary and sufficient for static equilibrium?',
     options: ['A. $\\tan\\theta\\ge\\frac1{2\\mu_s}$', 'B. $\\tan\\theta\\le\\frac1{2\\mu_s}$', 'C. $\\tan\\theta\\ge\\frac1{\\mu_s}$', 'D. $\\sin\\theta\\ge2\\mu_s$'],
     solution: 'Solution: Torque about the foot gives $W(\\frac L2\\cos\\theta)=N_1L\\sin\\theta$, so $N_1=\\frac W{2\\tan\\theta}\\le\\mu_sW$. Therefore $\\tan\\theta\\ge\\frac1{2\\mu_s}$. Choose A.',
     hint: 'Take torques about the foot of the ladder.',
@@ -542,10 +542,10 @@ const PHYSICS_QUESTION_EN: Record<string, QuestionCopy> = {
   },
   g11_u5_q1: {
     title: 'Energy Ratios for a Circular-Orbit Satellite',
-    question: 'What is the ratio of kinetic energy $E_k$, gravitational potential energy $U$, and total energy $E$ for a circular-orbit satellite?',
+    question: 'Take gravitational potential energy to be zero at infinity. For a satellite moving in a circular orbit under gravity alone, what is the ratio of kinetic energy $E_k$, potential energy $U$ and total energy $E$?',
     options: ['A. $E_k:U:E=1:-2:-1$', 'B. $E_k:U:E=1:-1:0$', 'C. $E_k:U:E=2:-1:1$', 'D. $E_k:U:E=1:2:3$'],
-    solution: 'Solution: The circular-orbit energy ratio is $E_k:U:E=1:-2:-1$. Choose A.',
-    hint: 'Kinetic energy is positive; potential energy is negative with twice its magnitude; total energy equals negative kinetic energy.',
+    solution: 'Solution: Let $M$ and $m$ be the masses of the central body and the satellite, and $r$ the orbital radius. Gravity supplies the centripetal force, $\\frac{GMm}{r^2}=\\frac{mv^2}{r}$. Thus $E_k=\\frac{1}{2}mv^2=\\frac{GMm}{2r}$, $U=-\\frac{GMm}{r}=-2E_k$ and $E=E_k+U=-E_k$. The ratio is $1:-2:-1$. Choose A.',
+    hint: 'Use the centripetal force to find the kinetic energy, then add the gravitational potential energy.',
     competency: 'S-B2: Use the circular-orbit satellite energy ratio.',
   },
   g11_u6_q1: {
@@ -566,10 +566,10 @@ const PHYSICS_QUESTION_EN: Record<string, QuestionCopy> = {
   },
   g12_u1_q1: {
     title: 'Temperature Dependence of Molecular rms Speed',
-    question: 'Helium is heated from $27^\\circ\\text C$ to $327^\\circ\\text C$. By what factor does its rms speed change?',
+    question: 'Helium is heated from $27^\\circ\\text{C}$ to $327^\\circ\\text{C}$. By approximately what factor does its rms speed change?',
     options: ['A. $\\sqrt2$', 'B. 2', 'C. $2\\sqrt3$', 'D. 4'],
-    solution: 'Solution: $T_1=300\\text K$ and $T_2=600\\text K$, so $v_2/v_1=\\sqrt{600/300}=\\sqrt2$. Choose A.',
-    hint: 'Convert to absolute temperature with $T=^\\circ\\text C+273$.',
+    solution: 'Solution: $T_1=300.15\\text{ K}$ and $T_2=600.15\\text{ K}$. For the same gas, rms speed scales with the square root of absolute temperature. Thus $\\frac{v_2}{v_1}=\\sqrt{\\frac{600.15}{300.15}}\\approx\\sqrt{2}$. Choose A.',
+    hint: 'Add 273.15 to the Celsius value to obtain the temperature in kelvins.',
     competency: 'S-A6: Relate kinetic theory to absolute temperature.',
   },
   g12_u2_q1: {
@@ -598,7 +598,7 @@ const PHYSICS_QUESTION_EN: Record<string, QuestionCopy> = {
   },
   g12_u5_q1: {
     title: 'Magnetic-Radius Ratio for a Proton and Alpha Particle',
-    question: 'A proton $(m,+e)$ and an alpha particle $(4m,+2e)$ have equal kinetic energy and enter a uniform magnetic field perpendicularly. What is $R_p:R_\\alpha$?',
+    question: 'Assume nonrelativistic speeds. A proton $(m,+e)$ and an alpha particle $(4m,+2e)$ have equal kinetic energy and enter a uniform magnetic field perpendicularly. What is $R_p:R_\\alpha$?',
     options: ['A. 1 : 1', 'B. 1 : 2', 'C. 1 : 4', 'D. 2 : 1'],
     solution: 'Solution: $R=\\frac{\\sqrt{2mE_k}}{qB}\\propto\\frac{\\sqrt m}{q}$. The proton factor is 1 and the alpha-particle factor is $\\sqrt4/2=1$, so the ratio is 1:1. Choose A.',
     hint: 'At equal kinetic energy, radius is proportional to $\\sqrt m/q$.',
@@ -606,7 +606,7 @@ const PHYSICS_QUESTION_EN: Record<string, QuestionCopy> = {
   },
   g12_u6_q1: {
     title: 'Electron Matter-Wave Wavelength after Acceleration',
-    question: 'An electron initially at rest is accelerated through potential difference $V$. What is its de Broglie wavelength $\\lambda$?',
+    question: 'Assume nonrelativistic speeds. An electron initially at rest is accelerated through potential difference $V$. What is its de Broglie wavelength $\\lambda$?',
     options: ['A. $\\lambda=\\frac h{\\sqrt{2meV}}$', 'B. $\\lambda=\\frac h{2meV}$', 'C. $\\lambda=\\frac{\\sqrt{2meV}}h$', 'D. $\\lambda=\\frac h{\\sqrt{meV}}$'],
     solution: 'Solution: $E_k=eV$, so $p=\\sqrt{2meV}$ and $\\lambda=h/p=\\frac h{\\sqrt{2meV}}$. Choose A.',
     hint: 'Use $\\lambda=h/p=h/\\sqrt{2mE_k}$.',
@@ -702,7 +702,7 @@ const PHYSICS_MOCK_QUESTION_EN: Record<string, QuestionCopy> = {
     title: 'Buoyancy and a Spring-Scale Reading',
     question: 'A solid of volume $80\\text{ cm}^3$ and mass $200\\text{ g}$ is fully submerged in water of density $1\\text{ g/cm}^3$. What does the supporting spring scale read?',
     options: ['A. 80 gw', 'B. 120 gw', 'C. 200 gw', 'D. 280 gw'],
-    solution: 'Solution: $B=V_{\\text{disp}}D=80(1)=80\\text{ gw}$. Thus $W\'=W-B=200-80=120\\text{ gw}$. Choose B.',
+    solution: 'Solution: The displaced water has mass $80\\text{ g}$. Under standard gravity $B=DV_{\\text{disp}}g=80\\text{ gw}$. The scale reads $W\'=200-80=120\\text{ gw}$. Choose B.',
     competency: 'J-B3: Analyze buoyancy and apparent weight.',
   },
   mock_cap_q2: {
@@ -728,7 +728,7 @@ const PHYSICS_MOCK_QUESTION_EN: Record<string, QuestionCopy> = {
   },
   mock_cap_q5: {
     title: 'Total Current in a Household Parallel Circuit',
-    question: 'A $1100\\text W$ heater and $220\\text W$ television are connected in parallel to a $110\\text V$ household circuit. What is the total current?',
+    question: 'A 1100 W heater and a 220 W television operate in parallel at rated power on a 110 V RMS circuit. Both have unity power factor. What is the total RMS current?',
     options: ['A. 6 A', 'B. 10 A', 'C. 12 A', 'D. 15 A'],
     solution: 'Solution: Total power is $1100+220=1320\\text W$, so $I=P/V=1320/110=12\\text A$. Choose C.',
     competency: 'J-B5: Calculate total circuit current from electric power.',
@@ -737,7 +737,7 @@ const PHYSICS_MOCK_QUESTION_EN: Record<string, QuestionCopy> = {
     title: 'Scales and Strengths of the Fundamental Interactions',
     question: 'Which statement about the four fundamental interactions is correct?',
     options: ['A. The strong force between protons is an inverse-square long-range force', 'B. Gravity is stronger than Coulomb force inside a nucleus', 'C. Normal and friction forces arise microscopically from electromagnetism', 'D. Radioactive $\\beta$ decay is governed by the strong interaction'],
-    solution: 'Solution: Contact forces arise from electromagnetic interactions between electron clouds. The strong force is short range, gravity is weakest, and beta decay is governed by the weak interaction. Choose C.',
+    solution: 'Solution: Normal force and friction arise primarily from electromagnetic interactions between atoms. The residual strong force between nucleons acts over distances of order $10^{-15}\\text{ m}$. Gravity between protons is far weaker than electrostatic repulsion. The weak interaction governs $\\beta$ decay. Choose C.',
     competency: 'U-B2: Compare the four fundamental interactions.',
   },
   mock_gsat_q2: {
@@ -770,7 +770,7 @@ const PHYSICS_MOCK_QUESTION_EN: Record<string, QuestionCopy> = {
   },
   mock_ast_q2: {
     title: 'Kinetic Energy of a Charged Particle in a Magnetic Orbit',
-    question: 'A particle with charge $+q$ and mass $m$ moves at constant speed in a circle of radius $R$ in magnetic field $B$. What is its kinetic energy?',
+    question: 'Assume nonrelativistic speeds. A particle with charge $+q$ and mass $m$ moves at constant speed in a circle of radius $R$ in magnetic field $B$. What is its kinetic energy?',
     options: ['A. $\\frac{q^2B^2R^2}{2m}$', 'B. $\\frac{qBR}{2m}$', 'C. $\\frac{q^2B^2R}{m}$', 'D. $\\frac{2m}{q^2B^2R^2}$'],
     solution: 'Solution: $qvB=mv^2/R$ gives $v=qBR/m$. Therefore $E_k=\\frac12mv^2=\\frac{q^2B^2R^2}{2m}$. Choose A.',
     competency: 'S-B4: Derive kinetic energy for magnetic circular motion.',
@@ -817,7 +817,7 @@ const PHYSICS_SIGNAL_EN: Record<string, SignalCopy> = {
     gradeBand: 'Grade 8', topic: 'Fluids · Buoyancy and Apparent Weight',
     problemSignal: 'An object is submerged and read on a spring scale, or a floating object is in equilibrium.',
     threeSecondRule: 'Buoyancy equals displaced-fluid weight; for a floater $B=W$; for a submerged object $B=W-W\'$.',
-    firstStepFormula: 'B=V_{\\text{disp}}D_{\\text{liq}}=W_{\\text{air}}-W\'_{\\text{liquid}}',
+    firstStepFormula: 'B=D_{\\text{liq}}V_{\\text{disp}}g=W_{\\text{air}}-W\'_{\\text{liquid}}',
     exampleProblem: { question: 'A $50\\text{ cm}^3$ aluminium block weighs $135\\text{ gw}$ in air. What does it weigh when fully submerged in water?', quickSolve: '$B=50\\text{ gw}$, so $W\'=135-50=85\\text{ gw}$.' },
   },
   'sig-j-circuits': {

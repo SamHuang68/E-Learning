@@ -222,6 +222,7 @@ export const PhysicsApp: React.FC<Props> = ({ onBackHub, onSwitchLang }) => {
 
         {activeNav === 'practice' && (
           <PhysicsPractice
+            key={currentUnit.key}
             unit={currentUnit}
             completedQuestions={progress.completedQuestions}
             errorQuestions={progress.errorQuestions}
