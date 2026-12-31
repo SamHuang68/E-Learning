@@ -165,7 +165,7 @@ export const CALCULUS_CATALOG: CalculusConceptItem[] = [
     distractorPrescriptions: {
       treat_y_constant: {
         reason: '把 y 當常數，漏了 (d/dx) y^n = n y^{n-1} y\'。',
-        action: '每一個含 y 的項都乘 y\'，再把含 y\' 的項移到同一邊。',
+        action: '把 y 視為 x 的函數。乘積要分項微分，例如 (xy)′ = y + xy′，再把含 y′ 的項移到同一邊。',
       },
       forget_product: {
         reason: 'xy 或 x sin y 漏用乘積法則。',

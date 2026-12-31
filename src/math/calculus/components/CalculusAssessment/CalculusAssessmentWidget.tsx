@@ -1,7 +1,7 @@
 import { ProblemPlate } from '../../../../components/ProblemPlate'
 import { AnswerPair } from '../../../../components/ReadingFigure'
 import React, { useState } from 'react'
-import { CALCULUS_PROBLEMS } from '../../data/calculusProblems'
+import { CALCULUS_PROBLEMS, calculusOptionOrder } from '../../data/calculusProblems'
 import { localizeCalculusProblem } from '../../data/calculusProblemEnglish'
 import type { CalculusProblem } from '../../types'
 import { useI18n } from '../../../../i18n/i18n'
@@ -26,6 +26,7 @@ export const CalculusAssessmentWidget: React.FC<Props> = ({
 
   const activeProblem = problems.find((p) => p.id === activeProblemId) ?? problems[0]
 
+  const options = activeProblem.options
   const handleSelectProblem = (p: CalculusProblem) => {
     setActiveProblemId(p.id)
     setSelectedOpt(null)
@@ -81,9 +82,10 @@ export const CalculusAssessmentWidget: React.FC<Props> = ({
 
         <p className="problem-question-text">{activeProblem.questionText}</p>
 
-        {activeProblem.options && (
+        {options && (
           <div className="problem-options-list">
-            {activeProblem.options.map((opt, idx) => {
+            {calculusOptionOrder(activeProblem.id, options.length).map((idx, slot) => {
+              const opt = options[idx]
               const isSelected = selectedOpt === idx
               const isCorrect = idx === activeProblem.correctIndex
               let btnCls = 'btn-prob-option'
@@ -101,7 +103,7 @@ export const CalculusAssessmentWidget: React.FC<Props> = ({
                   disabled={isAnswered}
                   aria-pressed={isSelected}
                 >
-                  <span className="opt-letter">{String.fromCharCode(65 + idx)}</span>
+                  <span className="opt-letter">{String.fromCharCode(65 + slot)}</span>
                   <span>{opt}</span>
                 </button>
               )
