@@ -68,7 +68,7 @@ export const bluePracticeMeaningEn: Readonly<Record<string, string>> = {
   'blue-6-v1': 'A standard used for comparison or evaluation',
   'blue-6-v2': 'A detailed investigation completed before a business decision',
   'blue-6-v3': 'The act of distributing resources for particular purposes',
-  'blue-6-v4': 'A plan prepared for a possible problem or emergency',
+  'blue-6-v4': 'A possible future event that may require preparations',
   'blue-6-v5': 'To simplify a process so it works more efficiently',
   'blue-6-v6': 'Responsibility for actions and their results',
   'blue-6-p1': 'A challenging dialogue that combines advanced listening skills',

@@ -147,8 +147,8 @@ const QUESTION_EXPLANATION: Readonly<Record<string, string>> = {
     'The exemption applies only when prompt written notice is served within forty-eight hours.',
   'What financial deduction applies to the marine insurance claim for the lost cargo?':
     'The claim covers the natural-disaster loss subject to a standard £5,000 deductible.',
-  'Under GDPR regulations, within how many hours must a data breach be reported to the supervisory authority?':
-    'Article 33 requires the breach to be reported to the lead supervisory authority within seventy-two hours after it becomes known.',
+  'For a reportable breach, what time limit does Fiona give for notifying the authority when feasible?':
+    'For a reportable breach, the controller must notify the authority without undue delay and, where feasible, within 72 hours of awareness. The 15-minute interval is internal.',
   'What mechanism was executed to legally transfer European customer telemetry to the provider in Singapore?':
     'The legal team completed a transfer impact assessment and executed Standard Contractual Clauses within the corporate framework.',
   'What accomplishment does Arthur highlight from his previous role?':
@@ -224,13 +224,13 @@ const QUESTION_EXPLANATION: Readonly<Record<string, string>> = {
   'Why does Clara Vance request an earlier delivery?':
     'Passage 2 states directly that the office renovation finished ahead of schedule; none of the other choices appears in either passage.',
   'Does the complimentary expedited freight still apply after the date change?':
-    'Although orders over $5,000 qualify for complimentary expedited freight, the Saturday request triggers the specific $150 weekend-handling surcharge.',
-  'What is the original scheduled delivery date mentioned implicitly?':
+    'The order still qualifies for free expedited freight on Saturday. The $150 weekend handling fee is a separate charge.',
+  'What delivery deadline does the original agreement specify?':
     'Passage 1 sets October 15 as the original deadline, and Passage 2 refers to replacing that original date.',
   'Which party is responsible for confirming the surcharge on the invoice?':
-    'Clara asks the Apex team to confirm the charge and include it on the final invoice, so Apex Solutions is responsible.',
+    'Clara asks the Apex team to confirm the charge and include it on the final invoice, so Apex Office Solutions is responsible.',
   'What inference can be drawn about the total order value?':
-    'The order qualifies for the over-$5,000 freight benefit; the weekend surcharge is a separate exception, so the order value exceeds $5,000.',
+    'The email confirms 50 chairs at the contract price of $110 each. The merchandise totals $5,500 before fees, above the $5,000 threshold.',
   'How does the payment term interact with the delivery change?':
     'Payment remains due within thirty days after receipt of the final shipment; the delivery-date change does not alter that independent contract term.',
 }

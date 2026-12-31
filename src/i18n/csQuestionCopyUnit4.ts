@@ -24,7 +24,7 @@ export const CS_QUESTION_COPY_UNIT_4: CsQuestionEnglishRegistry = {
             "To Waiting/Blocked until the I/O completion interrupt moves it back to Ready",
             "The process blocks while waiting for I/O and returns to Ready after completion."
         ], explanation: 'I/O completion does not send the process straight back to Running: the interrupt only makes it Ready, and the scheduler must dispatch it again.', tags: ['Operating systems', 'Process states', 'Five-state model', 'I/O blocking'] },
-    'cs-q-406': { question: 'How does the Linux Completely Fair Scheduler (CFS) choose the next task?', options: ['It uses FIFO and always picks the longest waiter.', 'It stores runnable tasks in a red-black tree keyed by vruntime and selects the leftmost task with the smallest vruntime.', 'It picks a random ready task.', 'It prioritizes the process with the shortest source code.'], solution: [
+    'cs-q-406': { question: 'How does the classic Linux Completely Fair Scheduler (CFS) choose the next task?', options: ['It uses FIFO and always picks the longest waiter.', 'It stores runnable tasks in a red-black tree keyed by vruntime and selects the leftmost task with the smallest vruntime.', 'It picks a random ready task.', 'It prioritizes the process with the shortest source code.'], solution: [
             "Inspect the minimum vruntime among runnable tasks.",
             "It stores runnable tasks in a red-black tree keyed by vruntime and selects the leftmost task with the smallest vruntime.",
             "CFS schedules the leftmost red-black-tree node, using weighted virtual runtime to approximate fair CPU sharing."

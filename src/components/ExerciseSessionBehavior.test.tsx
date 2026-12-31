@@ -56,6 +56,16 @@ const sampleCard = {
 }
 
 describe('ExerciseSession DOM spoiler & localization behavior', () => {
+  it('語域題呈現實際句子，改寫題只判讀右側句子', async () => {
+    const sentence = 'Stop. → Would you mind pausing?'
+    await mountSession([{
+      id: 'tone', kind: 'registerPick', difficultyTag: 'intro', lang: 'en', prompt: 'Meeting',
+      card: { ...sampleCard, sentence }, answer: 'Polite', choices: ['Neutral','Polite'],
+    }], 'en')
+    expect(host.textContent).toContain('Would you mind pausing?')
+    expect(host.textContent).not.toContain('Stop.')
+  })
+
   it('hides promptZh before answering on listenSelect and reveals it after answering', async () => {
     const ex: Exercise = {
       id: 'ex-listen-1',

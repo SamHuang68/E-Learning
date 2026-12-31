@@ -5,6 +5,7 @@ import {
   VOWEL_HEADERS,
   flattenKana,
   getKanaRows,
+  kanaPairs,
   getRowById,
   type KanaCell,
   type LearnRowId,
@@ -59,17 +60,7 @@ export function KanaLab({ onXp, onProgressChange }: Props) {
 
   const script = progress.script
   const rows = useMemo(() => getKanaRows(script, true), [script])
-  const otherScript = script === 'hiragana' ? 'katakana' : 'hiragana'
-  const otherRows = useMemo(() => getKanaRows(otherScript, true), [otherScript])
-  const otherCellMap = useMemo(() => {
-    const map = new Map<string, string>()
-    otherRows.forEach((r) => {
-      r.cells.forEach((c) => {
-        if (c) map.set(c.romaji, c.char)
-      })
-    })
-    return map
-  }, [otherRows])
+  const otherCellMap = useMemo(() => kanaPairs(script), [script])
   const basicRows = useMemo(() => getKanaRows(script, false), [script])
   const activeCells = useMemo(() => {
     const row = getRowById(script, activeRow)
@@ -140,7 +131,7 @@ export function KanaLab({ onXp, onProgressChange }: Props) {
     const pool = activeCells.length >= 2 ? activeCells : flattenKana(basicRows)
     if (pool.length < 2) return
     const answer = pool[Math.floor(Math.random() * pool.length)]
-    const distractors = shuffle(pool.filter((c) => c.char !== answer.char)).slice(0, 3)
+    const distractors = shuffle(pool.filter((c) => c.romaji !== answer.romaji)).slice(0, 3)
     const options = shuffle([answer, ...distractors])
     setQuiz({ answer, options, feedback: 'idle' })
     setSpeaking(true)
@@ -354,7 +345,7 @@ export function KanaLab({ onXp, onProgressChange }: Props) {
                     <b>{cell.char}</b>
                     {showDual && (
                       <small style={{ fontSize: '0.68rem', color: '#f59e0b', fontWeight: 700, margin: '-2px 0 1px' }}>
-                        {otherCellMap.get(cell.romaji) || ''}
+                        {otherCellMap.get(cell.char) || ''}
                       </small>
                     )}
                     <span>{cell.romaji}</span>

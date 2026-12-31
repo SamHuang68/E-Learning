@@ -414,6 +414,20 @@ export function flattenKana(rows: KanaRow[]): KanaCell[] {
   return rows.flatMap((row) => row.cells.filter((c): c is KanaCell => c !== null))
 }
 
+// 同音假名有多組，雙表對照必須保留所在行與母音欄。
+export function kanaPairs(script: KanaScript): Map<string, string> {
+  const other = script === 'hiragana' ? 'katakana' : 'hiragana'
+  const pairs = new Map<string, string>()
+  for (const row of getKanaRows(script)) {
+    const counterpart = getRowById(other, row.id)
+    row.cells.forEach((cell, column) => {
+      const match = counterpart?.cells[column]
+      if (cell && match) pairs.set(cell.char, match.char)
+    })
+  }
+  return pairs
+}
+
 export function getRowById(script: KanaScript, rowId: string): KanaRow | undefined {
   return getKanaRows(script, true).find((r) => r.id === rowId)
 }

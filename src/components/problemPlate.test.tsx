@@ -12,6 +12,8 @@ import { CHEMISTRY_MOCK_EXAMS } from '../chemistry/data/mockExams'
 import { CS_CURRICULUM } from '../cs/data/curriculum'
 import { CS_MOCK_EXAMS } from '../cs/data/mockExams'
 import { CALCULUS_PROBLEMS } from '../math/calculus/data/calculusProblems'
+import { kanaPairs } from '../data/kana'
+import { DOUBLE_PASSAGE_SETS } from '../toeic/data/doublePassages'
 import { MEASURE_WORDS } from '../chinese/data/measureWords'
 import { jaPracticeContent } from '../data/practiceContent'
 import { toeicPracticeContent } from '../toeic/data/practiceContent'
@@ -114,6 +116,17 @@ const expectedValues: Record<string, number> = {
 }
 
 describe('專屬題圖與題庫對照', () => {
+  it('平假名、片假名的同音字逐字雙向對照', () => {
+    const hira = kanaPairs('hiragana')
+    const kata = kanaPairs('katakana')
+    expect(hira.size).toBe(71)
+    expect(kata.size).toBe(71)
+    for (const [h, k] of hira) {
+      expect(kata.get(k)).toBe(h)
+      expect(k.charCodeAt(0) - h.charCodeAt(0)).toBe(0x60)
+    }
+  })
+
   it('逐題核對題號、圖解與作答資料', () => {
     const keys = new Set<string>()
     const groups = {
@@ -165,6 +178,7 @@ describe('專屬題圖與題庫對照', () => {
         }
       }
     }
+    for (const set of DOUBLE_PASSAGE_SETS) for (const q of set.questions) keys.add('en:'+q.id)
     for (const code of Object.keys(plates)) {
       expect(keys.has(code), code).toBe(true)
       const svg = renderToStaticMarkup(<ProblemPlate code={code} label={code} />)

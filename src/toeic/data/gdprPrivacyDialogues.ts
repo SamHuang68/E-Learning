@@ -35,7 +35,7 @@ export const GDPR_PRIVACY_SCENARIOS: GdprPrivacyScenarioItem[] = [
     icon: '🛡️',
     targetAccent: 'en-GB',
     accentLabel: '英式口音 🇬🇧',
-    audioScript: `Data Protection Officer: Good afternoon, Julian. Following our internal security audit of the European customer database, have we executed the updated Standard Contractual Clauses for our third-party analytics provider in Singapore?\nJulian: Yes, Fiona. Legal finalised the supplementary transfer impact assessment this morning. All transatlantic and Asia-Pacific telemetry is now end-to-end encrypted under our enterprise SCC framework.\nData Protection Officer: Excellent. Please ensure the incident response team reviews our mandatory notification protocol. Under Article 33 of the GDPR, any unauthorized access posing a risk to data subjects must be reported to the lead supervisory authority within seventy-two hours of becoming aware of the breach.\nJulian: Absolutely. Our automated SIEM alerts trigger instant escalation to both your desk and external counsel within fifteen minutes, avoiding any potential statutory fines of up to four percent of annual worldwide turnover.`,
+    audioScript: `Data Protection Officer: Good afternoon, Julian. Following our internal security audit of the European customer database, have we executed the updated Standard Contractual Clauses for our third-party analytics provider in Singapore?\nJulian: Yes, Fiona. Legal finalised the supplementary transfer impact assessment this morning. All transatlantic and Asia-Pacific telemetry is now end-to-end encrypted under our enterprise SCC framework.\nData Protection Officer: Excellent. Please ensure the incident response team reviews our mandatory notification protocol. Under Article 33, unless a personal data breach is unlikely to put people’s rights and freedoms at risk, we as controller must notify the competent supervisory authority without undue delay, within seventy-two hours of becoming aware of the breach where feasible. A late notification must explain the delay.\nJulian: Absolutely. Our automated SIEM alerts trigger instant escalation to both your desk and external counsel within fifteen minutes, so the team can assess the risk and document the response.`,
     dialogueRoles: {
       dataProtectionOfficer: 'Fiona (Data Protection Officer)',
       cloudInfrastructureDirector: 'Julian (Director of Cloud Infrastructure)',
@@ -43,8 +43,8 @@ export const GDPR_PRIVACY_SCENARIOS: GdprPrivacyScenarioItem[] = [
     questions: [
       {
         id: 'gdpr-1',
-        question: 'Under GDPR regulations, within how many hours must a data breach be reported to the supervisory authority?',
-        questionJa: 'GDPR規制に基づき、データ漏洩は主たる監督当局へ何時間以内に報告されなければなりませんか？',
+        question: 'For a reportable breach, what time limit does Fiona give for notifying the authority when feasible?',
+        questionJa: '届出が必要な侵害について、フィオナは可能な限り認知から何時間以内に監督当局へ通知するよう説明していますか？',
         options: [
           'Within twenty-four hours',
           'Within forty-eight hours',
@@ -52,8 +52,8 @@ export const GDPR_PRIVACY_SCENARIOS: GdprPrivacyScenarioItem[] = [
           'Within seven business days',
         ],
         correctIndex: 2,
-        explanationZh: 'Fiona 明確指出依據 GDPR 第 33 條規定：「must be reported to the lead supervisory authority within seventy-two hours of becoming aware of the breach（必須在獲悉外洩事件起 72 小時內向主管機關通報）」。',
-        explanationJa: '「インシデントの認知から72時間以内（within seventy-two hours）」に監督当局へ報告することが義務付けられています。',
+        explanationZh: '題目問的是對主管機關的通報期限。Fiona 說明，須通報時，資料控管者應儘速通報，可行時在知悉後 72 小時內完成，逾時須說明原因。15 分鐘是公司內部通知時間。',
+        explanationJa: '届出が必要な場合、管理者は不当に遅れることなく、可能な限り認知から72時間以内に監督当局へ通知します。15分は社内連絡の目安です。',
       },
       {
         id: 'gdpr-2',
