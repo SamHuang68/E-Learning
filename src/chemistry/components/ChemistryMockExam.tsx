@@ -1,3 +1,5 @@
+import { matchesFill } from '../../engine/numericAnswer'
+import { chemistryTolerance } from '../utils/gradeAnswer'
 import { SolutionFigure } from '../../components/ConceptFigure'
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import {
@@ -88,14 +90,7 @@ function checkIsQuestionCorrect(
 
   // 填充題判定 (支援數值誤差與字串比對)
   if (question.type === 'fill') {
-    const userStr = String(userAnswer).trim()
-    const targetStr = String(question.answer).trim()
-    const parsedUser = parseFloat(userStr)
-    const parsedTarget = parseFloat(targetStr)
-    if (!isNaN(parsedUser) && !isNaN(parsedTarget)) {
-      return Math.abs(parsedUser - parsedTarget) < 0.05
-    }
-    return userStr.toLowerCase() === targetStr.toLowerCase()
+    return matchesFill(userAnswer, question.answer, chemistryTolerance(question.id))
   }
 
   // 單選題判定 (數字 index vs 字母 'A'/'B'/'C'/'D')
@@ -1320,7 +1315,7 @@ export const ChemistryMockExam: React.FC<Props> = ({
                     aria-errormessage={isSubmitted && !isCorrect ? `chemistry-answer-result-${q.id}` : undefined}
                     aria-describedby={`chemistry-question-${q.id}${isSubmitted ? ` chemistry-answer-result-${q.id}` : ''}`}
                     disabled={isSubmitted}
-                    placeholder={isEnglish ? 'Enter a value (for example, 4.48)' : '請輸入數值 (例如: 4.48)'}
+                    placeholder={isEnglish ? 'Enter a value' : '請輸入數值'}
                     value={userAns ?? ''}
                     onChange={(e) => handleFillAnswer(q.id, e.target.value)}
                     style={{

@@ -48,7 +48,7 @@ export const MOCK_EXAMS: Record<MockExamType, MathMockExamDefinition> = {
         strand: 'number',
         type: 'fill',
         difficulty: 3,
-        question: '計算 $\\frac{5}{6} \\times \\frac{3}{10} =$ （請化為最簡分數小數形式，例如 0.25）',
+        question: '計算 $\\frac{5}{6} \\times \\frac{3}{10} =$ （請以小數作答）',
         answer: 0.25,
         solution: '$\\frac{5 \\times 3}{6 \\times 10} = \\frac{15}{60} = \\frac{1}{4} = 0.25$。',
       },
@@ -160,7 +160,7 @@ export const MOCK_EXAMS: Record<MockExamType, MathMockExamDefinition> = {
       },
       {
         id: 'cap-m-6',
-        title: '判別式小於 0',
+        title: '判別式與實根',
         strand: 'algebra',
         type: 'choice',
         difficulty: 3,
@@ -234,13 +234,13 @@ export const MOCK_EXAMS: Record<MockExamType, MathMockExamDefinition> = {
       },
       {
         id: 'gsat-m-5',
-        title: '公比小於 1 才求和',
+        title: '公比與無窮等比級數的和',
         strand: 'function',
         type: 'fill',
         difficulty: 3,
         question: '首項 6、公比 $\\frac{1}{3}$ 的無窮等比級數，和是多少？',
         answer: 9,
-        solution: '公比的絕對值小於 1，可以用 $S = \\frac{6}{1 - \\frac{1}{3}} = 9$。公比不是小於 1 時，這個公式不能用。',
+        solution: '公比的絕對值小於 1，可以用 $S = \\frac{6}{1 - \\frac{1}{3}} = 9$。當 $|r| \\ge 1$ 時，這個求和公式不適用。',
       },
       {
         id: 'gsat-m-6',

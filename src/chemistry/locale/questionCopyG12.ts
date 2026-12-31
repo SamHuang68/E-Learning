@@ -3,9 +3,9 @@ import type { ChemistryQuestionCopy } from './types'
 export const CHEMISTRY_QUESTION_EN_G12: Record<string, ChemistryQuestionCopy> = {
   g12_u12_q1: {
     title: 'Weak-Acid Ionization and pH',
-    question: 'At $25^\\circ\\text C$, a $0.10\\text{ M}$ acetic-acid solution has $K_a=1.0\\times10^{-5}$. What is its pH?',
-    solution: '$C_0/K_a=10000$, so the small-ionization approximation applies. $[H^+]=\\sqrt{C_0K_a}=\\sqrt{0.10(10^{-5})}=10^{-3}\\text{ M}$ and $pH=3.0$.',
-    hint: 'Use $[H^+]\\approx\\sqrt{C_0K_a}$.',
+    question: 'At $25^\\circ\\text C$, a monoprotic weak acid $HA$ has $K_a=1.0\\times10^{-5}$. Estimate the pH of its $0.10\\text{ M}$ aqueous solution.',
+    solution: '$C_0/K_a=10000$, so the small-ionization approximation applies. $[H^+]\\approx\\sqrt{C_0K_a}=\\sqrt{0.10(10^{-5})}=10^{-3}\\text{ M}$ and $pH\\approx3.0$.',
+    hint: 'Check the small-ionization approximation before using $[H^+]\\approx\\sqrt{C_0K_a}$.',
     competency: 'Apply a weak-electrolyte equilibrium approximation to pH.',
     tags: ['weak acid', 'Ka', 'pH'],
   },
@@ -42,14 +42,14 @@ export const CHEMISTRY_QUESTION_EN_G12: Record<string, ChemistryQuestionCopy> = 
   },
   g12_u13_q2: {
     title: 'Equivalence Point and Indicator Choice',
-    question: 'A $0.10\\text{ M NaOH}$ standard solution titrates an unknown acetic-acid solution. Which statement about the titration is correct?',
+    question: 'A $0.10\\text{ M NaOH}$ standard solution titrates $25.0\\text{ mL}$ of approximately $0.10\\text{ M}$ acetic acid. Which statement about the titration is correct?',
     options: [
       'A. At equivalence, $[H^+]=[OH^-]$ and pH is exactly 7.',
       'B. The equivalence solution contains a strong-acid/strong-base salt and is neutral.',
       'C. At equivalence, sodium acetate hydrolyzes to make the solution basic, so phenolphthalein is appropriate.',
       'D. The titration endpoint must equal the half-equivalence point.',
     ],
-    solution: 'At equivalence, the weak acid has become sodium acetate. Acetate hydrolysis produces hydroxide, so pH is above 7 and phenolphthalein matches the basic equivalence region. Choose C.',
+    solution: 'Acetate hydrolysis makes the equivalence solution basic. At these concentrations the pH rises sharply near equivalence through the transition range of phenolphthalein. Choose C.',
     hint: 'A strong base titrating a weak acid gives a basic equivalence point.',
     competency: 'Use a titration curve to choose an appropriate indicator.',
     tags: ['acid-base titration', 'indicator', 'equivalence point'],
@@ -64,9 +64,9 @@ export const CHEMISTRY_QUESTION_EN_G12: Record<string, ChemistryQuestionCopy> = 
   },
   g12_u14_q1: {
     title: 'Molar Solubility from Ksp',
-    question: 'At $25^\\circ\\text C$, $Mg(OH)_2$ has $K_{sp}=4.0\\times10^{-12}$. What is its molar solubility $S$ in pure water? Enter scientific notation if desired.',
+    question: 'At $25^\\circ\\text C$, $Mg(OH)_2$ has $K_{sp}=4.0\\times10^{-12}$. What is its molar solubility $S$ in pure water? Use scientific notation or a decimal, for example 2.5e-3 or 0.0025.',
     solution: '$Mg(OH)_2\\rightleftharpoons Mg^{2+}+2OH^-$. Therefore $K_{sp}=S(2S)^2=4S^3=4.0\\times10^{-12}$, so $S=1.0\\times10^{-4}\\text{ M}$.',
-    hint: 'For a 1:2 salt, $K_{sp}=4S^3$.',
+    hint: 'Each mole of magnesium hydroxide yields two moles of hydroxide ions. Use $K_{sp}=S(2S)^2$.',
     competency: 'Relate dissolution stoichiometry, solubility, and Ksp.',
     tags: ['solubility product', 'Ksp', 'molar solubility'],
   },
@@ -117,7 +117,7 @@ export const CHEMISTRY_QUESTION_EN_G12: Record<string, ChemistryQuestionCopy> = 
   },
   g12_u15_q3: {
     title: 'Balancing Permanganate and Oxalate in Acid',
-    question: 'In acid, $aMnO_4^-+bC_2O_4^{2-}+cH^+\\rightarrow dMn^{2+}+eCO_2+fH_2O$. What is the simplest coefficient ratio $a:b$?',
+    question: 'In acidic solution the net ionic equation is $aMnO_4^-+bC_2O_4^{2-}+cH^+\\rightarrow dMn^{2+}+eCO_2+fH_2O$. What is the simplest coefficient ratio $a:b$?',
     options: ['A. 1 : 1', 'B. 1 : 2', 'C. 2 : 5', 'D. 5 : 2'],
     solution: '$MnO_4^-+8H^++5e^-\\rightarrow Mn^{2+}+4H_2O$ and $C_2O_4^{2-}\\rightarrow2CO_2+2e^-$. Equalizing 10 electrons requires two permanganates and five oxalates, so $a:b=2:5$. Choose C.',
     hint: 'Permanganate gains 5 electrons and oxalate loses 2; use the least common multiple of 10.',
@@ -126,7 +126,7 @@ export const CHEMISTRY_QUESTION_EN_G12: Record<string, ChemistryQuestionCopy> = 
   },
   g12_u16_q1: {
     title: 'Faraday Electrolysis and Deposited Mass',
-    question: 'A current of $9.65\\text A$ electrolyzes copper sulfate for $1000\\text s$. With copper atomic mass 63.5 and $F=96500\\text{ C/mol}$, what copper mass deposits at the cathode?',
+    question: 'A current of $9.65\\text A$ electrolyzes copper sulfate for $1000\\text s$. Assume sufficient copper ions and 100% current efficiency for copper deposition. Given copper atomic mass 63.5 and $F=96500\\text{ C/mol}$, what copper mass deposits at the cathode in grams to two decimal places?',
     solution: '$Q=It=9650\\text C$, so $n(e^-)=0.100\\text{ mol}$. Since $Cu^{2+}+2e^-\\rightarrow Cu$, $n(Cu)=0.050\\text{ mol}$ and mass is $0.050(63.5)=3.175\\approx3.18\\text g$.',
     hint: 'Convert charge to electron moles, divide by two for copper moles, then multiply by molar mass.',
     competency: 'Apply Faraday\'s law to quantitative electrolysis.',
@@ -134,7 +134,7 @@ export const CHEMISTRY_QUESTION_EN_G12: Record<string, ChemistryQuestionCopy> = 
   },
   g12_u16_q2: {
     title: 'Lead-Acid Battery Discharge',
-    question: 'Which statements about a discharging lead-acid battery are correct? Select all correct statements.',
+    question: 'Which statements about a discharging lead-acid battery are correct? Select four.',
     options: [
       'A. The negative lead electrode becomes lead sulfate.',
       'B. At the positive lead-dioxide electrode, lead changes from +4 to +2.',
@@ -149,14 +149,14 @@ export const CHEMISTRY_QUESTION_EN_G12: Record<string, ChemistryQuestionCopy> = 
   },
   g12_u16_q3: {
     title: 'Products of Aqueous Electrolysis',
-    question: 'After electrolyzing aqueous silver nitrate with platinum electrodes, what are the main products at the anode and cathode?',
+    question: 'During the initial electrolysis of aqueous silver nitrate with platinum electrodes, while silver ions remain abundant, what are the main products at the anode and cathode?',
     options: [
       'A. Oxygen at the anode and silver at the cathode',
       'B. Hydrogen at the anode and oxygen at the cathode',
       'C. Nitrogen dioxide at the anode and silver at the cathode',
       'D. Silver at the anode and hydrogen at the cathode',
     ],
-    solution: '$Ag^+$ is preferentially reduced to silver at the cathode. Platinum is inert and nitrate is difficult to oxidize, so water is oxidized to oxygen at the anode. Choose A.',
+    solution: 'With abundant $Ag^+$, the cathode reaction is $Ag^+ + e^- \\rightarrow Ag$. Platinum is inert and nitrate is difficult to oxidize, so water is oxidized at the anode via $2H_2O\\rightarrow O_2+4H^+ +4e^-$. Choose A.',
     hint: 'Cathode: $Ag^+$ becomes Ag. Inert anode with nitrate: water becomes $O_2$.',
     competency: 'Predict competing electrode products in aqueous electrolysis.',
     tags: ['electrolysis products', 'silver nitrate', 'electrode potential'],
@@ -172,7 +172,7 @@ export const CHEMISTRY_QUESTION_EN_G12: Record<string, ChemistryQuestionCopy> = 
   },
   g12_u17_q2: {
     title: 'Tollens Test for Organic Functional Groups',
-    question: 'Which compounds produce a silver mirror with Tollens\' reagent at room temperature? Select two.',
+    question: 'Which compounds produce a silver mirror under standard Tollens\' test conditions? Select two.',
     options: [
       'A. Acetaldehyde, $CH_3CHO$',
       'B. Acetone, $CH_3COCH_3$',
@@ -180,8 +180,8 @@ export const CHEMISTRY_QUESTION_EN_G12: Record<string, ChemistryQuestionCopy> = 
       'D. Acetic acid, $CH_3COOH$',
       'E. Sucrose, $C_{12}H_{22}O_{11}$',
     ],
-    solution: 'Acetaldehyde contains an aldehyde group and glucose is a reducing sugar that can present an aldehyde form. Acetone, acetic acid, and sucrose do not give this test. Choose A and C.',
-    hint: 'Tollens\' reagent detects reducing aldehyde functionality.',
+    solution: 'Acetaldehyde is oxidized to acetate under the basic test conditions. Glucose equilibrates with its open-chain aldehyde form and is a reducing sugar. Both reduce silver ions. Acetone, acetic acid and sucrose give negative results. Choose A and C.',
+    hint: 'Look for an aldehyde group or a sugar that can adopt a reducing open-chain form.',
     competency: 'Identify functional groups and reducing sugars with a characteristic test.',
     tags: ['silver mirror', 'Tollens reagent', 'reducing sugar'],
   },

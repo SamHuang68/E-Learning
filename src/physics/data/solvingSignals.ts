@@ -75,10 +75,10 @@ export const PHYSICS_SOLVING_SIGNALS: PhysicsSolvingSignal[] = [
     topic: '流體力學 · 阿基米德浮力與視重',
     problemSignal: '題目出現「物體沉入液體中在彈簧秤下的讀數」或「浮體浮在液面上」',
     threeSecondRule: '【浮力等於排開液重；浮體浮力等於物重；沉體浮力等於減輕的重量】',
-    firstStepFormula: 'B = V_{\\text{排}} \\times D_{\\text{液}} = W_{\\text{空氣中}} - W\'_{\\text{液體中}}',
+    firstStepFormula: 'B = D_{\\text{液}} V_{\\text{排}} g = W_{\\text{空氣中}} - W\'_{\\text{液體中}}',
     exampleProblem: {
       question: '體積 $50\\text{ cm}^3$ 的鋁塊完全沒入水中，在空氣中重 $135\\text{ gw}$，在水中秤得重量？',
-      quickSolve: '浮力 $B = 50 \\times 1 = 50\\text{ gw}$ ➜ 水中讀數 $W\' = 135 - 50 = 85\\text{ gw}$。',
+      quickSolve: '排水質量為 $50\\text{ g}$，在標準重力下浮力為 $50\\text{ gw}$，水中讀數 $W\' = 135 - 50 = 85\\text{ gw}$。',
     },
   },
   {

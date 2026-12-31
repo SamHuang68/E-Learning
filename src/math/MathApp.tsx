@@ -130,6 +130,7 @@ export const MathApp: React.FC<Props> = ({ onBackHub, onSwitchLang }) => {
     if (activeNav === 'practice') {
       return (
         <MathPractice
+          key={currentUnit.key}
           unit={currentUnit}
           onBack={() => setActiveNav('today')}
           onComplete={() => setActiveNav('today')}

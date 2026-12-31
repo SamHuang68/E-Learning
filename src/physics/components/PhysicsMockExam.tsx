@@ -1,3 +1,4 @@
+import { matchesFill } from '../../engine/numericAnswer'
 import { SolutionFigure } from '../../components/ConceptFigure'
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import { PHYSICS_MOCK_EXAMS, type PhysicsMockExam as PhysicsMockExamType } from '../data/mockExams'
@@ -95,14 +96,7 @@ function checkIsQuestionCorrect(
 
   // 填充題判定
   if (question.type === 'fill') {
-    const userStr = String(userAnswer).trim()
-    const targetStr = String(question.answer).trim()
-    const parsedUser = parseFloat(userStr)
-    const parsedTarget = parseFloat(targetStr)
-    if (!isNaN(parsedUser) && !isNaN(parsedTarget)) {
-      return Math.abs(parsedUser - parsedTarget) < 0.05
-    }
-    return userStr.toLowerCase() === targetStr.toLowerCase()
+    return matchesFill(userAnswer, question.answer, 0.05)
   }
 
   // 單選題判定 (數字 index vs 字母 'A'/'B'/'C'/'D')
