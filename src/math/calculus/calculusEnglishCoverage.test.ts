@@ -149,3 +149,27 @@ describe('reachable Calculus Studio English display boundary', () => {
     expect(HAN.test(JSON.stringify(outputs))).toBe(false)
   })
 })
+
+it('牛頓法第三次近似才符合六位小數，代換積分完整回代', () => {
+  const f = (x: number) => x ** 3 - 2 * x - 5
+  let x = 2
+  const approximations = Array.from({length: 3}, () => {
+    x -= f(x) / (3 * x ** 2 - 2)
+    return x
+  })
+  expect(f(2.0945514)).toBeLessThan(0)
+  expect(f(2.0945515)).toBeGreaterThan(0)
+  expect(approximations.map(v => v.toFixed(6))).toEqual(['2.100000','2.094568','2.094551'])
+  for (const problems of [CALCULUS_PROBLEMS, CALCULUS_PROBLEMS.map(localizeCalculusProblem)]) {
+    const find = (id: string) => problems.find(p => p.id === 'calc-prob-' + id)!
+    const root = find('l4-newton')
+    expect(root.options[root.correctIndex]).toContain(x.toFixed(6))
+    for (const value of approximations.slice(1)) expect(root.explanation).toContain(value.toFixed(9))
+    const answers = ['sin(x²)', '(1/2) ln(x² + 1)', 'e^{sin x}', 'ln|x³ + 2|', 'ln|1 + tan x|']
+    answers.forEach((result,i) => {
+      const text = find('sub' + (i+1)).explanation
+      expect(text).toContain(result + ' + C')
+      expect(text).not.toMatch(/= (sin\(u\)|e\^u) =/)
+    })
+  }
+})

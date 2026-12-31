@@ -113,7 +113,7 @@ export const CALCULUS_PROBLEMS: CalculusProblem[] = [
         beforeLatex: `V'(x) = 12x^2 - 96x + 144`,
         afterLatex: `x = 2 \\quad (0 < x < 6)`,
         explanation: '臨界點 x=2 落在紙板允許的物理範圍內。',
-        keyInsight: 'x=2 處水平切線對應拋物容積曲面之最高頂點。',
+        keyInsight: '容積是三次函數。在 0 < x < 2 時導數為正，在 2 < x < 6 時為負，所以 x = 2 時容積最大。',
       },
     ],
   },
@@ -125,14 +125,14 @@ export const CALCULUS_PROBLEMS: CalculusProblem[] = [
     tier: 'L4',
     tierLabel: '反例思辨',
     conceptTag: 'calc-newton-raphson',
-    questionText: '方程式 f(x) = x^3 - 2x - 5 = 0 在實數域有解。若初始猜測點選在 x0 = 2.0，觀察切線法幾步內能收斂？',
+    questionText: '用牛頓法求 f(x) = x^3 - 2x - 5 的零點。從 x0 = 2.0 開始，近似值四捨五入至小數點後六位，最早在第幾次迭代與真根相同？',
     defaultExpr: 'x^3 - 2*x - 5',
     defaultParams: { x0: 2.0, newtonSteps: 4 },
     targetMode: 'newton_slope_field',
     difficulty: 1.1,
     options: ['3 步內收斂至 x ≈ 2.094551', '10 步以上', '發散無解', '切線震盪'],
     correctIndex: 0,
-    explanation: '在 x0 = 2.0 時，f(2) = -1，f\'(2) = 10，x1 = 2 - (-1)/10 = 2.1。僅需 3 次迭代即可精確至小數點後 6 位 (x ≈ 2.094551)。',
+    explanation: '由 xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ) 得 x₁ = 2.1、x₂ ≈ 2.094568121、x₃ ≈ 2.094551482。函數在 2 附近遞增，且 f(2.0945514) < 0 < f(2.0945515)，所以真根與第三次近似值均四捨五入為 2.094551。',
     derivationSteps: [
       {
         id: 's1',
@@ -141,7 +141,7 @@ export const CALCULUS_PROBLEMS: CalculusProblem[] = [
         ruleLatex: `x_{k+1} = x_k - \\frac{f(x_k)}{f'(x_k)}`,
         beforeLatex: `f(x) = x^3 - 2x - 5, \\quad f'(x) = 3x^2 - 2`,
         afterLatex: `x_1 = 2 - \\frac{-1}{10} = 2.1`,
-        explanation: '利用 (x0, f(x0)) 處的切線下穿 x 軸交點作為下一次近似。',
+        explanation: '以切線與 x 軸交點的 x 座標作為下一次近似值。',
         keyInsight: '二次收斂速度極快。',
       },
     ],
@@ -216,7 +216,7 @@ export const CALCULUS_PROBLEMS: CalculusProblem[] = [
     correctIndex: 0,
     explanation: 'u=x²→2x, v=ln(x)→1/x → 2x ln(x) + x² (1/x) = 2x ln(x) + x。',
     derivationSteps: [
-      { id: 's1', stepNumber: 1, ruleName: '乘積法則 (Product Rule)', ruleLatex: `(uv)' = u'v + uv'`, beforeLatex: `f(x) = x² · ln(x)`, afterLatex: `f'(x) = 2x·ln(x) + x`, explanation: '對數導數 1/x。', keyInsight: '多項式與對數混合。' },
+      { id: 's1', stepNumber: 1, ruleName: '乘積法則 (Product Rule)', ruleLatex: `(uv)' = u'v + uv'`, beforeLatex: `f(x) = x² · ln(x)`, afterLatex: `f'(x) = 2x·ln(x) + x`, explanation: '實數範圍內須有 x > 0，此時 ln(x) 的導數為 1/x。', keyInsight: '多項式與對數混合。' },
     ],
   },
   {
@@ -251,7 +251,7 @@ export const CALCULUS_PROBLEMS: CalculusProblem[] = [
     difficulty: 0.8,
     options: ['sin(x²) + C', 'cos(x²) + C', '2x sin(x²) + C', '-sin(x²) + C'],
     correctIndex: 0,
-    explanation: '令 u = x²，du = 2x dx，則 ∫ cos(u) du = sin(u) = sin(x²) + C。',
+    explanation: '令 u = x²，則 du = 2x dx。代換後得 ∫ cos(u) du = sin(u) + C = sin(x²) + C。',
     derivationSteps: [
       { id: 's1', stepNumber: 1, ruleName: 'u-替換 (u-Substitution)', ruleLatex: `u = x^2, du = 2x dx`, beforeLatex: `\\int 2x \\cos(x^2) dx`, afterLatex: `\\int \\cos(u) du`, explanation: '識別內層函數與其導數因子。', keyInsight: 'du 必須匹配 2x dx。' },
     ],
@@ -269,7 +269,7 @@ export const CALCULUS_PROBLEMS: CalculusProblem[] = [
     difficulty: 0.85,
     options: ['(1/2) ln|x²+1| + C', 'ln|x²+1| + C', '1/(x²+1) + C', 'arctan(x) + C'],
     correctIndex: 0,
-    explanation: 'u = x²+1, du=2x dx → (1/2) ∫ du/u = (1/2) ln|u| + C。',
+    explanation: '令 u = x² + 1，則 du = 2x dx。代換後得 (1/2) ∫ du/u = (1/2) ln|u| + C = (1/2) ln(x² + 1) + C。因為 x² + 1 恆正，可省略絕對值。',
     derivationSteps: [
       { id: 's1', stepNumber: 1, ruleName: 'u-替換', ruleLatex: `u = x^2 + 1, du = 2x dx`, beforeLatex: `\\int \\frac{x}{x^2+1} dx`, afterLatex: `\\frac12 \\int \\frac{1}{u} du`, explanation: '因子 1/2 調整。', keyInsight: '對數積分形式。' },
     ],
@@ -287,7 +287,7 @@ export const CALCULUS_PROBLEMS: CalculusProblem[] = [
     difficulty: 0.9,
     options: ['e^{sin x} + C', 'e^{cos x} + C', 'sin x * e^{sin x} + C', 'cos x + C'],
     correctIndex: 0,
-    explanation: 'u=sin x, du=cos x dx → ∫ e^u du = e^u = e^{sin x} + C。',
+    explanation: '令 u = sin x，則 du = cos x dx。代換後得 ∫ e^u du = e^u + C = e^{sin x} + C。',
     derivationSteps: [
       { id: 's1', stepNumber: 1, ruleName: '指數 u-替換', ruleLatex: `u = \\sin x, du = \\cos x dx`, beforeLatex: `\\int e^{\\sin x} \\cos x dx`, afterLatex: `\\int e^u du`, explanation: '指數函數積分即原函數。', keyInsight: '完美匹配 du。' },
     ],
@@ -305,9 +305,9 @@ export const CALCULUS_PROBLEMS: CalculusProblem[] = [
     difficulty: 0.82,
     options: ['ln|x³+2| + C', 'ln|x³+2|/3 + C', '1/(x³+2) + C', 'arctan(x³+2) + C'],
     correctIndex: 0,
-    explanation: 'u=x³+2, du=3x² dx → ∫ du/u = ln|u| + C。',
+    explanation: '令 u = x³ + 2，則 du = 3x² dx。代換後得 ∫ du/u = ln|u| + C = ln|x³ + 2| + C。須在 x³ + 2 ≠ 0 的各區間分別取常數。',
     derivationSteps: [
-      { id: 's1', stepNumber: 1, ruleName: 'u-替換有理式', ruleLatex: `u = x^3 + 2, du = 3x^2 dx`, beforeLatex: `\\int \\frac{3x^2}{x^3+2} dx`, afterLatex: `\\int \\frac{1}{u} du`, explanation: '直接對數形式。', keyInsight: '分子恰為 du。' },
+      { id: 's1', stepNumber: 1, ruleName: 'u-替換有理式', ruleLatex: `u = x^3 + 2, du = 3x^2 dx`, beforeLatex: `\\int \\frac{3x^2}{x^3+2} dx`, afterLatex: `\\int \\frac{1}{u} du`, explanation: '直接對數形式。', keyInsight: '分子 3x² 與 dx 合在一起才是 du。' },
     ],
   },
   {
@@ -323,7 +323,7 @@ export const CALCULUS_PROBLEMS: CalculusProblem[] = [
     difficulty: 0.95,
     options: ['ln|1+tan x| + C', 'tan x + C', 'sec x + C', 'ln|sec x| + C'],
     correctIndex: 0,
-    explanation: 'u=1+tan x, du=sec² x dx → ∫ du/u = ln|u| + C。',
+    explanation: '令 u = 1 + tan x，則 du = sec² x dx。代換後得 ∫ du/u = ln|u| + C = ln|1 + tan x| + C。限於 cos x ≠ 0 且 1 + tan x ≠ 0 的區間。',
     derivationSteps: [
       { id: 's1', stepNumber: 1, ruleName: '三角 u-替換', ruleLatex: `u = 1 + \\tan x, du = \\sec^2 x dx`, beforeLatex: `\\int \\frac{\\sec^2 x}{1+\\tan x} dx`, afterLatex: `\\int \\frac{1}{u} du`, explanation: 'sec² 為 tan 之導數。', keyInsight: '標準 1/u 形式。' },
     ],
@@ -550,7 +550,7 @@ export const CALCULUS_PROBLEMS: CalculusProblem[] = [
         beforeLatex: `x^2 + y^2 = 25`,
         afterLatex: `y' = -x/y = -3/4`,
         explanation: 'y^2 對 x 的導數是 2y y\'（連鎖律）。',
-        keyInsight: '含 y 的項都要乘 y\'。',
+        keyInsight: '對 y 的冪次微分時要乘 y′，例如 (y²)′ = 2y y′。',
       },
     ],
   },
