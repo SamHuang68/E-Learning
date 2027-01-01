@@ -62,7 +62,7 @@ export const MEASURE_WORDS: MeasureWordItem[] = [
     quiz: {
       nounZh: '雨傘',
       meaningJa: '傘（持ち手がある道具）',
-      options: ['把', '支', '條', '根'],
+      options: ['把', '棟', '條', '杯'],
       correctIndex: 0,
       explanationJa: '傘やハサミなど手で握る取っ手があるものには「把」を使います（一把雨傘）。',
     },
@@ -75,7 +75,7 @@ export const MEASURE_WORDS: MeasureWordItem[] = [
     categoryJa: '独立した建物・高層ビル',
     usageRuleJa: '独立した一棟の建造物には「棟」、マンションの一世帯には「戶」を使います。',
     matchedNouns: [
-      { nounZh: '大樓', pinyin: 'dàlóu', meaningJa: 'ビル・高層ビル', samplePhraseZh: '一棟台北101摩天大樓' },
+      { nounZh: '大樓', pinyin: 'dàlóu', meaningJa: 'ビル・高層ビル', samplePhraseZh: '一棟摩天大樓' },
       { nounZh: '公寓', pinyin: 'gōngyù', meaningJa: 'アパート・マンション棟', samplePhraseZh: '一棟老公寓' },
     ],
     quiz: {
@@ -101,7 +101,7 @@ export const MEASURE_WORDS: MeasureWordItem[] = [
     quiz: {
       nounZh: '牛仔褲',
       meaningJa: 'ジーンズ・ズボン',
-      options: ['條', '件', '張', '個'],
+      options: ['條', '本', '張', '輛'],
       correctIndex: 0,
       explanationJa: 'ズボンやスカートなど下半身の細長い衣服には「條」を使います（一條牛仔褲）。上半身の服は「件」。',
     },
@@ -121,7 +121,7 @@ export const MEASURE_WORDS: MeasureWordItem[] = [
     quiz: {
       nounZh: '筆記本',
       meaningJa: 'ノート',
-      options: ['本', '張', '冊', '個'],
+      options: ['本', '張', '位', '把'],
       correctIndex: 0,
       explanationJa: '綴じたノートや書籍には「本」を使います（一本筆記本）。学習用ドリルであり、流利度や TOCFL 合格を保証しません。',
       explanationZh: '裝訂成冊的書、雜誌、筆記本用「本」。教學練習，不是華語流利度或 TOCFL 通過保證。',
@@ -205,7 +205,7 @@ export const MEASURE_WORDS: MeasureWordItem[] = [
     quiz: {
       nounZh: '珍珠奶茶',
       meaningJa: 'タピオカミルクティー',
-      options: ['杯', '瓶', '碗', '罐'],
+      options: ['杯', '位', '輛', '棟'],
       correctIndex: 0,
       explanationJa: '手搖飲料はカップ単位で「杯」（一杯珍珠奶茶）。学習用であり流利度保証ではありません。',
       explanationZh: '手搖、咖啡用「杯」；整瓶未開用「瓶」。教學練習，不是流利度保證。',
@@ -226,7 +226,7 @@ export const MEASURE_WORDS: MeasureWordItem[] = [
     quiz: {
       nounZh: '計程車',
       meaningJa: 'タクシー',
-      options: ['輛', '台', '條', '艘'],
+      options: ['輛', '本', '條', '艘'],
       correctIndex: 0,
       explanationJa: 'タクシーやバスは「輛」。自転車・家電は「台」が多いです。学習用であり TOCFL 合格保証ではありません。',
       explanationZh: '汽車、公車、計程車用「輛」；腳踏車、家電常用「台」。教學練習，不是 TOCFL 通過保證。',
@@ -247,7 +247,7 @@ export const MEASURE_WORDS: MeasureWordItem[] = [
     quiz: {
       nounZh: '筆記型電腦',
       meaningJa: 'ノートパソコン',
-      options: ['台', '輛', '個', '部'],
+      options: ['台', '輛', '張', '隻'],
       correctIndex: 0,
       explanationJa: 'パソコンやエアコンは「台」（一台電腦）。学習用であり流利度保証ではありません。',
       explanationZh: '電腦、冷氣、YouBike 常用「台」。教學練習，不是流利度保證。',
@@ -268,7 +268,7 @@ export const MEASURE_WORDS: MeasureWordItem[] = [
     quiz: {
       nounZh: '單人房',
       meaningJa: 'シングルルーム',
-      options: ['間', '棟', '套', '個'],
+      options: ['間', '棟', '杯', '位'],
       correctIndex: 0,
       explanationJa: '部屋は「間」（一間房）。建物全体は「棟」。学習用であり検定合格保証ではありません。',
       explanationZh: '房間、教室用「間」；整棟建築用「棟」。教學練習，不是檢定通過保證。',
@@ -289,7 +289,7 @@ export const MEASURE_WORDS: MeasureWordItem[] = [
     quiz: {
       nounZh: '便利商店',
       meaningJa: 'コンビニ',
-      options: ['家', '間', '棟', '個'],
+      options: ['家', '雙', '張', '輛'],
       correctIndex: 0,
       explanationJa: 'コンビニや会社は「家」（一家便利商店）。学習用であり TOCFL 合格保証ではありません。',
       explanationZh: '餐廳、超商、公司用「家」。教學練習，不是 TOCFL 通過保證。',
@@ -310,7 +310,7 @@ export const MEASURE_WORDS: MeasureWordItem[] = [
     quiz: {
       nounZh: '客人',
       meaningJa: 'お客様',
-      options: ['位', '個', '口', '名'],
+      options: ['位', '張', '輛', '棟'],
       correctIndex: 0,
       explanationJa: 'お客様は丁寧に「位」（兩位客人）。学習用であり流利度保証ではありません。',
       explanationZh: '對人客氣時用「位」，不要隨手放「個」。教學練習，不是流利度保證。',
@@ -331,7 +331,7 @@ export const MEASURE_WORDS: MeasureWordItem[] = [
     quiz: {
       nounZh: '運動鞋',
       meaningJa: 'スニーカー',
-      options: ['雙', '隻', '件', '條'],
+      options: ['雙', '本', '輛', '條'],
       correctIndex: 0,
       explanationJa: '靴一組は「雙」（一雙鞋）。片方だけなら「隻」。学習用であり検定合格保証ではありません。',
       explanationZh: '成雙的鞋、襪、筷用「雙」；單邊用「隻」。教學練習，不是檢定通過保證。',
@@ -352,7 +352,7 @@ export const MEASURE_WORDS: MeasureWordItem[] = [
     quiz: {
       nounZh: '感冒藥',
       meaningJa: '風邪薬',
-      options: ['顆', '棵', '個', '粒'],
+      options: ['顆', '棵', '間', '輛'],
       correctIndex: 0,
       explanationJa: '錠剤は「顆」（一顆藥）。木は「棵」。学習用であり TOCFL 合格保証ではありません。',
       explanationZh: '藥丸、糖果用「顆」；樹用「棵」。教學練習，不是 TOCFL 通過保證。',

@@ -1,3 +1,4 @@
+import { orderedOptions } from '../../engine/optionOrder'
 import { useState } from 'react'
 import { useI18n } from '../../i18n/i18n'
 import type { MessageKey } from '../../i18n/messages'
@@ -114,7 +115,7 @@ function ChoiceCheck({
       <p className="section-subtext">{t(noteKey)}</p>
       <p id={stemId}>{pick(item.stem, lang)}</p>
       <div role="group" aria-labelledby={stemId}>
-        {item.choices.map((choice) => {
+        {orderedOptions(item.id, item.choices).map(({ text: choice }) => {
           const wrong = picked === choice && choice !== item.answer
           return (
             <button

@@ -1,3 +1,4 @@
+import { presentCsQuestion } from '../data/presentQuestion'
 import { SolutionFigure, ConceptFigure } from '../../components/ConceptFigure'
 import React, { useState } from 'react'
 import { CS_CURRICULUM, csStrandMessageKey, type CsUnit, type CsQuestion } from '../data/curriculum'
@@ -96,7 +97,8 @@ export const CsPractice: React.FC<Props> = ({
 
       {/* 單元題目列表 */}
       <div className="cs-practice-questions">
-        {currentUnit.questions.map((q, qIdx) => {
+        {currentUnit.questions.map((source, qIdx) => {
+          const q = presentCsQuestion(source)
           const isSubmitted = submittedQuestions[q.id]
           const chosenOpt = selectedOptions[q.id]
           const isDone = completedQuestions.includes(q.id)
@@ -159,7 +161,7 @@ export const CsPractice: React.FC<Props> = ({
                         }}
                         onClick={() => handleSelectOption(q, optIdx)}
                       >
-                        <span className="cs-practice-option-text">{opt}</span>
+                        <span><strong>{String.fromCharCode(65 + optIdx)} · </strong><span className="cs-practice-option-text">{opt}</span></span>
                         {isSubmitted && isCorrect && <span className="cs-practice-option-status" style={{ color: '#10b981' }}>{copy('✓ 正確', '✓ Correct')}</span>}
                         {isSubmitted && isChosen && !isCorrect && <span className="cs-practice-option-status" style={{ color: '#ef4444' }}>{copy('✗ 錯誤', '✗ Incorrect')}</span>}
                       </button>

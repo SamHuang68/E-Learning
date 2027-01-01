@@ -1,3 +1,4 @@
+import { orderedOptions } from '../../engine/optionOrder'
 import { ProblemPlate } from '../../components/ProblemPlate'
 import { AnswerPair } from '../../components/ReadingFigure'
 import React, { useState } from 'react'
@@ -148,7 +149,7 @@ export const MeasureWordsLab: React.FC<Props> = ({ onEarnXp }) => {
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.4rem' }}>
-            {activeItem.quiz.options.map((opt, optIdx) => {
+            {orderedOptions(activeItem.id, activeItem.quiz.options).map(({ text: opt, index: optIdx }) => {
               const isPicked = selectedQuizAnswers[activeItem.id] === optIdx
               const isCorrect = optIdx === activeItem.quiz.correctIndex
               const isDone = submittedQuiz[activeItem.id]

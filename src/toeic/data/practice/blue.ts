@@ -616,7 +616,7 @@ export const bluePractice: Record<string, UnitPractice> = {
       {
         id: 'blue-5-p3',
         head: 'Supporting detail',
-        meaning: 'Supporting detail',
+        meaning: '支持主旨的細節',
         sentence: 'Training sessions will be held every Tuesday in Room 204.',
         sentenceZh: '培訓課程每週二在 204 室舉行。',
         scenario: 'office',

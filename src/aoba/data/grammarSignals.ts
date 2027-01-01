@@ -65,7 +65,7 @@ export const JAPANESE_SIGNAL_GROUPS: GrammarSignalGroup[] = [
           reason: '〜てある 是「已經被某人買好並擺在那的狀態」，不能用來表示「現在打算先去買」。',
         },
         quiz: {
-          promptZh: '為了明天的會議，我先預約好會議室。',
+          promptZh: '為了明天的會議，我打算事先預約會議室。請表達接下來要做的準備。',
           answerJa: '明日の会議のために、会議室を予約しておきます。',
           options: [
             '会議室を予約しておきます。',
@@ -197,7 +197,7 @@ export const JAPANESE_SIGNAL_GROUPS: GrammarSignalGroup[] = [
           reason: '主詞是「私」時不能配 くれる。',
         },
         quiz: {
-          promptZh: '經理借了一本書給我。',
+          promptZh: '部長借了一本書給我。請以部長為主詞，使用尊敬語。',
           answerJa: '部長が私に本を貸してくださいました。',
           options: [
             '私は部長に本を貸してくださいました。',
@@ -206,7 +206,7 @@ export const JAPANESE_SIGNAL_GROUPS: GrammarSignalGroup[] = [
             '私が部長に本を貸していただきました。',
           ],
           correctIndex: 1,
-          explanation: '上級長官主動借書給我，使用 くれる 的敬語「くださる」。',
+          explanation: '以部長為主詞，用「くれる」的尊敬語「くださる」。若改用「私」為主詞，才從領受者的角度使用「いただく」。',
         },
       },
       {

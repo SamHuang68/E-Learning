@@ -1,3 +1,4 @@
+import { orderedOptions } from '../engine/optionOrder'
 import { ProblemPlate } from './ProblemPlate'
 import { AnswerPair } from './ReadingFigure'
 import { useMemo, useState } from 'react'
@@ -135,7 +136,7 @@ export function PlacementTest({ lang, questions: suppliedQuestions, onComplete, 
           <strong lang={lang}>{question.prompt}</strong>
         </div>
         <div className="choice-grid">
-          {question.choices.map((choice, choiceIndex) => (
+          {orderedOptions(question.id, question.choices).map(({ text: choice, index: choiceIndex }) => (
             <button
               type="button"
               key={choice}

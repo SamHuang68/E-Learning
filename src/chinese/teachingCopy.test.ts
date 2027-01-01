@@ -240,13 +240,17 @@ describe('華語教材英文支援欄位政策', () => {
     ])
     expect(grammar.map(({ pitfall }) => pitfall.wrong)).toEqual([
       '❌ 我把書看。',
-      '❌ 我被他稱讚了。',
+      '❌ 被他我稱讚了。',
       '❌ 昨天我常去了那家咖啡店。',
       '❌ 我是昨天買了這本書的。',
       '❌ 我不吃過臭豆腐。',
       '❌ 今天比昨天很熱。',
       '❌ 我請他在。',
     ])
+    // 被字句可描述正向事件，錯因是受事者的位置。
+    expect(grammar[1].pitfall.reasonJa).toContain('我被他稱讚了 is valid')
+    expect(grammar[1].pitfall.reasonJa).toContain('before 被')
+    expect(grammar[1].pitfall.wrong).not.toContain('我被他稱讚了')
     expect(grammar[2].contrastExample.zh).toBe('下雨了！ vs 我買了一本書。')
 
     const tones = localizeChineseData(CHINESE_TONES, 'en', PINYIN_SUPPORT_EN)

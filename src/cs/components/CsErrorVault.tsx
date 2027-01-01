@@ -1,3 +1,4 @@
+import { presentCsQuestion } from '../data/presentQuestion'
 import { SolutionFigure } from '../../components/ConceptFigure'
 import React, { useLayoutEffect, useRef, useState } from 'react'
 import { CS_CURRICULUM, type CsQuestion } from '../data/curriculum'
@@ -22,7 +23,7 @@ export const CsErrorVault: React.FC<Props> = ({ errorQuestionIds = [], onRemoveE
 
   CS_CURRICULUM.map((unit) => localizeCsUnit(locale, unit)).forEach((unit) => {
     unit.questions.forEach((q) => {
-      allQuestionsMap[q.id] = q
+      allQuestionsMap[q.id] = presentCsQuestion(q)
     })
   })
 
@@ -30,7 +31,7 @@ export const CsErrorVault: React.FC<Props> = ({ errorQuestionIds = [], onRemoveE
     localizeCsMockExam(locale, exam),
   ).forEach((exam) => {
     exam.questions.forEach((q) => {
-      allQuestionsMap[q.id] = q
+      allQuestionsMap[q.id] = presentCsQuestion(q)
     })
   })
 

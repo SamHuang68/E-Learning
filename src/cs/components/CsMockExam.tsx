@@ -1,3 +1,4 @@
+import { presentCsQuestion } from '../data/presentQuestion'
 import { SolutionFigure } from '../../components/ConceptFigure'
 import React, { useState, useEffect, useRef } from 'react'
 import { CS_MOCK_EXAMS } from '../data/mockExams'
@@ -15,9 +16,13 @@ export const CsMockExam: React.FC<Props> = ({ onRecordExamScore, onEarnXp }) => 
   const { locale } = useI18n()
   const copy = (zhHant: string, en: string) => locale === 'en' ? en : zhHant
   const [selectedExamKey, setSelectedExamKey] = useState<'midterm' | 'final'>('midterm')
-  const currentExam = React.useMemo(
+  const localizedExam = React.useMemo(
     () => localizeCsMockExam(locale, CS_MOCK_EXAMS[selectedExamKey]),
     [locale, selectedExamKey],
+  )
+  const currentExam = React.useMemo(
+    () => ({ ...localizedExam, questions: localizedExam.questions.map(presentCsQuestion) }),
+    [localizedExam],
   )
   const [activeQuestionIdx, setActiveQuestionIdx] = useState(0)
   const [userAnswers, setUserAnswers] = useState<Record<string, number>>({})
@@ -281,7 +286,7 @@ export const CsMockExam: React.FC<Props> = ({ onRecordExamScore, onEarnXp }) => 
                     }}
                     onClick={() => handleSelectOption(currentQ.id, optIdx)}
                   >
-                    <span style={{ fontSize: '0.82rem' }}>{opt}</span>
+                    <span style={{ fontSize: '0.82rem' }}><strong>{String.fromCharCode(65 + optIdx)} · </strong>{opt}</span>
                     {isSubmitted && optIdx === currentQ.answer && <span style={{ color: '#10b981', fontWeight: 700 }}>{copy('✓ 正確', '✓ Correct')}</span>}
                     {isSubmitted && isSelected && optIdx !== currentQ.answer && <span style={{ color: '#ef4444', fontWeight: 700 }}>{copy('✗ 您的回答', '✗ Your answer')}</span>}
                   </button>

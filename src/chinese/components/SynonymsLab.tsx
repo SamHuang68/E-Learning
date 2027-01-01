@@ -1,4 +1,5 @@
-﻿import { AnswerPair } from '../../components/ReadingFigure'
+﻿import { orderedOptions } from '../../engine/optionOrder'
+import { AnswerPair } from '../../components/ReadingFigure'
 import React, { useState } from 'react'
 import { CHINESE_SUPPORT_EN, SYNONYM_ITEMS, type SynonymItem } from '../data/synonyms'
 import { playCorrectSound, playWrongSound } from '../../engine/audioSynthesizer'
@@ -165,7 +166,7 @@ export const SynonymsLab: React.FC<Props> = ({ onEarnXp }) => {
           <h4 style={{ margin: '0.3rem 0 0.6rem', fontSize: '0.94rem' }}>{activeItem.quiz.questionZh}</h4>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.4rem' }}>
-            {activeItem.quiz.options.map((opt, optIdx) => {
+            {orderedOptions(activeItem.id, activeItem.quiz.options).map(({ text: opt, index: optIdx }) => {
               const isPicked = selectedOption[activeItem.id] === optIdx
               const isCorrect = optIdx === activeItem.quiz.correctIndex
               const isDone = submitted[activeItem.id]

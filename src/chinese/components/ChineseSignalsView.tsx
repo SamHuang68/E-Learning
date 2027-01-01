@@ -1,4 +1,5 @@
-﻿import React, { useEffect, useMemo, useRef, useState } from 'react'
+﻿import { orderedOptions } from '../../engine/optionOrder'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { CHINESE_GRAMMAR_SIGNALS, CHINESE_SUPPORT_EN, type ChineseGrammarSignal } from '../data/grammarSignals'
 import { playCorrectSound, playWrongSound } from '../../engine/audioSynthesizer'
 import { useI18n } from '../../i18n/i18n'
@@ -182,7 +183,7 @@ export const ChineseSignalsView: React.FC<Props> = ({ onEarnXp }) => {
             <h4 lang={locale === 'en' ? 'en' : 'ja'} style={{ margin: '0 0 0.6rem', fontSize: '0.9rem' }}>{localizedSignal.quiz.questionJa}</h4>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-              {activeSignal.quiz.options.map((opt, optIdx) => {
+              {orderedOptions(activeSignal.id, activeSignal.quiz.options).map(({ text: opt, index: optIdx }) => {
                 const isPicked = quizAnswers[activeSignal.id] === optIdx
                 const isSubmitted = showSolutions[activeSignal.id]
                 const isCorrect = optIdx === activeSignal.quiz.correctIndex
