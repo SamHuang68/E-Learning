@@ -141,6 +141,23 @@ function cardsForUnitKind(
   return pack.passage
 }
 
+// 同一句可能同時符合上位概念和具體句型。用卡號分組，切換翻譯後仍排除相同干擾項。
+const overlappingChoices = [
+  ['orange-6-p1', 'orange-6-g2'],
+  ['orange-6-p2', 'orange-6-g3'],
+  ['green-1-p1', 'green-1-g2'],
+  ['green-1-p2', 'green-1-g3'],
+  ['green-1-p3', 'green-1-g1'],
+  ['green-2-p1', 'green-2-p3', 'green-2-g1', 'green-2-g2', 'green-2-g4'],
+  ['green-2-p2', 'green-2-g3'],
+  ['green-5-p1', 'green-5-g1'],
+  ['green-5-p2', 'green-5-g2'],
+  ['blue-2-p1', 'blue-2-g1'],
+  ['blue-2-p3', 'blue-2-g3'],
+  ['gold-1-p2', 'gold-1-g3'],
+  ['gold-2-p3', 'gold-2-v1', 'gold-2-g4'],
+]
+
 function buildExercise(
   kind: ExerciseKind,
   card: SpeakableCard,
@@ -160,12 +177,15 @@ function buildExercise(
     tags: [kind, card.register, card.scenario, `diff:${difficultyTag}`].filter(Boolean),
   }
 
+  const group = lang === 'en' && overlappingChoices.find(ids => ids.includes(card.id))
+  const candidates = group ? pool.filter(other => !group.includes(other.id)) : pool
+
   if (kind === 'recognize') {
     return {
       ...base,
       prompt: card.head,
       promptZh: card.sentenceZh,
-      choices: choicesFromPool(pool, card.meaning, 'meaning', base.id),
+      choices: choicesFromPool(candidates, card.meaning, 'meaning', base.id),
       answer: card.meaning,
       speakText: card.speakText ?? card.head,
     }
@@ -176,7 +196,7 @@ function buildExercise(
       ...base,
       prompt: card.meaning,
       promptZh: card.sentenceZh,
-      choices: choicesFromPool(pool, card.head, 'head', base.id),
+      choices: choicesFromPool(candidates, card.head, 'head', base.id),
       answer: card.head,
       speakText: card.speakText ?? card.sentence,
     }
@@ -190,9 +210,11 @@ function buildExercise(
           ? '音声を聞いて、意味を選んでください。'
           : 'Listen and choose the meaning.',
       promptZh: card.sentenceZh,
-      choices: choicesFromPool(pool, card.meaning, 'meaning', base.id),
+      choices: choicesFromPool(candidates, card.meaning, 'meaning', base.id),
       answer: card.meaning,
-      speakText: card.speakText ?? card.sentence ?? card.head,
+      speakText: lang === 'en' && card.sentence.includes('→')
+        ? card.sentence.replaceAll('→', ' ')
+        : card.speakText ?? card.sentence ?? card.head,
     }
   }
 
@@ -241,7 +263,7 @@ function buildExercise(
     ...base,
     prompt: card.sentence,
     promptZh: card.sentenceZh,
-    choices: choicesFromPool(pool, card.meaning, 'meaning', base.id),
+    choices: choicesFromPool(candidates, card.meaning, 'meaning', base.id),
     answer: card.meaning,
     speakText: card.speakText ?? card.sentence,
   }

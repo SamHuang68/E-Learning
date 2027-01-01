@@ -1,3 +1,4 @@
+import { optionOrder } from '../../engine/optionOrder'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { playCorrectSound, playWrongSound } from '../../engine/audioSynthesizer'
 import { useI18n } from '../../i18n/i18n'
@@ -220,7 +221,8 @@ export const ChineseMockExam: React.FC<Props> = ({ onEarnXp, onRecordError }) =>
         <div lang="zh-Latn" style={{ fontSize: '0.76rem', color: '#f59e0b', marginBottom: '0.2rem' }}>{currentQuestion.promptPinyin}</div>
         <div style={{ fontSize: '0.76rem', color: 'var(--muted)', marginBottom: '0.8rem' }}>💡 <span lang={locale === 'en' ? 'en' : 'ja'}>{currentQuestion.promptJa}</span></div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-          {currentQuestion.options.map((option, optionIndex) => {
+          {optionOrder(currentQuestion.id, currentQuestion.options.length).map((optionIndex) => {
+            const option = currentQuestion.options[optionIndex]
             const isSelected = userAnswers[currentIndex] === optionIndex
             return (
               <button

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { gradeAnswer, sessionFromUnitPractice } from '../engine/exercises'
+import { ASPECT_DRILLS } from './data/synthesisSeries'
+import { cardsToExercises, gradeAnswer, sessionFromUnitPractice } from '../engine/exercises'
 import { toeicPracticeContent, toeicPracticeMeaningEn } from './data/practiceContent'
 import { TOEIC_CHUNK_WEEKS } from './data/chunks'
 import {
@@ -138,13 +139,22 @@ describe('TOEIC 教材英文支援欄位政策', () => {
       }
     }
 
+    // 支持細節的中文義同時由分冊與總表匯出，另有兩個語系的時態提示。
+    const detail = toeicPracticeContent['blue:5'].passage.find(card => card.id === 'blue-5-p3')!
+    expect(detail.meaning).toBe('支持主旨的細節')
+    expect(toeicPracticeMeaningEn[detail.id]).toContain('supports')
+    const future = ASPECT_DRILLS.find(item => item.id === 'will-have')!
+    expect(future.stem.zh).toContain('未來完成式')
+    expect(future.stem.ja).toContain('未来完了形')
+    expect(future.stem.en).toContain('future perfect')
+    expect(future.answer).toBe('will have sent')
     expect(coverage).toEqual({
       modules: 51,
       objectExports: 97,
       ids: 1035,
       targetStrings: 2771,
       supportStrings: 4045,
-      localizedSupportStrings: 3136,
+      localizedSupportStrings: 3136 + 2 + 2,
     })
     expect([...gapModules]).toEqual([])
     expect(allGaps).toEqual([])
@@ -292,4 +302,36 @@ describe('TOEIC 教材英文支援欄位政策', () => {
     expect(scenarioLab).toContain('minmax(min(280px, 100%), 1fr)')
     expect(scenarioLab).not.toContain('minmax(280px, 1fr)')
   })
+})
+
+it('聽力播放完整對比句，選項排除同義解讀', () => {
+  const packs = Object.values(toeicPracticeContent)
+  // 分別檢查聽力專區、閱讀單元內的聽力題，以及指定卡片的純聽力模式。
+  const listening = packs.flatMap(pack => sessionFromUnitPractice(pack, 'listening', 'en'))
+  const reading = packs.flatMap(pack => sessionFromUnitPractice(pack, 'reading', 'en'))
+  const audio = packs.flatMap(pack => cardsToExercises(
+    pack.passage, 'en', [...pack.vocab, ...pack.grammar], ['listenSelect'],
+  ))
+  for (const items of [listening, reading, audio]) {
+    const questions = items.filter(item => item.kind === 'listenSelect')
+    expect(questions.length).toBeGreaterThan(0)
+    for (const question of questions) {
+      const lines = question.card.sentence.split('→')
+      if (lines.length > 1) expect(question.speakText).toBe(lines.join(' '))
+      expect(gradeAnswer(question, question.answer)).toBe(true)
+    }
+    for (const [id, excluded] of [['orange-6-p1', 'Where 疑問句'], ['green-1-p1', 'can 表許可'], ['green-5-p1', '限定性 who 子句']]) {
+      const item = questions.find(row => row.card.id === id)!
+      expect(item.choices).toHaveLength(4)
+      expect(item.choices).not.toContain(excluded)
+      expect(item.choices).toContain(item.answer)
+    }
+  }
+  for (const id of ['green-2-p2', 'gold-1-p2']) {
+    const key = id + ':listenSelect:1:0'
+    const item = reading.find(row => row.id === key)!
+    expect(item.card.sentence.split('→')).toHaveLength(2)
+    expect(item.speakText).toBe(audio.find(row => row.card.id === id)!.speakText)
+    expect(listening.find(row => row.card.id === id)?.kind).toBe('recognize')
+  }
 })

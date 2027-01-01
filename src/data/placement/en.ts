@@ -24,7 +24,7 @@ export const enPlacementQuestions: PlacementQuestion[] = [
   },
   {
     id: 'en-p-04',
-    prompt: 'The train leaves ___ 8:30.',
+    prompt: 'The train leaves ___ 8:30. Choose the preposition that gives the exact departure time.',
     choices: ['at', 'in', 'on', 'by'],
     answer: 'at',
     tag: 'grammar',
@@ -57,7 +57,7 @@ export const enPlacementQuestions: PlacementQuestion[] = [
   },
   {
     id: 'en-p-08',
-    prompt: 'Please ___ the attached file before Friday.',
+    prompt: 'Please ___ the attached file for errors before Friday.',
     choices: ['review', 'remain', 'reduce', 'replace to'],
     answer: 'review',
     tag: 'part5',
@@ -111,7 +111,7 @@ export const enPlacementQuestions: PlacementQuestion[] = [
   },
   {
     id: 'en-p-15',
-    prompt: 'The word "contingency" in a project plan usually means ___.',
+    prompt: 'A "contingency plan" for a project is a ___.',
     choices: ['backup plan', 'main office', 'final invoice', 'training session'],
     answer: 'backup plan',
     tag: 'reading',
@@ -137,7 +137,7 @@ export const enPlacementQuestions: PlacementQuestion[] = [
   },
   {
     id: 'en-p-18',
-    prompt: 'The contract is valid provided that both parties ___ it.',
+    prompt: 'The contract will be valid provided that both parties ___ it at the meeting tomorrow.',
     choices: ['sign', 'signed', 'signing', 'to sign'],
     answer: 'sign',
     tag: 'part5',

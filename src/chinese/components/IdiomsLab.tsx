@@ -1,4 +1,5 @@
-﻿import { AnswerPair } from '../../components/ReadingFigure'
+﻿import { orderedOptions } from '../../engine/optionOrder'
+import { AnswerPair } from '../../components/ReadingFigure'
 import React, { useState } from 'react'
 import { CHINESE_IDIOMS, CHINESE_SUPPORT_EN, type IdiomItem } from '../data/idioms'
 import { playCorrectSound, playWrongSound } from '../../engine/audioSynthesizer'
@@ -132,7 +133,7 @@ export const IdiomsLab: React.FC<Props> = ({ onEarnXp }) => {
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '0.4rem' }}>
-            {activeIdiom.quiz.options.map((opt, optIdx) => {
+            {orderedOptions(activeIdiom.id, activeIdiom.quiz.options).map(({ text: opt, index: optIdx }) => {
               const isPicked = selectedQuizOpt[activeIdiom.id] === optIdx
               const isCorrect = optIdx === activeIdiom.quiz.correctIndex
               const isDone = showQuizResult[activeIdiom.id]

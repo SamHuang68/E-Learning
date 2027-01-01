@@ -831,7 +831,7 @@ export const CHUNK_DRILLS: PrepDrill[] = [
   {
     id: 'rain',
     stem: { zh: '大雨。', en: 'A lot of rain.', ja: '大雨。' },
-    choices: ['heavy rain', 'strong rain', 'hard rain'],
+    choices: ['heavy rain', 'strong rain', 'high rain'],
     answer: 'heavy rain',
     why: { zh: '大雨是 heavy rain。', en: 'Heavy rain, not strong rain.', ja: '大雨は heavy rain。' },
   },
@@ -1067,9 +1067,9 @@ export const FUNCTION_DRILLS: PrepDrill[] = [
   {
     id: 'sorry',
     stem: { zh: '為延遲致歉。哪一句先說事情？', en: 'Apologize for a delay. Which names the fact first?', ja: '遅れを謝る。事実が先なのは？' },
-    choices: ['I am sorry for the delay. The file arrived late.', 'Because the train was late, sorry.', 'Sorry!!!'],
-    answer: 'I am sorry for the delay. The file arrived late.',
-    why: { zh: '先說事情，再補原因。', en: 'Name the fact, then the reason.', ja: '事実を先に、理由を後に。' },
+    choices: ['The file arrived late. I apologize for the delay.', 'Because the train was late, sorry.', 'Sorry!!!'],
+    answer: 'The file arrived late. I apologize for the delay.',
+    why: { zh: '先交代文件遲到，再為延誤道歉。', en: 'State that the file arrived late, then apologize for the delay.', ja: 'まず書類の到着が遅れた事実を述べ、それから謝ります。' },
   },
   {
     id: 'agree',
@@ -1250,7 +1250,7 @@ export const TENSE_DRILLS: PrepDrill[] = [
   },
   {
     id: 'perfect',
-    stem: { zh: 'She ___ the file already.（結果還在）', en: 'She ___ the file already. (the result still matters)', ja: 'She ___ the file already.（結果が残る）' },
+    stem: { zh: 'She ___ the file already.（用現在完成式強調目前的結果）', en: 'She ___ the file already. (Use the present perfect for the current result.)', ja: 'She ___ the file already.（現在の結果を表す現在完了形で）' },
     choices: ['has sent', 'sent', 'is sending'],
     answer: 'has sent',
     why: { zh: 'have / has + 過去分詞。不要把每個過去都寫成完成式。', en: 'have / has + past participle. Do not write every past event as a perfect.', ja: 'have / has + 過去分詞。過去を全部完了にしない。' },
@@ -1302,7 +1302,7 @@ export const IF_DRILLS: PrepDrill[] = [
   },
   {
     id: 'would-be',
-    stem: { zh: 'She said she ___ the file at 3.（那時正在）', en: 'She said she ___ the file at 3. (in progress then)', ja: 'She said she ___ the file at 3.（その時進行中）' },
+    stem: { zh: 'At noon she said she ___ the file at 3 that afternoon.（從中午看稍後正在進行的動作）', en: 'At noon she said she ___ the file at 3 that afternoon. (An action in progress at a later time seen from the past.)', ja: 'At noon she said she ___ the file at 3 that afternoon.（正午から見て午後３時に進行中の動作）' },
     choices: ['would be sending', 'is sending', 'sends'],
     answer: 'would be sending',
     why: { zh: '過去看未來的進行：would be doing。', en: 'Progressive, seen from the past: would be doing.', ja: '過去から見た進行：would be doing。' },
@@ -1382,10 +1382,10 @@ export const ASPECT_DRILLS: PrepDrill[] = [
   },
   {
     id: 'will-have',
-    stem: { zh: 'By Friday she ___ the file.', en: 'By Friday she ___ the file.', ja: 'By Friday she ___ the file.' },
+    stem: { zh: 'By Friday she ___ the file.（用未來完成式）', en: 'By Friday she ___ the file. (Use the future perfect.)', ja: 'By Friday she ___ the file.（未来完了形で）' },
     choices: ['will have sent', 'will send', 'sent'],
     answer: 'will have sent',
-    why: { zh: 'will have done：在未來某時之前做完。不等於 will send。', en: 'will have done: finished before a future time. Not the same as will send.', ja: 'will have done：未来の時点より前に完了。will send ではない。' },
+    why: { zh: 'will have sent 表示到週五時已經寄出。will send 也能搭配 by Friday 表達期限，但屬於未來簡單式。', en: 'Will have sent looks back on a completed action from Friday. Will send can also express a deadline, but it is the simple future.', ja: 'will have sent は金曜までに送信が完了していることを表します。will send も期限を表せますが、単純未来です。' },
   },
   {
     id: 'will-have-been',

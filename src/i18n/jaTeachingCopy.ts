@@ -3,6 +3,21 @@ import type { UiLocale } from './locale'
 
 // 由日語模組載入；中文原始教材不變，英文對應缺漏必須明確失敗。
 export const JA_TEACHING_EN: Readonly<Record<string, string>> = {
+  "田中先生的姊姊住在東京。": "Mr. Tanaka’s older sister lives in Tokyo.",
+  "桌上有書和筆記本。": "There is a book and a notebook on the desk.",
+  "每天早上七點吃早餐。": "I eat breakfast at seven every morning.",
+  "京都有許多值得一看的地方。": "Kyoto has many places worth seeing.",
+  "預定下個月調到新部門。": "I am scheduled to transfer to a new department next month.",
+  "事先準備與意外或遺憾的對比": "Preparing in advance versus an unintended or regrettable outcome",
+  "比賽取消是因為下了大雨。": "The game was canceled because of heavy rain.",
+  "是因為〜（書面理由）": "The reason is ... (written explanation)",
+  "承蒙允許，我們也將全員參加。": "With your permission, all of us will participate as well.",
+  "從下週一開始實施新的勤務制度。詳情已寄至您的電子信箱，請確認。": "A new work arrangement takes effect next Monday. Please check your email for details.",
+  "早上會準備茶和飯。": "I prepare tea and rice in the morning.",
+  "美化名詞的前綴（如茶、飯）": "Polite noun prefixes, as in tea and rice",
+  "課長在座位上。（禮貌）→ 課長在座位上。（尊敬）我在會議室。（謙讓）": "The section manager is at their desk (polite form → honorific form). I am in the meeting room (humble form).",
+  "少子化與高齡化的影響遍及社會各領域。我們接連面臨勞動力不足、社會保障支出增加等課題。": "Low birth rates and population aging affect many areas of society. We face successive challenges including labor shortages and rising social security spending.",
+  "少子化與高齡化的社會影響": "Social impacts of low birth rates and population aging",
   "自我介紹與問候": "Introductions and greetings",
   "求職／留學常見門檻": "Common employment and study-abroad requirements",
   "過渡級別，能理解稍複雜的文章與常速對話。適合已會五十音與基礎句型、準備銜接職場／留學前的學習者。": "An intermediate band for longer texts and conversations at normal speed. For learners with kana and basic sentence patterns preparing for work or study abroad.",

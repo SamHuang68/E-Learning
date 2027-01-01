@@ -66,10 +66,10 @@ export const n2n1Practice: Record<string, UnitPractice> = {
         head: '来客接待',
         meaning: '來賓接待',
         sentence:
-          '社長はただいま外出しており、三時頃お戻りになる予定でございます。それまで、応接室でお待ちいただけますでしょうか。',
+          '弊社の社長はただいま外出しており、三時頃に戻る予定でございます。それまで、応接室でお待ちいただけますか。',
         sentenceZh: '社長目前外出，預計三點左右返回。可否在會客室稍候？',
         scenario: '接待',
-        register: 'sonkeigo',
+        register: 'business',
       },
       {
         id: 'n2n1-1-p2',
@@ -86,8 +86,8 @@ export const n2n1Practice: Record<string, UnitPractice> = {
         head: '敬語の対比',
         meaning: '敬語對比',
         sentence:
-          '課長は席にいます。（普通）→ 課長は席にいらっしゃいます。（尊敬）私は会議室におります。（謙譲）',
-        sentenceZh: '課長在座位上。（普通）→ 課長在座位上。（尊敬）我在會議室。（謙讓）',
+          '課長は席にいます。（丁寧）→ 課長は席にいらっしゃいます。（尊敬）私は会議室におります。（謙譲）',
+        sentenceZh: '課長在座位上。（禮貌）→ 課長在座位上。（尊敬）我在會議室。（謙讓）',
         scenario: '職場',
         register: 'business',
       },
@@ -379,7 +379,7 @@ export const n2n1Practice: Record<string, UnitPractice> = {
         sentence: '現状は厳しいと言わざるを得ない。',
         sentenceZh: '不得不說現況嚴峻。',
         scenario: '論述',
-        register: 'polite',
+        register: 'casual',
       },
       {
         id: 'n2n1-3-g3',
@@ -514,7 +514,7 @@ export const n2n1Practice: Record<string, UnitPractice> = {
         sentence: 'この結果は、政策の効果と考えられる。',
         sentenceZh: '此結果被認為是政策效果。',
         scenario: '學術',
-        register: 'polite',
+        register: 'casual',
       },
       {
         id: 'n2n1-4-g3',
@@ -649,7 +649,7 @@ export const n2n1Practice: Record<string, UnitPractice> = {
         sentence: '賛成とはいえ、懸念点もある。',
         sentenceZh: '雖然贊成，但也有疑慮。',
         scenario: '討論',
-        register: 'polite',
+        register: 'casual',
       },
       {
         id: 'n2n1-5-g3',
@@ -738,13 +738,13 @@ export const n2n1Practice: Record<string, UnitPractice> = {
     passage: [
       {
         id: 'n2n1-6-p1',
-        head: 'N1総合読解',
-        meaning: 'N1 綜合閱讀',
+        head: '少子高齢化の社会的影響',
+        meaning: '少子化與高齡化的社會影響',
         sentence:
-          '少子高齢化は、にわたって社会全体に影響を及ぼしている。労働力不足、社会保障費の増大など、相次ぐ課題に直面している。',
-        sentenceZh: '少子高齡化遍及影響全社會。面臨勞動力不足、社保費增加等接連課題。',
+          '少子高齢化の影響は、社会のさまざまな分野にわたって広がっている。私たちは労働力不足や社会保障費の増大など、相次ぐ課題に直面している。',
+        sentenceZh: '少子化與高齡化的影響遍及社會各領域。我們接連面臨勞動力不足、社會保障支出增加等課題。',
         scenario: '考試',
-        register: 'polite',
+        register: 'casual',
       },
       {
         id: 'n2n1-6-p2',
@@ -784,7 +784,7 @@ export const n2n1Practice: Record<string, UnitPractice> = {
         sentence: '計画変更を余儀なくされた。',
         sentenceZh: '被迫變更計畫。',
         scenario: '新聞',
-        register: 'polite',
+        register: 'casual',
       },
       {
         id: 'n2n1-6-g3',

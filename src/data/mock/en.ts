@@ -72,7 +72,7 @@ export const enMockQuestions: MockQuestion[] = [
   },
   {
     id: 'en-m-10',
-    prompt: 'Part 5: The product was designed ___ small businesses.',
+    prompt: 'Part 5: Our engineers designed the product ___ small businesses with limited budgets.',
     choices: ['for', 'by', 'during', 'over'],
     answer: 'for',
     tag: 'part5',

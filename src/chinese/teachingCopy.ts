@@ -189,17 +189,17 @@ const TOCFL_EN: Readonly<Record<string, {
   'tocfl-q1': {
     prompt: 'Choose the most appropriate question word for the blank: “Who bought this cup of bubble tea?”',
     options: ['Who', 'What', 'Where', 'How'],
-    explanation: 'The shi...de focus construction asks who performed the action, so shéi (“who”) is correct.',
+    explanation: 'The prompt asks about the buyer, so shéi (“who”) fills the focus position after shì. A different context could ask about the place or method instead.',
   },
   'tocfl-q2': {
-    prompt: 'Choose the predicate and result complement that correctly completes the ba construction: “Please throw away the rubbish on the table.”',
+    prompt: 'Choose the most natural ending for the ba construction: “Please throw away the rubbish on the table.”',
     options: ['Throw away completely', 'Throw', 'Be throwing', 'Want to throw'],
     explanation: 'A ba construction normally needs a completed or bounded result. Diūdiào states “throw away,” while diū alone is incomplete here.',
   },
   'tocfl-q3': {
     prompt: 'Listen to the dialogue and choose the man’s chicken-cutlet order.',
     options: ['Cut into pieces and mildly spicy', 'Not cut and very spicy', 'Cut into pieces with no spice', 'Not cut and mildly spicy'],
-    explanation: 'The man says yào qiē (cut it) and wēi là (mildly spicy), so the first option matches both details.',
+    explanation: 'The man requests both yào qiē (cut it) and wéi là (mildly spicy). Only the choice with both details matches.',
   },
   'tocfl-q4': {
     prompt: 'Choose the phrase that expresses a past experience: “I have never taken Taiwan High Speed Rail before, so I want to try it this time.”',
@@ -207,9 +207,9 @@ const TOCFL_EN: Readonly<Record<string, {
     explanation: 'A negative past experience uses méi + verb + guo. Therefore méi dā guo means “have never taken.”',
   },
   'tocfl-q5': {
-    prompt: 'Read the notice and choose the action that is allowed inside a Taipei MRT carriage.',
-    options: ['Use a phone and listen to music', 'Drink bottled water', 'Chew gum', 'Eat a sandwich'],
-    explanation: 'Eating and drinking, including water and chewing gum, are prohibited on the Taipei MRT. Using a phone or listening to music is allowed.',
+    prompt: 'Read the notice and choose the action that does not violate the rule about food and drink.',
+    options: ['Listen to music with earphones', 'Drink bottled water', 'Chew gum', 'Eat a sandwich'],
+    explanation: 'The rule includes drinking water and chewing gum. Listening to music with earphones involves neither eating nor drinking.',
   },
 }
 

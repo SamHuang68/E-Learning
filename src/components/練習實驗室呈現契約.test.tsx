@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ToneListeningLab } from '../chinese/components/ToneListeningLab'
 import { CHINESE_SUPPORT_EN, TONE_DRILLS } from '../chinese/data/toneDrills'
 import { localizeChineseData } from '../chinese/teachingCopy'
+import { presentCsQuestion } from '../cs/data/presentQuestion'
 import { CsPractice } from '../cs/components/CsPractice'
 import { CS_CURRICULUM } from '../cs/data/curriculum'
 import { playCorrectSound, playWrongSound } from '../engine/audioSynthesizer'
@@ -97,7 +98,7 @@ describe.each(['zh-Hant', 'en'] as const)('計概練習的呈現與作答契約�
     const onCompleteQuestion = vi.fn()
     const onRecordError = vi.fn()
     const unit = localizeCsUnit(locale, CS_CURRICULUM[0])
-    const question = unit.questions[0]
+    const question = presentCsQuestion(unit.questions[0])
     const answerIndex = Number(question.answer)
     const wrongIndex = (answerIndex + 1) % question.options!.length
     const chosenIndex = correct ? answerIndex : wrongIndex
