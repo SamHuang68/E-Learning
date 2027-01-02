@@ -8,12 +8,12 @@ function useLabel() {
   return (label:Label) => label[en ? 1 : 0]
 }
 
-export function Measure({name,rows,unit=''}:{name:Label;rows:[string|Label,number][];unit?:string}) {
+export function Measure({name,rows,unit=''}:{name:string|Label;rows:[string|Label,number][];unit?:string}) {
   const label = useLabel()
   const peak = Math.max(...rows.map(([,n])=>Math.abs(n)),1e-9)
   if (!Number.isFinite(peak)) return null
   return <figure className="reading-figure">
-    <figcaption>{label(name)} {unit && '('+unit+')'}</figcaption>
+    <figcaption>{typeof name==='string'?name:label(name)} {unit && '('+unit+')'}</figcaption>
     {rows.map(([key,n],i)=><div className="measure" key={i}>
       <span>{typeof key==='string'?key:label(key)}</span>
       <i><b style={{width:100*Math.abs(n)/peak+'%',background:n<0?'#ba5734':undefined}}/></i>

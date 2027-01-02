@@ -28,7 +28,7 @@ export const G11_CHEMISTRY_UNITS: ChemistryUnit[] = [
         strand: 'equilibrium_kinetics',
         type: 'choice',
         difficulty: 3,
-        question: '在 $27^\\circ\\text{C}$、$755\\text{ mmHg}$ 的大氣壓力下，利用排水集氣法收集某不溶於水的未知氣體 $0.82\\text{ L}$，秤得乾燥未知氣體質量為 $0.96\\text{ g}$。已知 $27^\\circ\\text{C}$ 時水的飽和蒸氣壓為 $25\\text{ mmHg}$，氣體常數 $R = 0.082\\text{ atm}\\cdot\\text{L}/(\\text{mol}\\cdot\\text{K})$。此未知氣體的分子量約為何？',
+        question: '在 $27^\\circ\\text{C}$、$755\\text{ mmHg}$ 的大氣壓力下，讀取體積時內外水面等高。利用排水集氣法收集某不溶於水的未知氣體 $0.82\\text{ L}$，秤得乾燥未知氣體質量為 $0.96\\text{ g}$。已知 $27^\\circ\\text{C}$ 時水的飽和蒸氣壓為 $25\\text{ mmHg}$，氣體常數 $R = 0.082\\text{ atm}\\cdot\\text{L}/(\\text{mol}\\cdot\\text{K})$。此未知氣體的分子量約為何？',
         options: [
           'A. 16',
           'B. 30',

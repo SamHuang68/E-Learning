@@ -12,9 +12,9 @@ export const UnitCircleLab: React.FC = () => {
   const [angleDeg, setAngleDeg] = useState(45)
 
   const angleRad = (angleDeg * Math.PI) / 180
-  const sinVal = Math.sin(angleRad)
-  const cosVal = Math.cos(angleRad)
-  const tanVal = Math.abs(cosVal) < 1e-4 ? Infinity : Math.tan(angleRad)
+  const sinVal = angleDeg % 180 === 0 ? 0 : Math.sin(angleRad)
+  const cosVal = angleDeg % 180 === 90 ? 0 : Math.cos(angleRad)
+  const tanVal = cosVal === 0 ? Infinity : sinVal === 0 ? 0 : Math.tan(angleRad)
 
   // 判斷象限
   const quadrant =
@@ -40,7 +40,7 @@ export const UnitCircleLab: React.FC = () => {
         <div>
           <h3>{copy('三角函數單位圓實驗室', 'Unit Circle and Trigonometry Lab')}</h3>
           <p className="lab-desc">
-            {copy('在半徑為 1 的單位圓上，動徑端點坐標為 $(\\cos\\theta, \\sin\\theta)$。', 'On a unit circle of radius 1, the terminal point has coordinates $(\\cos\\theta, \\sin\\theta)$.')}
+            {copy('在半徑為 1 的單位圓上，動徑端點坐標為 (cos θ, sin θ)。', 'On a unit circle of radius 1, the terminal point has coordinates (cos θ, sin θ).')}
           </p>
         </div>
       </div>
@@ -74,22 +74,22 @@ export const UnitCircleLab: React.FC = () => {
         <div className="circle-data-card">
           <div className="angle-heading">
             <h4>
-              {copy('旋轉角', 'Angle')} $\theta$ = {angleDeg}° ({(angleDeg / 180).toFixed(2)}$\pi$ rad)
+              {copy('旋轉角', 'Angle')} θ = {angleDeg}° (≈ {(angleDeg / 180).toFixed(2)}π rad)
             </h4>
             <span className="quad-badge">{quadrant}</span>
           </div>
 
           <div className="trig-values-grid">
             <div className="trig-val-item sin-item">
-              <span className="trig-name">$\sin\theta$ ({copy('高度 / y坐標', 'height / y-coordinate')})</span>
+              <span className="trig-name">sin θ ({copy('縱座標 y', 'y-coordinate')})</span>
               <strong>{sinVal.toFixed(4)}</strong>
             </div>
             <div className="trig-val-item cos-item">
-              <span className="trig-name">$\cos\theta$ ({copy('底寬 / x坐標', 'horizontal run / x-coordinate')})</span>
+              <span className="trig-name">cos θ ({copy('橫座標 x', 'x-coordinate')})</span>
               <strong>{cosVal.toFixed(4)}</strong>
             </div>
             <div className="trig-val-item tan-item">
-              <span className="trig-name">$\tan\theta$ ({copy('斜率', 'slope')})</span>
+              <span className="trig-name">tan θ ({copy('斜率', 'slope')})</span>
               <strong>{Number.isFinite(tanVal) ? tanVal.toFixed(4) : copy('未定義', 'undefined')}</strong>
             </div>
           </div>
@@ -202,7 +202,7 @@ export const UnitCircleLab: React.FC = () => {
           </div>
         </div>
       </div>
-      <Measure name={['投影平方和', 'Squared projections']} rows={[['sin² θ',Math.sin(angleRad)**2],['cos² θ',Math.cos(angleRad)**2],['sin² θ + cos² θ',1]]} unit="" />
+      <Measure name={copy('投影平方和', 'Squared projections')} rows={[['sin² θ',sinVal**2],['cos² θ',cosVal**2],['sin² θ + cos² θ',1]]} unit="" />
     </div>
   )
 }

@@ -174,7 +174,7 @@ export const G12_CHEMISTRY_UNITS: ChemistryUnit[] = [
         strand: 'equilibrium_kinetics',
         type: 'choice',
         difficulty: 3,
-        question: '已知在 $25^\\circ\\text{C}$ 時，氯化銀 ($\\text{AgCl}$) 的 $K_{sp} = 1.8 \\times 10^{-10}$。若將 $\\text{AgCl}$ 溶於 $0.10\\text{ M}$ 的 $\\text{NaCl}$ 水溶液中，則 $\\text{AgCl}$ 在此溶液中的莫耳溶解度為何？',
+        question: '已知在 $25^\\circ\\text{C}$ 時，氯化銀 ($\\text{AgCl}$) 的 $K_{sp} = 1.8 \\times 10^{-10}$。若將 $\\text{AgCl}$ 溶於 $0.10\\text{ M}$ 的 $\\text{NaCl}$ 水溶液中，則 $\\text{AgCl}$ 在此溶液中的莫耳溶解度約為何？（忽略銀離子與氯離子的錯合及活度修正）',
         options: [
           'A. $1.34 \\times 10^{-5}\\text{ M}$',
           'B. $1.8 \\times 10^{-9}\\text{ M}$',

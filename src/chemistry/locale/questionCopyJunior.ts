@@ -65,7 +65,7 @@ export const CHEMISTRY_QUESTION_EN_JUNIOR: Record<string, ChemistryQuestionCopy>
   },
   g8_u4_q3: {
     title: 'Particle Count to Moles',
-    question: 'With $N_A=6.02\\times10^{23}$, how many moles are represented by $3.01\\times10^{23}$ carbon dioxide molecules?',
+    question: 'With $N_A\\approx6.02\\times10^{23}\\text{ mol}^{-1}$, how many moles are represented by $3.01\\times10^{23}$ carbon dioxide molecules?',
     options: ['A. 0.25 mol', 'B. 0.5 mol', 'C. 1 mol', 'D. 2 mol'],
     solution: '$n=N/N_A=(3.01\\times10^{23})/(6.02\\times10^{23})=0.50\\text{ mol}$. Choose B.',
     hint: 'Divide the particle count by Avogadro\'s constant.',

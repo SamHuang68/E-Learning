@@ -22,7 +22,7 @@ const H_BASIC: KanaRow[] = [
     cells: [
       { char: 'あ', romaji: 'a', tip: '張口「啊」' },
       { char: 'い', romaji: 'i', tip: '微笑「衣」' },
-      { char: 'う', romaji: 'u', tip: '嘴唇微圓「嗚」' },
+      { char: 'う', romaji: 'u', tip: '雙唇稍收，避免像華語「嗚」一樣向前噘嘴' },
       { char: 'え', romaji: 'e', tip: '「欸」' },
       { char: 'お', romaji: 'o', tip: '「喔」' },
     ],
@@ -58,7 +58,7 @@ const H_BASIC: KanaRow[] = [
     cells: [
       { char: 'た', romaji: 'ta' },
       { char: 'ち', romaji: 'chi', tip: '接近「奇」不是 ti' },
-      { char: 'つ', romaji: 'tsu', tip: '「滋」帶一點摩擦' },
+      { char: 'つ', romaji: 'tsu', tip: '舌尖先抵上齒齦再放開，發出 ts 後接短促的う' },
       { char: 'て', romaji: 'te' },
       { char: 'と', romaji: 'to' },
     ],
@@ -82,7 +82,7 @@ const H_BASIC: KanaRow[] = [
     cells: [
       { char: 'は', romaji: 'ha', tip: '助詞時讀 wa' },
       { char: 'ひ', romaji: 'hi' },
-      { char: 'ふ', romaji: 'fu', tip: '接近「夫」不是 hu' },
+      { char: 'ふ', romaji: 'fu', tip: '雙唇靠近，讓氣流從唇間摩擦而出，上齒不碰下唇' },
       { char: 'へ', romaji: 'he', tip: '助詞時讀 e' },
       { char: 'ほ', romaji: 'ho' },
     ],
@@ -139,7 +139,7 @@ const H_BASIC: KanaRow[] = [
     id: 'n',
     label: 'ん',
     labelZh: '撥音',
-    cells: [{ char: 'ん', romaji: 'n', tip: '唯一的單輔音假名' }, null, null, null, null],
+    cells: [{ char: 'ん', romaji: 'n', tip: '撥音，獨占一拍，發音位置會隨後面的音改變' }, null, null, null, null],
   },
 ]
 
@@ -174,8 +174,8 @@ const H_DAKUTEN: KanaRow[] = [
     labelZh: '濁音 D',
     cells: [
       { char: 'だ', romaji: 'da' },
-      { char: 'ぢ', romaji: 'ji', tip: '少用，音近 じ' },
-      { char: 'づ', romaji: 'zu', tip: '少用，音近 ず' },
+      { char: 'ぢ', romaji: 'ji', tip: '在標準語中通常與じ同音，如「はなぢ」' },
+      { char: 'づ', romaji: 'zu', tip: '在標準語中通常與ず同音，如「つづく」' },
       { char: 'で', romaji: 'de' },
       { char: 'ど', romaji: 'do' },
     ],

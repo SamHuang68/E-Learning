@@ -44,19 +44,10 @@ export const CS_QUESTION_COPY_UNIT_1: CsQuestionEnglishRegistry = {
         tags: ['RISC', 'CISC', 'Hardwired control', 'Load-store architecture']
     },
     'cs-q-104': {
-        question: 'During a large Direct Memory Access (DMA) transfer, what does cycle stealing mean?',
-        options: [
-            'The DMA controller permanently disconnects memory power from the CPU until the computer restarts.',
-            'The DMA controller uses a bus slot when the CPU does not need the bus, or briefly pauses the CPU for one bus cycle to transfer a word.',
-            'The CPU polls and copies every word through a register.',
-            'DMA consumes no address-bus or data-bus bandwidth.',
-        ],
-        solution: [
-            "Identify which component becomes bus master for each transferred word.",
-            "The DMA controller uses a bus slot when the CPU does not need the bus, or briefly pauses the CPU for one bus cycle to transfer a word.",
-            "Cycle stealing lets DMA borrow individual bus cycles for data transfer with little disruption to CPU computation."
-        ],
-        explanation: 'DMA removes per-word CPU copying, not bus contention: a stolen cycle can delay a CPU memory request even when the core has other work it can continue.',
+        question: "How does cycle-stealing DMA share a bus with the CPU?",
+        options: ["It holds the bus for the entire block.","It transfers one unit per grant and releases the bus.","The CPU copies each word using load and store instructions.","It can transfer only during otherwise idle cycles."],
+        solution: ["A DMA grant can postpone a CPU access.","A block transfer holds the bus for a burst. Transparent DMA uses only idle cycles."],
+        explanation: "DMA reduces CPU work while still consuming memory bandwidth.",
         tags: ['I/O architecture', 'DMA', 'Cycle stealing', 'System bus']
     },
     'cs-q-105': {
@@ -92,51 +83,34 @@ export const CS_QUESTION_COPY_UNIT_1: CsQuestionEnglishRegistry = {
         tags: ['Superscalar', 'Tomasulo', 'Register renaming', 'Out-of-order execution', 'ILP']
     },
     'cs-q-107': {
-        question: 'In MESI coherence, core A holds a cache line in Shared (S) state and now wants to store to it. What transition and bus action are required?',
+        question: "In MESI with BusUpgr, how does core A write a shared (S) line?",
         options: [
             'A changes the line to Invalid (I) and abandons the store.',
-            'A broadcasts BusInval or BusRdX so peers invalidate their copies, then A transitions its line to Modified (M).',
+            "Issue BusUpgr to invalidate other copies, gain ownership and enter M on writing.",
             'A remains Shared, writes memory, and waits for memory to notify the other cores.',
             'The entire CPU pauses for one second.',
         ],
-        solution: [
-            "A writer needs exclusive ownership before modifying a line shared with other cores.",
-            "A broadcasts BusInval or BusRdX so peers invalidate their copies, then A transitions its line to Modified (M).",
-            "A store to a Shared line invalidates peer copies and upgrades the local line to Modified."
-        ],
-        explanation: 'Modified does not mean the new value was written through to memory; after peer invalidation, the cache may hold the only current copy until eviction or a coherence intervention.',
+        solution: ["A has the data but lacks exclusive write permission.","Other caches invalidate their copies before A modifies the line."],
+        explanation: "This write hit needs a permission upgrade without refetching the line.",
         tags: ['Cache coherence', 'MESI', 'Bus snooping', 'Multicore architecture']
     },
     'cs-q-108': {
-        question: 'What core advantage does a two-bit saturating branch counter have over a one-bit predictor?',
+        question: "A two-bit counter starts at 11 (strongly taken). What happens after one loop exit compared with a one-bit predictor?",
         options: [
             'It eliminates every data hazard.',
-            'One loop-exit misprediction does not reverse the learned Taken direction, so the next loop entry is less likely to mispredict.',
+            "It moves to 10 and still predicts taken next time.",
             'It removes the program counter.',
             'It reduces branch latency to zero femtoseconds.',
         ],
-        solution: [
-            "Track how many contrary outcomes are needed to move from strongly Taken to a Not-Taken prediction.",
-            "One loop-exit misprediction does not reverse the learned Taken direction, so the next loop entry is less likely to mispredict.",
-            "A two-bit counter must be wrong twice before reversing direction, making it resistant to a single loop-exit outcome."
-        ],
-        explanation: 'The two-bit scheme adds hysteresis, not perfect prediction: a strongly Taken loop still mispredicts its isolated exit, but that one outcome usually does not poison the next entry.',
+        solution: ["States 11 and 10 predict taken. States 01 and 00 predict not taken.","One exit changes 11 to 10 while a one-bit predictor switches direction."],
+        explanation: "Two consecutive contrary outcomes flip a strong prediction. One suffices from a weak state.",
         tags: ['Branch prediction', 'Saturating counter', '2-bit counter', 'Control hazard', 'Pipelining']
     },
     'cs-q-109': {
-        question: 'What compiler and microarchitecture benefit does `[Rb + Ri * Scale + Disp]` base-index-scale-displacement addressing provide?',
-        options: [
-            'It forces every CPU instruction to access a disk.',
-            'One load can use the Address Generation Unit (AGU) to combine an array base, a scaled index, and a field displacement without extra add or shift instructions.',
-            'It automatically converts a double-precision number to a string.',
-            'It eliminates cache-tag checks.',
-        ],
-        solution: [
-            "Map an array or structure address onto base + scaled index + constant displacement.",
-            "One load can use the Address Generation Unit (AGU) to combine an array base, a scaled index, and a field displacement without extra add or shift instructions.",
-            "The AGU performs the compound address calculation in one memory operation, improving code density and loop throughput."
-        ],
-        explanation: 'An AGU calculates an effective address; it does not remove the load’s cache or TLB latency, and legal scale factors remain limited by the ISA.',
+        question: "What is the advantage of an x86-64 load using [Rb + Ri × 4 + 12]?",
+        options: ["It checks array bounds automatically.","It folds scaled indexing and addition into the load instruction.","Each array entry must occupy 12 bytes.","It bypasses address translation."],
+        solution: ["Incrementing Ri by one advances four bytes. The displacement stays at 12.","For Rb = 1000 and Ri = 3, the effective address is 1000 + 12 + 12 = 1024."],
+        explanation: "A single instruction need not complete in one cycle.",
         tags: ['ISA', 'Addressing mode', 'Base-index addressing', 'AGU', 'Microarchitecture']
     },
     'cs-q-110': {
@@ -172,19 +146,10 @@ export const CS_QUESTION_COPY_UNIT_1: CsQuestionEnglishRegistry = {
         tags: ['Multicore architecture', 'Cache coherence', 'Directory protocol', 'MESI', 'cc-NUMA', 'Broadcast storm']
     },
     'cs-q-112': {
-        question: 'Why does an x86 front-end decoder consume more area and power than a typical ARM or RISC-V decoder?',
-        options: [
-            'x86 instructions vary from 1 to 15 bytes and may contain prefixes, so the front end needs predecode, length decode, and micro-op translation; fixed 32-bit RISC fields can be split and decoded directly in parallel.',
-            'x86 instructions can be decoded only with vacuum tubes.',
-            'RISC architectures contain no registers.',
-            'ARM processors cannot execute loops.',
-        ],
-        solution: [
-            "Determine whether instruction boundaries are known before decoding begins.",
-            "x86 instructions vary from 1 to 15 bytes and may contain prefixes, so the front end needs predecode, length decode, and micro-op translation; fixed 32-bit RISC fields can be split and decoded directly in parallel.",
-            "Variable-length x86 boundaries demand substantial front-end logic, whereas fixed-width RISC encoding enables simpler parallel decode."
-        ],
-        explanation: 'The difficult part is discovering variable-length instruction boundaries, not a blanket property of every CISC operation; a decoded-uop cache can bypass much of that work on a hit.',
+        question: "Why is parallel decoding typically harder for x86 than for fixed-width AArch64 instructions?",
+        options: ["The decoder has to identify variable-length instruction boundaries.","Every instruction occupies exactly 15 bytes.","AArch64 has no branches.","Decoding requires executing each instruction first."],
+        solution: ["Starting from a known boundary, AArch64 advances four bytes per instruction.","An x86 instruction spans one to fifteen bytes depending on prefixes and operand encoding."],
+        explanation: "Fixed width is specific to this comparison. RISC-V with compressed instructions also supports 16-bit encodings.",
         tags: ['ISA', 'CISC', 'RISC', 'Instruction decode', 'x86', 'ARM', 'Microarchitecture']
     },
     'cs-q-113': {
@@ -204,51 +169,24 @@ export const CS_QUESTION_COPY_UNIT_1: CsQuestionEnglishRegistry = {
         tags: ['CPU microarchitecture', 'Superscalar', 'Register renaming', 'Physical register file', 'Out-of-order execution', 'ILP', 'False dependency']
     },
     'cs-q-114': {
-        question: 'What is the central prediction mechanism of a TAGE branch predictor?',
-        options: [
-            'Several tagged tables use geometrically increasing history lengths; short tables capture local correlation and the longest matching tagged table supplies longer-range predictions.',
-            'All branches are removed and every program is rewritten as straight-line code.',
-            'The processor asks the user what to do at every branch.',
-            'A random-number generator decides every branch direction.',
-        ],
-        solution: [
-            "Match the current branch context against tagged predictors that cover different history lengths.",
-            "Several tagged tables use geometrically increasing history lengths; short tables capture local correlation and the longest matching tagged table supplies longer-range predictions.",
-            "TAGE combines geometric history lengths with tag matching to capture correlations while reducing destructive aliasing."
-        ],
-        explanation: 'TAGE does not always use the table with the longest configured history; a table must have a matching tag, and usefulness or confidence logic can select or train an alternate predictor.',
+        question: "Why does TAGE use several tagged history tables?",
+        options: ["It captures correlations at different scales and usually favors the longest matching history.","It remembers only the previous outcome.","It always uses the longest table even on a tag miss.","Tags guarantee perfect accuracy."],
+        solution: ["Short contexts recur frequently. Longer contexts can distinguish distant patterns.","History lengths grow geometrically. Tags qualify matches and a base predictor can handle a miss."],
+        explanation: "Accuracy depends on the workload and implementation.",
         tags: ['CPU microarchitecture', 'Branch prediction', 'TAGE', 'Pipeline', 'Pipeline flush', 'Superscalar']
     },
     'cs-q-115': {
-        question: 'What fundamental architectural change followed the breakdown of Dennard scaling and the rise of dark silicon?',
-        options: [
-            'Transistors continued shrinking but voltage stopped scaling proportionally, so power density and TDP limits forced much of a die to remain off or down-clocked and pushed designs toward heterogeneous domain-specific accelerators.',
-            'Every silicon wafer physically turned black.',
-            'Microprocessors began working only in dark rooms.',
-            'Every semiconductor fab stopped producing electronic components.',
-        ],
-        solution: [
-            "Relate stalled voltage scaling to dynamic power, leakage, power density, and the chip thermal budget.",
-            "Transistors continued shrinking but voltage stopped scaling proportionally, so power density and TDP limits forced much of a die to remain off or down-clocked and pushed designs toward heterogeneous domain-specific accelerators.",
-            "The power-density wall means not all transistors can run simultaneously, motivating domain-specific accelerators and heterogeneous computing."
-        ],
-        explanation: 'Dark silicon is not physically dark or defective: usable transistors remain powered off or down-clocked because simultaneous switching would exceed the chip’s power and thermal budget.',
+        question: "Why can dark silicon arise when voltage no longer scales with transistor dimensions?",
+        options: ["Power and thermal limits can force some circuits to idle or slow down.","Every transistor fails permanently.","Shrinking a circuit forces its supply voltage to zero.","Raising the clock reduces dynamic power."],
+        solution: ["Dynamic power depends on switching activity, capacitance, squared voltage and frequency.","Activating all units together may exceed the power budget, so different workloads activate different subsets."],
+        explanation: "There is no universal dark silicon percentage.",
         tags: ['Computer architecture', 'Dark silicon', 'Dennard scaling', "Moore's law", 'Power wall', 'DSA', 'Heterogeneous computing']
     },
     'cs-q-116': {
-        question: 'How does Store-to-Load Forwarding (STLF) bypass L1D latency, and when can size or alignment cause forwarding to fail?',
-        options: [
-            'A recent Store remains in the Store Buffer and a dependent Load can bypass the new data directly; if the Load extends beyond the Store bytes or the ranges are misaligned, hardware may wait for the Store to reach L1D, creating a 10–20-cycle bubble.',
-            'An STLF failure erases every CPU register.',
-            'The Load automatically moves to a GPU.',
-            'The processor skips the Load and pretends it never occurred.',
-        ],
-        solution: [
-            "Compare the byte range requested by the Load with the range already present in the Store Buffer.",
-            "A recent Store remains in the Store Buffer and a dependent Load can bypass the new data directly; if the Load extends beyond the Store bytes or the ranges are misaligned, hardware may wait for the Store to reach L1D, creating a 10\u201320-cycle bubble.",
-            "STLF supplies matching bytes from the Store Buffer in 1\u20132 cycles; incomplete overlap or misalignment can force a much slower cache path."
-        ],
-        explanation: 'Byte overlap alone does not guarantee forwarding: the older store address must be resolved, and its covered bytes and alignment must match a forwarding pattern supported by the load-store unit.',
+        question: "A store writes bytes 0 through 3. Why might a load of bytes 0 through 7 fail to forward from that store alone?",
+        options: ["The load needs four additional bytes.","The starting addresses differ.","A store always clears all registers.","Forwarding works only for unrelated addresses."],
+        solution: ["The store buffer can provide the new bytes at addresses 0 through 3.","Bytes 4 through 7 require another source. Hardware may merge data or wait and retry."],
+        explanation: "Matching starting addresses do not imply full coverage. Latency varies by implementation.",
         tags: ['CPU microarchitecture', 'STLF', 'Store buffer', 'LSU', 'Memory disambiguation', 'Alignment', 'Out-of-order execution']
     },
 };

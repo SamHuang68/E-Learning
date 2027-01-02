@@ -7,13 +7,13 @@ export type KanjiEntry = {
 }
 
 export const n5Kanji: KanjiEntry[] = [
-  { id: 'k-001', char: '日', readings: ['にち', 'ひ', 'び'], meaning: 'day; sun', words: ['日本', '日曜日'] },
-  { id: 'k-002', char: '月', readings: ['げつ', 'つき'], meaning: 'month; moon', words: ['月曜日', '一月'] },
+  { id: 'k-001', char: '日', readings: ['にち', 'ひ', 'び', 'に'], meaning: 'day; sun', words: ['日本', '日曜日'] },
+  { id: 'k-002', char: '月', readings: ['げつ', 'つき', 'がつ'], meaning: 'month; moon', words: ['月曜日', '一月'] },
   { id: 'k-003', char: '火', readings: ['か', 'ひ'], meaning: 'fire', words: ['火曜日', '火山'] },
   { id: 'k-004', char: '水', readings: ['すい', 'みず'], meaning: 'water', words: ['水曜日', '水'] },
   { id: 'k-005', char: '木', readings: ['もく', 'き'], meaning: 'tree; wood', words: ['木曜日', '木'] },
   { id: 'k-006', char: '金', readings: ['きん', 'かね'], meaning: 'gold; money', words: ['金曜日', 'お金'] },
-  { id: 'k-007', char: '土', readings: ['ど', 'つち'], meaning: 'earth; soil', words: ['土曜日', '土地'] },
+  { id: 'k-007', char: '土', readings: ['ど', 'つち', 'と'], meaning: 'earth; soil', words: ['土曜日', '土地'] },
   { id: 'k-008', char: '人', readings: ['じん', 'にん', 'ひと'], meaning: 'person', words: ['日本人', '一人'] },
   { id: 'k-009', char: '大', readings: ['だい', 'おお'], meaning: 'big', words: ['大学', '大きい'] },
   { id: 'k-010', char: '小', readings: ['しょう', 'ちい', 'こ'], meaning: 'small', words: ['小学校', '小さい'] },
@@ -44,7 +44,7 @@ export const n5Kanji: KanjiEntry[] = [
   { id: 'k-035', char: '今', readings: ['こん', 'いま'], meaning: 'now', words: ['今日', '今月'] },
   { id: 'k-036', char: '何', readings: ['なに', 'なん'], meaning: 'what', words: ['何時', '何人'] },
   { id: 'k-037', char: '行', readings: ['こう', 'い'], meaning: 'go; line', words: ['行きます', '銀行'] },
-  { id: 'k-038', char: '来', readings: ['らい', 'く'], meaning: 'come', words: ['来ます', '来年'] },
+  { id: 'k-038', char: '来', readings: ['らい', 'く', 'き'], meaning: 'come', words: ['来ます', '来年'] },
   { id: 'k-039', char: '食', readings: ['しょく', 'た'], meaning: 'eat; food', words: ['食べます', '食堂'] },
   { id: 'k-040', char: '飲', readings: ['いん', 'の'], meaning: 'drink', words: ['飲みます', '飲食'] },
 ]

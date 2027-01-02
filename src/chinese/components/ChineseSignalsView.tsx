@@ -1,4 +1,5 @@
-﻿import { orderedOptions } from '../../engine/optionOrder'
+﻿import { ProblemPlate } from '../../components/ProblemPlate'
+import { orderedOptions } from '../../engine/optionOrder'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { CHINESE_GRAMMAR_SIGNALS, CHINESE_SUPPORT_EN, type ChineseGrammarSignal } from '../data/grammarSignals'
 import { playCorrectSound, playWrongSound } from '../../engine/audioSynthesizer'
@@ -226,7 +227,8 @@ export const ChineseSignalsView: React.FC<Props> = ({ onEarnXp }) => {
               })}
             </div>
 
-            {showSolutions[activeSignal.id] && (
+            {showSolutions[activeSignal.id] && <ProblemPlate code={'zh:' + activeSignal.id} label={activeSignal.pattern} />}
+          {showSolutions[activeSignal.id] && (
               <div style={{ marginTop: '0.6rem', padding: '0.6rem', borderRadius: '8px', background: 'var(--surface-soft)', fontSize: '0.76rem', color: 'var(--muted)' }}>
                 💡 <strong>{locale === 'en' ? 'Explanation: ' : '解說：'}</strong><span lang={locale === 'en' ? 'en' : 'ja'}>{localizedSignal.quiz.explanationJa}</span>
               </div>

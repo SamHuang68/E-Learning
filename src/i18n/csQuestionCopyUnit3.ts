@@ -63,19 +63,15 @@ export const CS_QUESTION_COPY_UNIT_3: CsQuestionEnglishRegistry = {
         tags: ['Digital logic', 'Multiplexer', 'MUX', 'Combinational logic']
     },
     'cs-q-306': {
-        question: 'What can happen when data changes too close before the active clock edge and violates a D flip-flop setup-time requirement?',
+        question: "What can happen if a D flip-flop violates setup or hold time?",
         options: [
             'The output repairs itself immediately and always becomes a perfect logic 1.',
-            'The bistable element can enter metastability, leaving the output at an indeterminate voltage long enough to cause unpredictable downstream logic.',
+            "The output may become metastable and fail to settle to a valid level in time.",
             'An internal fuse permanently opens.',
             'The hardware automatically doubles the clock frequency.',
         ],
-        solution: [
-            "Check whether the D input remained stable throughout both the setup and hold windows around the sampling edge.",
-            "The bistable element can enter metastability, leaving the output at an indeterminate voltage long enough to cause unpredictable downstream logic.",
-            "A setup or hold violation can make a flip-flop metastable, a major clock-domain-crossing hazard."
-        ],
-        explanation: 'Metastability usually resolves but has no guaranteed resolution deadline; a synchronizer lowers the probability of propagation rather than preventing the first flip-flop from becoming metastable.',
+        solution: ["Data must be stable around the sampling edge.","A timing violation can delay resolution long enough for a downstream stage to sample incorrectly."],
+        explanation: "Metastability is a risk, not a certainty on every violation.",
         tags: ['Sequential logic', 'Timing analysis', 'Setup time', 'Hold time', 'Metastability']
     },
     'cs-q-307': {
@@ -138,19 +134,10 @@ export const CS_QUESTION_COPY_UNIT_3: CsQuestionEnglishRegistry = {
         tags: ['IEEE 754', 'Floating point', 'Subnormal', 'Gradual underflow', 'Numerical hardware']
     },
     'cs-q-311': {
-        question: 'Why is hardware Fused Multiply-Add, $A\\times B+C$, both more accurate and often faster than separate multiply and add instructions?',
-        options: [
-            'FMA keeps the extended intermediate product and rounds only once after addition, avoiding double-rounding error and one rounding stage.',
-            'FMA converts every number to an integer.',
-            'FMA can operate only on integers.',
-            'FMA deliberately cuts speed in half for thermal protection.',
-        ],
-        solution: [
-            "Count how many rounding operations occur in the separate sequence versus the fused datapath.",
-            "FMA keeps the extended intermediate product and rounds only once after addition, avoiding double-rounding error and one rounding stage.",
-            "FMA performs a single final rounding on the unrounded product-plus-addend, improving accuracy and pipeline efficiency."
-        ],
-        explanation: 'Because FMA rounds once, its last bit can legitimately differ from separate multiply and add operations; compiler contraction can therefore change strict floating-point results.',
+        question: "How does a fused multiply-add round its floating-point result?",
+        options: ["Round the exact product-plus-sum once.","Round the product and then round the sum.","Round every input to an integer first.","Never round the result."],
+        solution: ["Separate operations round the product first, which can matter when the sum nearly cancels.","FMA evaluates a × b + c with a single final rounding."],
+        explanation: "Both methods can agree. Rounding count alone does not specify instruction latency.",
         tags: ['Floating point', 'FMA', 'ALU', 'IEEE 754', 'Numerical analysis', 'GEMM']
     },
     'cs-q-312': {
@@ -186,35 +173,22 @@ export const CS_QUESTION_COPY_UNIT_3: CsQuestionEnglishRegistry = {
         tags: ['ALU', 'Wallace tree', 'CSA', 'Partial products', 'Hardware multiplier', 'Digital logic']
     },
     'cs-q-314': {
-        question: 'How does a carry-lookahead adder compute carries in parallel instead of waiting for an $O(n)$ ripple?',
+        question: "How does carry lookahead shorten a ripple-carry dependency chain?",
         options: [
-            'It defines $G_i=A_iB_i$ and $P_i=A_i\\oplus B_i$, expands each $C_{i+1}=G_i+P_iC_i$, and implements the expanded functions with parallel AND-OR logic.',
+            "Combine generate and propagate signals to compute group carries in parallel.",
             'An operator manually enters every carry before addition.',
             'It computes one bit and discards the remaining 63 bits.',
             'It converts every addition into division.',
         ],
-        solution: [
-            "Express each carry as a Boolean function of A, B, and the initial carry $C_0$.",
-            "It defines $G_i=A_iB_i$ and $P_i=A_i\\oplus B_i$, expands each $C_{i+1}=G_i+P_iC_i$, and implements the expanded functions with parallel AND-OR logic.",
-            "Generate and propagate expressions let hierarchical logic produce all carries in $O(1)$ block delay or $O(\\log n)$ depth."
-        ],
-        explanation: 'Textbooks use two valid propagate conventions, XOR and OR; both can support the carry recurrence, but only XOR is also the sum-without-carry term, so the convention must remain explicit.',
+        solution: ["Let G be AND and P be XOR of the input bits. Carry out is G OR (P AND carry in).","Substitution expresses each group carry in terms of local inputs and the initial carry."],
+        explanation: "Physical gates have limited fan-in. A parallel prefix network typically has logarithmic depth.",
         tags: ['ALU', 'Carry-lookahead adder', 'CLA', 'Ripple carry', 'Digital logic', 'Critical path']
     },
     'cs-q-315': {
-        question: 'Which statement correctly describes the output-timing difference between Moore and Mealy finite-state machines?',
-        options: [
-            'A Moore output depends only on current state and is naturally clock-aligned; a Mealy output also depends on current input, can react sooner, and can expose input glitches.',
-            'A Moore output is chosen randomly by a quantum wave function.',
-            'A Mealy machine runs automatically without any clock.',
-            'The two machines have no structural difference.',
-        ],
-        solution: [
-            "Write the output equations: Moore $y=g(s)$ and Mealy $y=g(s,x)$.",
-            "A Moore output depends only on current state and is naturally clock-aligned; a Mealy output also depends on current input, can react sooner, and can expose input glitches.",
-            "Moore outputs are state-only and stable between state changes; Mealy outputs react to inputs but need careful glitch control."
-        ],
-        explanation: 'A Moore output is not automatically glitch-free in hardware: decoded multi-bit state transitions can still produce hazards unless the output is registered or the state encoding is chosen safely.',
+        question: "How do Moore and Mealy machines define their outputs?",
+        options: ["Moore uses the current state. Mealy can use both state and input.","Moore uses only the input.","Mealy needs no state.","Both use only the next state."],
+        solution: ["Hold the state fixed and change the input. The logical Moore output stays fixed.","A Mealy output can change before the next clock edge."],
+        explanation: "Combinational decoding of a Moore state can still glitch during a state transition.",
         tags: ['Digital logic', 'Finite-state machine', 'FSM', 'Moore', 'Mealy', 'Sequential circuit', 'Glitch', 'FPGA']
     },
     'cs-q-316': {

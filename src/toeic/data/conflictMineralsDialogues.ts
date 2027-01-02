@@ -62,8 +62,8 @@ export const CONFLICT_MINERALS_SCENARIOS: ConflictMineralsScenarioItem[] = [
         options: [
           'Within forty-eight hours',
           'After six fiscal quarters',
-          'Within thirty business days',
-          'Prior to the upcoming shareholder meeting',
+          'Exactly thirty business days later',
+          'Only after the next annual shareholder meeting',
         ],
         correctIndex: 0,
         explanationZh: 'Alistair 提到關於緊急出口標示的輕微違規事項已在「within forty-eight hours（48 小時內）」完成改善補救。',

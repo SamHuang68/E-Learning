@@ -39,7 +39,7 @@ export const ANTITRUST_HHI_SCENARIOS: AntitrustHhiScenarioItem[] = [
     icon: '📊',
     targetAccent: 'en-US',
     accentLabel: '美式口音 🇺🇸',
-    audioScript: `Chief Legal Counsel: Marcus, have you received the preliminary economic assessment from our antitrust consulting firm regarding our proposed acquisition of Celldyne Telecom?\nMarcus: Yes, Eleanor. The econometric data indicates severe regulatory hurdles from the Department of Justice. Our relevant geographic market is already moderately concentrated with a baseline Herfindahl-Hirschman Index of 1,950.\nChief Legal Counsel: And what is the projected change in market concentration post-merger?\nMarcus: The transaction would combine our thirty percent market share with Celldyne's twelve percent, yielding an HHI surge of seven百 and twenty points, well above the hundred-point threshold that triggers an automatic presumption of anticompetitive harm.\nChief Legal Counsel: In that case, the DOJ will almost certainly file a civil lawsuit seeking a preliminary injunction in federal district court unless we propose substantial structural divestitures of our regional wireless spectrum holdings.`,
+    audioScript: `Chief Legal Counsel: Marcus, have you received the preliminary economic assessment from our antitrust consulting firm regarding our proposed acquisition of Celldyne Telecom?\nMarcus: Yes, Eleanor. The econometric data indicates severe regulatory hurdles from the Department of Justice. Our relevant geographic market is already highly concentrated with a baseline Herfindahl-Hirschman Index of 1,950.\nChief Legal Counsel: And what is the projected change in market concentration post-merger?\nMarcus: The transaction would combine our thirty percent market share with Celldyne's twelve percent, yielding an HHI surge of seven hundred and twenty points, well above the hundred-point threshold that triggers an automatic presumption of anticompetitive harm.\nChief Legal Counsel: In that case, the DOJ will almost certainly file a civil lawsuit seeking a preliminary injunction in federal district court unless we propose substantial structural divestitures of our regional wireless spectrum holdings.`,
     dialogueRoles: {
       chiefLegalCounsel: 'Eleanor (Chief Legal Counsel)',
       seniorAntitrustEconomist: 'Marcus (Senior Regulatory Economist)',
@@ -56,9 +56,9 @@ export const ANTITRUST_HHI_SCENARIOS: AntitrustHhiScenarioItem[] = [
           'Because foreign sovereign wealth funds hold controlling equity stakes in both firms',
         ],
         correctIndex: 1,
-        explanationZh: 'Marcus 指出基準 HHI 已達 1950（高度集中），而合併後 HHI 增幅遠超過引發反競爭假定的 100 點門檻（`well above the hundred-point threshold that triggers an automatic presumption of anticompetitive harm`）。',
-        explanationJa: 'すでに高度に集中した市場（HHI 1,950）において、合併によるHHIの増加が規制上の基準値（100ポイント）を大幅に超過したためです。',
-        explanationEn: 'The market already has a baseline HHI of 1,950, and the merger would raise it by far more than the one-hundred-point threshold that triggers a presumption of anticompetitive harm.',
+        explanationZh: '兩家公司市占率分別為 30% 和 12%，故 HHI 增加 42² − 30² − 12² = 720 點，從 1,950 升至 2,670。增幅超過對話中引發反競爭假定的 100 點門檻（`well above the hundred-point threshold that triggers an automatic presumption of anticompetitive harm`）。',
+        explanationJa: '合併で HHI は 42² − 30² − 12² = 720 ポイント増加し、1,950 から 2,670 になります。増加幅は会話中の基準値である 100 ポイントを超えます。',
+        explanationEn: 'The combined share is 42%. The HHI would increase by 42² − 30² − 12² = 720 points, from 1,950 to 2,670. The increase exceeds the 100-point threshold cited in the conversation.',
       },
       {
         id: 'hhi-2',

@@ -739,7 +739,7 @@ export const PUNCT_DRILLS: PrepDrill[] = [
   },
   {
     id: 'its-is',
-    stem: { zh: '___ raining, so we waited.', en: '___ raining, so we waited.', ja: '___ raining, so we waited.' },
+    stem: { zh: '___ raining, so we are waiting indoors.', en: '___ raining, so we are waiting indoors.', ja: '___ raining, so we are waiting indoors.' },
     choices: ["It's", 'Its', "Its'"],
     answer: "It's",
     why: { zh: '這裡是 it is。', en: 'This one means it is.', ja: 'ここは it is。' },
@@ -1191,7 +1191,7 @@ export const SEMANTICS_DRILLS: PrepDrill[] = [
   },
   {
     id: 'heavy',
-    stem: { zh: 'a light bag 的相反。', en: 'The opposite of a light bag.', ja: 'a light bag の反対。' },
+    stem: { zh: '以重量來說，a light bag 中 light 的反義詞是什麼？', en: 'Which word is the opposite of light in a light bag when describing weight?', ja: '重さを表す a light bag の light の反対語は？' },
     choices: ['heavy', 'dark', 'late'],
     answer: 'heavy',
     why: { zh: '先標是重量。light 也可以對 dark，那是另一個意思。', en: 'Mark the weight sense. light can also oppose dark. That is another sense.', ja: '重さの意味と書く。light は dark とも対になる。別の意味。' },
@@ -1257,7 +1257,7 @@ export const TENSE_DRILLS: PrepDrill[] = [
   },
   {
     id: 'yesterday',
-    stem: { zh: 'She ___ the file yesterday.', en: 'She ___ the file yesterday.', ja: 'She ___ the file yesterday.' },
+    stem: { zh: 'She ___ the file yesterday.（用簡單過去式敘述昨日的動作）', en: 'She ___ the file yesterday. (Use the simple past.)', ja: 'She ___ the file yesterday.（単純過去形を使う）' },
     choices: ['sent', 'has sent', 'had sent'],
     answer: 'sent',
     why: { zh: 'yesterday 是結束的時間，用過去簡單式。', en: 'yesterday is a finished time. Use the simple past.', ja: 'yesterday は終わった時。過去形。' },
@@ -1285,7 +1285,7 @@ export const TENSE_DRILLS: PrepDrill[] = [
   },
   {
     id: 'insist',
-    stem: { zh: 'I suggest that she ___ the file.', en: 'I suggest that she ___ the file.', ja: 'I suggest that she ___ the file.' },
+    stem: { zh: 'I suggest that she ___ the file.（用美式假設語氣提出建議）', en: 'I suggest that she ___ the file. (Use the mandative subjunctive.)', ja: 'I suggest that she ___ the file.（提案を表す仮定法現在を使う）' },
     choices: ['send', 'sends', 'sent'],
     answer: 'send',
     why: { zh: '建議：that + 主詞 + 原形。', en: 'A suggestion: that + subject + base verb.', ja: '提案：that + 主語 + 原形。' },
@@ -1323,7 +1323,7 @@ export const IF_DRILLS: PrepDrill[] = [
   },
   {
     id: 'would-have-started',
-    stem: { zh: 'If she had left earlier, we ___ on time.', en: 'If she had left earlier, we ___ on time.', ja: 'If she had left earlier, we ___ on time.' },
+    stem: { zh: 'If she had left earlier, we ___ on time yesterday.', en: 'If she had left earlier, we ___ on time yesterday.', ja: 'If she had left earlier, we ___ on time yesterday.' },
     choices: ['would have started', 'would start', 'started'],
     answer: 'would have started',
     why: { zh: '與過去相反的結果：would have + 過去分詞。', en: 'The past-contrary result: would have + past participle.', ja: '過去と反対の結果：would have + 過去分詞。' },
@@ -1500,14 +1500,14 @@ export const POS_DRILLS: PrepDrill[] = [
   },
   {
     id: 'however',
-    stem: { zh: 'however 是哪一類？', en: 'What class is however?', ja: 'however はどの類？' },
+    stem: { zh: 'It rained. However, we went out. 這裡的 however 是哪一類？', en: 'It rained. However, we went out. What class is however here?', ja: 'It rained. However, we went out. ここでの however の品詞は？' },
     choices: ['a conjunctive adverb', 'and', 'a preposition'],
     answer: 'a conjunctive adverb',
     why: { zh: 'however 是連接副詞，不是 and。', en: 'however is a conjunctive adverb, not and.', ja: 'however は接続副詞であり and ではない。' },
   },
   {
     id: 'and',
-    stem: { zh: 'She likes to write and ___.', en: 'She likes to write and ___.', ja: 'She likes to write and ___.' },
+    stem: { zh: 'She likes to write and ___.（並列兩項她喜愛的活動）', en: 'She likes to write and ___. (Name two activities she likes.)', ja: 'She likes to write and ___.（彼女が好きな活動を二つ並べる）' },
     choices: ['to read', 'reads', 'to reading'],
     answer: 'to read',
     why: { zh: 'to write 和 to read 是並列不定詞。也可以共用第一個 to，寫成 to write and read。', en: 'Parallel infinitives can repeat to or share it. “She likes to write and to read” and “She likes to write and read” are both grammatical.', ja: '不定詞を並べます。to write and read のように to を共有することもできます。' },

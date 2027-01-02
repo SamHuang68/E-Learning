@@ -187,7 +187,7 @@ const TOCFL_EN: Readonly<Record<string, {
   explanation: string
 }>> = {
   'tocfl-q1': {
-    prompt: 'Choose the most appropriate question word for the blank: “Who bought this cup of bubble tea?”',
+    prompt: 'Choose the question word that fits the reply.',
     options: ['Who', 'What', 'Where', 'How'],
     explanation: 'The prompt asks about the buyer, so shéi (“who”) fills the focus position after shì. A different context could ask about the place or method instead.',
   },

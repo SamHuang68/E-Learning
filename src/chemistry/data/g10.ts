@@ -69,7 +69,7 @@ export const G10_CHEMISTRY_UNITS: ChemistryUnit[] = [
         difficulty: 3,
         question: '某金屬元素 $\\text{M}$ 的氧化物中，金屬 $\\text{M}$ 與氧之質量比為 $7 : 3$。已知氧的原子量為 16，若該氧化物的化學式為 $\\text{M}_2\\text{O}_3$，則金屬 $\\text{M}$ 的原子量為何？',
         answer: 56,
-        solution: '設金屬 $\\text{M}$ 的原子量為 $A_M$。根據化學式 $\\text{M}_2\\text{O}_3$，金屬與氧的質量比為：\n$$\\frac{2 \\times A_M}{3 \\times 16} = \\frac{7}{3}$$\n兩邊同乘以 3：\n$$2 A_M = 7 \\times 16 = 112 \\implies A_M = \\frac{112}{2} = 56$$\n因此金屬 $\\text{M}$ 的原子量為 56（即鐵 $\\text{Fe}$）。',
+        solution: '設金屬 $\\text{M}$ 的原子量為 $A_M$。根據化學式 $\\text{M}_2\\text{O}_3$，金屬與氧的質量比為：\n$$\\frac{2 \\times A_M}{3 \\times 16} = \\frac{7}{3}$$\n兩邊同乘以 48，約去右邊的分母 3，得到\n$$2 A_M = 7 \\times 16 = 112 \\implies A_M = \\frac{112}{2} = 56$$\n因此金屬 $\\text{M}$ 的原子量為 56（即鐵 $\\text{Fe}$）。',
         hint: '列出質量比方程式：$\\frac{2 \\times A_M}{3 \\times 16} = \\frac{7}{3}$ 解一元一次方程式。',
         competency: '邏輯推論與數學運算：化學計量與分子組成分析',
         tags: ['定比定律', '原子量計算'],
@@ -402,7 +402,7 @@ export const G10_CHEMISTRY_UNITS: ChemistryUnit[] = [
         question: '加油站市售的「95 無鉛汽油」與「98 無鉛汽油」，其數字「95」與「98」所代表的化學物理意義為何？',
         options: [
           'A. 含有 95% 與 98% 的純乙醇生質燃料',
-          'B. 汽油的抗震爆能力相當於含 95% 與 98% 體積比的異辛烷與正庚烷混合物',
+          'B. 兩種汽油的抗震爆能力分別相當於異辛烷體積占 95% 與 98%、其餘為正庚烷的標準混合燃料',
           'C. 汽油在 $95^\\circ\\text{C}$ 與 $98^\\circ\\text{C}$ 時開始沸騰分餾',
           'D. 碳原子數為 95 與 98 的高分子聚合物烴類',
         ],

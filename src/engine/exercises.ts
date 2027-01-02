@@ -143,6 +143,27 @@ function cardsForUnitKind(
 
 // 同一句可能同時符合上位概念和具體句型。用卡號分組，切換翻譯後仍排除相同干擾項。
 const overlappingChoices = [
+  ['n3-6-v1', 'n3-6-g1'],
+  ['n3-6-v5', 'n3-6-g3'],
+  ['n3-6-v6', 'n3-6-g4'],
+  ['gold-1-p3', 'gold-1-v5'],
+  ['orange-1-p3', 'orange-1-g3'],
+  ['orange-2-p1', 'orange-2-p2', 'orange-2-p3', 'orange-2-v1'],
+  ['orange-4-p1', 'orange-4-v1', 'orange-4-g3'],
+  ['orange-4-p2', 'orange-4-p3', 'orange-4-g2'],
+  ['orange-5-p1', 'orange-5-v5', 'orange-5-v6'],
+  ['green-3-p1', 'green-3-p2', 'green-3-p3'],
+  ['green-4-p1', 'green-4-p2', 'green-4-p3', 'green-4-g4'],
+  ['blue-1-v3', 'blue-1-p1', 'blue-1-p2', 'blue-1-p3', 'blue-1-g3'],
+  ['blue-3-p1', 'blue-3-v1'],
+  ['blue-3-p3', 'blue-3-g4', 'blue-3-v4'],
+  ['blue-4-v2', 'blue-4-p1', 'blue-4-p2', 'blue-4-p3', 'blue-4-g4', 'blue-4-v1'],
+  ['blue-5-p1', 'blue-5-p2', 'blue-5-p3', 'blue-5-v1'],
+  ['blue-6-p2', 'blue-6-g2'],
+  ['gold-3-p1', 'gold-3-p2', 'gold-3-p3', 'gold-3-v4'],
+  ['gold-4-p1', 'gold-4-p2', 'gold-4-p3', 'gold-4-v2', 'gold-4-v3', 'gold-4-v4'],
+  ['gold-5-p1', 'gold-5-p2', 'gold-5-p3', 'gold-5-g3', 'gold-5-v1'],
+  ['gold-6-p1', 'gold-6-p2', 'gold-6-p3'],
   ['orange-6-p1', 'orange-6-g2'],
   ['orange-6-p2', 'orange-6-g3'],
   ['green-1-p1', 'green-1-g2'],
@@ -152,10 +173,10 @@ const overlappingChoices = [
   ['green-2-p2', 'green-2-g3'],
   ['green-5-p1', 'green-5-g1'],
   ['green-5-p2', 'green-5-g2'],
-  ['blue-2-p1', 'blue-2-g1'],
+  ['blue-2-p1', 'blue-2-g1', 'blue-2-p2'],
   ['blue-2-p3', 'blue-2-g3'],
   ['gold-1-p2', 'gold-1-g3'],
-  ['gold-2-p3', 'gold-2-v1', 'gold-2-g4'],
+  ['gold-2-p1', 'gold-2-p3', 'gold-2-v1', 'gold-2-g4'],
 ]
 
 function buildExercise(
@@ -177,8 +198,11 @@ function buildExercise(
     tags: [kind, card.register, card.scenario, `diff:${difficultyTag}`].filter(Boolean),
   }
 
-  const group = lang === 'en' && overlappingChoices.find(ids => ids.includes(card.id))
-  const candidates = group ? pool.filter(other => !group.includes(other.id)) : pool
+  const group = overlappingChoices.find(ids => ids.includes(card.id))
+  const distinct = group ? pool.filter(other => !group.includes(other.id)) : pool
+  const sentenceQuiz = lang === 'en' && (kind === 'listenSelect' || kind === 'passageQuiz') && /-p[123]$/.test(card.id)
+  const meanings = sentenceQuiz ? distinct.filter(other => !/-g[1-4]$/.test(other.id)) : distinct
+  const candidates = meanings.length >= 3 ? meanings : distinct
 
   if (kind === 'recognize') {
     return {

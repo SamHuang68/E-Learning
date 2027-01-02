@@ -160,7 +160,7 @@ export const FractionLab: React.FC<Props> = () => {
           />
         </div>
       </div>
-      <Measure name={['分數與整體', 'Fraction and whole']} rows={[[numerator+'/'+denominator,numerator/denominator],['1',1]]} unit="" />
+      <Measure name={copy('分數與整體', 'Fraction and whole')} rows={[[numerator+'/'+denominator,numerator/denominator],['1',1]]} unit="" />
     </div>
   )
 }

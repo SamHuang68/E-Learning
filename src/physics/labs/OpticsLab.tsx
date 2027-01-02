@@ -56,7 +56,7 @@ export const OpticsLab: React.FC = () => {
             <span>🌈</span> 幾何光學與司乃耳定律實驗室 (Snell's Law & Optics)
           </h3>
           <p className="lab-desc" style={{ margin: 0, fontSize: '0.78rem', color: 'var(--muted)', lineHeight: 1.4 }}>
-            司乃耳折射定律：$n_1 \sin\theta_1 = n_2 \sin\theta_2$。光從光密介質射向光疏介質且 $\theta_1 &gt; \theta_c$ 時發生全反射。
+            司乃耳折射定律：n₁ sin θ₁ = n₂ sin θ₂。光從光密介質射向光疏介質且 θ₁ &gt; θ<sub>c</sub> 時發生全反射。
           </p>
         </div>
       </div>
@@ -147,11 +147,11 @@ export const OpticsLab: React.FC = () => {
 
             {/* 介質 1 區域 (上方) */}
             <rect x="0" y="0" width={svgWidth} height={cy} fill="rgba(15, 23, 42, 0.6)" />
-            <text x="12" y="24" fill="#94a3b8" fontSize="9.5" fontWeight="bold">介質 1 ($n_1 = {n1}$)</text>
+            <text x="12" y="24" fill="#94a3b8" fontSize="9.5" fontWeight="bold">介質 1 (n₁ = {n1})</text>
 
             {/* 介質 2 區域 (下方，淡藍色水狀半透明) */}
             <rect x="0" y={cy} width={svgWidth} height={svgHeight - cy} fill="rgba(56, 189, 248, 0.16)" />
-            <text x="12" y={cy + 22} fill="#38bdf8" fontSize="9.5" fontWeight="bold">介質 2 ($n_2 = {n2}$)</text>
+            <text x="12" y={cy + 22} fill="#38bdf8" fontSize="9.5" fontWeight="bold">介質 2 (n₂ = {n2})</text>
 
             {/* 介面分界線 */}
             <line x1="0" y1={cy} x2={svgWidth} y2={cy} stroke="#38bdf8" strokeWidth="1.5" />
@@ -330,7 +330,7 @@ export const OpticsLab: React.FC = () => {
           {/* 介質 1 折射率 */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.74rem', fontWeight: 600, marginBottom: '0.15rem' }}>
-              <span>介質 1 折射率 $n_1$：</span>
+              <span>介質 1 折射率 n₁：</span>
               <strong style={{ color: '#2563eb', fontFamily: 'monospace' }}>{n1.toFixed(2)}</strong>
             </div>
             <input
@@ -362,7 +362,7 @@ export const OpticsLab: React.FC = () => {
           {/* 介質 2 折射率 */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.74rem', fontWeight: 600, marginBottom: '0.15rem' }}>
-              <span>介質 2 折射率 $n_2$：</span>
+              <span>介質 2 折射率 n₂：</span>
               <strong style={{ color: '#2563eb', fontFamily: 'monospace' }}>{n2.toFixed(2)}</strong>
             </div>
             <input
@@ -394,7 +394,7 @@ export const OpticsLab: React.FC = () => {
           {/* 入射角滑桿 */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.74rem', fontWeight: 600, marginBottom: '0.15rem' }}>
-              <span>入射角 $\theta_1$：</span>
+              <span>入射角 θ₁：</span>
               <strong style={{ color: '#f59e0b', fontFamily: 'monospace' }}>{theta1Deg}°</strong>
             </div>
             <input

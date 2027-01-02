@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ASPECT_DRILLS } from './data/synthesisSeries'
+import { ASPECT_DRILLS, TENSE_DRILLS, POS_DRILLS } from './data/synthesisSeries'
 import { cardsToExercises, gradeAnswer, sessionFromUnitPractice } from '../engine/exercises'
 import { toeicPracticeContent, toeicPracticeMeaningEn } from './data/practiceContent'
 import { TOEIC_CHUNK_WEEKS } from './data/chunks'
@@ -154,7 +154,7 @@ describe('TOEIC 教材英文支援欄位政策', () => {
       ids: 1035,
       targetStrings: 2771,
       supportStrings: 4045,
-      localizedSupportStrings: 3136 + 2 + 2,
+      localizedSupportStrings: 3136 + 2 + 2 + 3 * 2, // 三道消除歧義的練習各有中、日文提示
     })
     expect([...gapModules]).toEqual([])
     expect(allGaps).toEqual([])
@@ -333,5 +333,19 @@ it('聽力播放完整對比句，選項排除同義解讀', () => {
     expect(item.card.sentence.split('→')).toHaveLength(2)
     expect(item.speakText).toBe(audio.find(row => row.card.id === id)!.speakText)
     expect(listening.find(row => row.card.id === id)?.kind).toBe('recognize')
+  }
+})
+
+it('時態、假設語氣和並列練習均保留兩種提示及唯一指定答案', () => {
+  for (const [bank, id, zh, ja, answer] of [
+    [TENSE_DRILLS, 'yesterday', '簡單過去式', '単純過去形', 'sent'],
+    [TENSE_DRILLS, 'insist', '美式假設語氣', '仮定法現在', 'send'],
+    [POS_DRILLS, 'and', '並列兩項', '二つ並べる', 'to read'],
+  ] as const) {
+    const item = bank.find(drill => drill.id === id)
+    expect(item?.stem.zh).toContain(zh)
+    expect(item?.stem.ja).toContain(ja)
+    expect(item?.answer).toBe(answer)
+    expect(item?.choices.filter(choice => choice === answer)).toHaveLength(1)
   }
 })

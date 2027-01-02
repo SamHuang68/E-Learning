@@ -125,7 +125,7 @@ export const BarModelSolver: React.FC = () => {
                 >
                   <div className="step-header">
                     <span className="step-badge">{copy(`第 ${step.stepNumber} 步`, `Step ${step.stepNumber}`)}</span>
-                    <p className="step-exp">{step.explanation}</p>
+                    <p className="step-exp"><MathFormula math={step.explanation} /></p>
                   </div>
                   {isVisible ? (
                     <div className="step-formula">
@@ -158,7 +158,7 @@ export const BarModelSolver: React.FC = () => {
           </div>
         </div>
       </div>
-      <Measure name={['解題步驟', 'Solution steps']} rows={[[['已展開','Shown'],currentStep],[['全部','Total'],preset.solutionSteps.length]]} unit="" />
+      <Measure name={copy('解題步驟', 'Solution steps')} rows={[[copy('已展開','Shown'),currentStep],[copy('全部','Total'),preset.solutionSteps.length]]} unit="" />
     </div>
   )
 }

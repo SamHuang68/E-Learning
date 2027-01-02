@@ -465,8 +465,8 @@ export const greenPractice: Record<string, UnitPractice> = {
     passage: [
       {
         id: 'green-4-p1',
-        head: 'Part 5 style',
-        meaning: 'Part 5 句型',
+        head: 'Brief explanation',
+        meaning: '簡述新程序',
         sentence: 'The manager gave a brief explanation of the new procedure.',
         sentenceZh: '經理簡要說明了新程序。',
         scenario: 'office',
@@ -474,8 +474,8 @@ export const greenPractice: Record<string, UnitPractice> = {
       },
       {
         id: 'green-4-p2',
-        head: 'Word form',
-        meaning: '詞形變化',
+        head: 'Written notification',
+        meaning: '錄取書面通知',
         sentence: 'Successful applicants will receive a written notification.',
         sentenceZh: '錄取者將收到書面通知。',
         scenario: 'email',
@@ -483,8 +483,8 @@ export const greenPractice: Record<string, UnitPractice> = {
       },
       {
         id: 'green-4-p3',
-        head: 'Grammar gap',
-        meaning: '填空句型',
+        head: 'Improved satisfaction',
+        meaning: '員工滿意度提升',
         sentence: 'Employee satisfaction has improved significantly this year.',
         sentenceZh: '員工滿意度今年顯著提升。',
         scenario: 'meeting',
@@ -729,8 +729,8 @@ export const greenPractice: Record<string, UnitPractice> = {
     passage: [
       {
         id: 'green-6-p1',
-        head: 'Mixed listening',
-        meaning: '綜合聽力',
+        head: 'Shuttle departure',
+        meaning: '詢問機場接駁車發車時間',
         sentence: 'Could you tell me when the next shuttle bus leaves for the airport?',
         sentenceZh: '能否告訴我下一班往機場的接駁車何時出發？',
         scenario: 'travel',

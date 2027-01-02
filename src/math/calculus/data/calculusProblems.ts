@@ -408,7 +408,7 @@ export const CALCULUS_PROBLEMS: CalculusProblem[] = [
       '收斂，因為 p = 2 > 1',
       '發散（調和級數）',
       '條件收斂',
-      'p = 2 時比值 L = 1，無結論',
+      'p = 2 時比值 L = 1，因此級數發散',
     ],
     correctIndex: 0,
     explanation: 'p-級數 Σ 1/n^p 在 p > 1 時收斂，p ≤ 1 時發散。此處 p = 2。教學練習，非正式考試通過保證。',
@@ -471,7 +471,7 @@ export const CALCULUS_PROBLEMS: CalculusProblem[] = [
     options: [
       '收斂：∫_1^∞ x^{-3} dx 有限',
       '發散：積分無限',
-      '比值 L = 1，無結論',
+      '比值 L = 1，因此級數發散',
       '只能用根值檢定',
     ],
     correctIndex: 0,
@@ -535,7 +535,7 @@ export const CALCULUS_PROBLEMS: CalculusProblem[] = [
     difficulty: 0.55,
     options: [
       'y\' = -3/4',
-      'y\' = 3/4（把 y 當常數）',
+      'y\' = 3/4（移項時漏掉負號）',
       'y\' = -4/3',
       'y\' = 0，因為圓的切線水平',
     ],

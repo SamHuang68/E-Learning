@@ -153,7 +153,7 @@ export const PythagorasLab: React.FC = () => {
           </div>
         </div>
       </div>
-      <Measure name={['面積證明｜比較兩股之和與斜邊正方形', 'Area proof · compare the sum with the largest square']} rows={[['a²',areaA],['b²',areaB],['a² + b²',areaA+areaB],['c²',areaC]]} unit="" />
+      <Measure name={copy('面積證明｜比較兩股之和與斜邊正方形', 'Area proof · compare the sum with the largest square')} rows={[['a²',areaA],['b²',areaB],['a² + b²',areaA+areaB],['c²',areaC]]} unit="" />
     </div>
   )
 }

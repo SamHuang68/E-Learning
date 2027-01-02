@@ -264,7 +264,7 @@ export const G5_DATA: MathGradeInfo = {
           strand: 'geometry',
           type: 'fill',
           difficulty: 2,
-          question: '一個長方體水槽，長 20 公分、寬 15 公分、高 10 公分，其容積為多少立方公分（cm³）？',
+          question: '一個長方體水槽的內部長 20 公分、寬 15 公分、高 10 公分，其容積為多少立方公分（cm³）？',
           answer: 3000,
           solution: '體積 = $20 \\times 15 \\times 10 = 3000\\text{ cm}^3$。',
         },

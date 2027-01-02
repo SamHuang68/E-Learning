@@ -56,7 +56,7 @@ export const jaScenarios: ScenarioScript[] = [
       {
         prompt: '同事問你今天是否能完成。',
         options: [
-          { text: '今日中は少し難しそうです。', register: '丁寧', correct: true },
+          { text: '今日中に仕上げるのは少し難しそうです。', register: '丁寧', correct: true },
           { text: '無理。', register: '過短', correct: false },
           { text: 'あなたがやって。', register: '推責', correct: false },
         ],
@@ -88,7 +88,7 @@ export const jaScenarios: ScenarioScript[] = [
         prompt: '上司問目前狀況。',
         options: [
           { text: '現在、全体の七割ほど完了しております。', register: '謙讓', correct: true },
-          { text: 'だいたい終わってます。', register: '普通', correct: false },
+          { text: 'だいたい終わってます。', register: '口語丁寧，進度不明', correct: false },
           { text: '見れば分かります。', register: '失禮', correct: false },
         ],
       },

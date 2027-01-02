@@ -307,7 +307,7 @@ export const BalanceScaleSolver: React.FC = () => {
           </div>
         </div>
       </div>
-      <Measure name={['天平兩側的重量', 'Weight on each side']} rows={[[['左側','Left'],totalLeftWeight],[['右側','Right'],totalRightWeight]]} unit="" />
+      <Measure name={copy('天平兩側的重量', 'Weight on each side')} rows={[[copy('左側','Left'),totalLeftWeight],[copy('右側','Right'),totalRightWeight]]} unit="" />
     </div>
   )
 }

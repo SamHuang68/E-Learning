@@ -213,7 +213,7 @@ const QUESTION_EXPLANATION: Readonly<Record<string, string>> = {
     'The code is released only if the licensor enters liquidation, declares bankruptcy, or fails to provide bug patches for ninety consecutive calendar days.',
   'Under the revised CIF terms, what additional responsibility does the seller take on?':
     'The seller assumes the freight charges and marine insurance until the shipment reaches the Port of Hamburg.',
-  "What document must the client's customs broker receive before next Tuesday?":
+  "Which documents must the client's customs broker receive before the vessel docks next Tuesday?":
     'The customs broker needs the certified Certificate of Origin and finalized commercial invoice before the vessel docks next Tuesday.',
   'Why does the passenger receive a complimentary upgrade?':
     'The passenger receives the complimentary upgrade because he is an Executive Gold member.',

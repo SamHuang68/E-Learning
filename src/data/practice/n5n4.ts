@@ -70,9 +70,9 @@ export const n5n4Practice: Record<string, UnitPractice> = {
         head: '大学での自己紹介',
         meaning: '大學自我介紹',
         sentence:
-          'はじめまして、李です。中国から来ました。日本語を勉強しています。よろしくお願いします。',
+          'はじめまして、李です。中国から来ました。この大学で日本語を勉強しています。よろしくお願いします。',
         sentenceZh:
-          '初次見面，我姓李。從中國來。正在學日語。請多關照。',
+          '初次見面，我姓李。從中國來，正在這所大學學日文。請多關照。',
         scenario: '新同學',
         register: 'polite',
       },
@@ -203,8 +203,8 @@ export const n5n4Practice: Record<string, UnitPractice> = {
     passage: [
       {
         id: 'n5n4-2-p1',
-        head: '家族の紹介',
-        meaning: '介紹家人',
+        head: '五人家族の紹介',
+        meaning: '介紹五口之家的成員',
         sentence:
           'わたしの家族は五人です。父と母と、兄と妹がいます。みんな元気です。',
         sentenceZh: '我家有五個人。有父母、哥哥和妹妹。大家都很好。',
@@ -213,8 +213,8 @@ export const n5n4Practice: Record<string, UnitPractice> = {
       },
       {
         id: 'n5n4-2-p2',
-        head: '写真を見せる',
-        meaning: '給人看照片',
+        head: '家族写真の中の位置',
+        meaning: '說明家人在照片中的位置',
         sentence:
           'これは家族の写真です。左が父で、右が母です。真ん中がわたしです。',
         sentenceZh: '這是全家福。左邊是父親，右邊是母親。中間是我。',
@@ -608,8 +608,8 @@ export const n5n4Practice: Record<string, UnitPractice> = {
     passage: [
       {
         id: 'n5n4-5-p1',
-        head: '旅行の計画',
-        meaning: '旅行計畫',
+        head: '来月の大阪旅行の計画',
+        meaning: '下個月的大阪旅行計畫',
         sentence:
           '来月、大阪へ旅行します。新幹線で行って、二泊三日です。友達と一緒に行きます。',
         sentenceZh: '下個月去大阪旅行。搭新幹線，住兩晚三天。和朋友一起去。',
@@ -804,7 +804,7 @@ export const n5n4Practice: Record<string, UnitPractice> = {
         id: 'n5n4-6-g4',
         head: 'もう〜ました／まだ〜ていません',
         meaning: '已經〜了／還沒〜',
-        sentence: 'もう帰りましたか。いいえ、まだです。',
+        sentence: 'もう帰りましたか。いいえ、まだ帰っていません。',
         sentenceZh: '已經回去了嗎？還沒。',
         scenario: '職場',
         register: 'polite',

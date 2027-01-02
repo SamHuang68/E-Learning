@@ -367,9 +367,9 @@ const PHYSICS_UNIT_EN: Record<string, UnitCopy> = {
 const PHYSICS_QUESTION_EN: Record<string, QuestionCopy> = {
   g7_u1_q1: {
     title: 'Ruler Reading and Smallest Division',
-    question: 'A student records a pencil length as $15.48\\text{ cm}$. What is the ruler\'s smallest scale division?',
+    question: 'Estimating one digit beyond the smallest ruler division, a student records a pencil length of $15.48\\text{ cm}$. What is the ruler\'s smallest scale division?',
     options: ['A. 1 metre', 'B. 1 centimetre', 'C. 1 millimetre (0.1 cm)', 'D. 0.01 centimetre'],
-    solution: 'Solution: In $15.48\\text{ cm}$, $15.4\\text{ cm}$ is certain and the final digit 8 is estimated. The smallest division is therefore the preceding place, $0.1\\text{ cm}=1\\text{ mm}$. Choose C.',
+    solution: 'Solution: In $15.48\\text{ cm}$, $15.4\\text{ cm}$ is read directly and the final digit 8 is estimated. The smallest division is therefore the preceding place, $0.1\\text{ cm}=1\\text{ mm}$. Choose C.',
     hint: 'The final digit is estimated; the preceding place is the smallest division.',
     competency: 'J-A1: Read instrument scales correctly and record one estimated digit.',
   },
@@ -383,7 +383,7 @@ const PHYSICS_QUESTION_EN: Record<string, QuestionCopy> = {
   },
   g7_u3_q1: {
     title: 'Final Temperature at Thermal Equilibrium',
-    question: 'Mix $100\\text{ g}$ of water at $80^\\circ\\text C$ with $200\\text{ g}$ at $20^\\circ\\text C$ in an insulated cup. With no heat loss, what is the equilibrium temperature?',
+    question: 'Mix $100\\text{ g}$ of water at $80^\\circ\\text C$ with $200\\text{ g}$ at $20^\\circ\\text C$ in an insulated cup of negligible heat capacity. With no heat loss, what is the equilibrium temperature?',
     options: ['A. $30^\\circ\\text C$', 'B. $40^\\circ\\text C$', 'C. $50^\\circ\\text C$', 'D. $60^\\circ\\text C$'],
     solution: 'Solution: Let the final temperature be $T$. Heat lost equals heat gained: $100(80-T)=200(T-20)$. Thus $3T=120$ and $T=40^\\circ\\text C$. Choose B.',
     hint: 'Set heat lost equal to heat gained: $m_1(T_1-T)=m_2(T-T_2)$.',
@@ -574,7 +574,7 @@ const PHYSICS_QUESTION_EN: Record<string, QuestionCopy> = {
   },
   g12_u2_q1: {
     title: 'Double-Slit Fringe Spacing',
-    question: 'For slit separation $d=0.2\\text{ mm}$, screen distance $L=1.0\\text m$, and wavelength $\\lambda=600\\text{ nm}$, what is the spacing of adjacent bright fringes?',
+    question: 'For slit separation $d=0.2\\text{ mm}$, screen distance $L=1.0\\text m$, and wavelength $\\lambda=600\\text{ nm}$, what is the approximate spacing of adjacent bright fringes near the centre of the screen?',
     options: ['A. 0.3 mm', 'B. 1.5 mm', 'C. 3.0 mm', 'D. 6.0 mm'],
     solution: 'Solution: $\\Delta y=\\frac{(6\\times10^{-7})(1)}{0.2\\times10^{-3}}=3.0\\times10^{-3}\\text m=3.0\\text{ mm}$. Choose C.',
     hint: 'Use $\\Delta y=\\lambda L/d$.',
@@ -707,7 +707,7 @@ const PHYSICS_MOCK_QUESTION_EN: Record<string, QuestionCopy> = {
   },
   mock_cap_q2: {
     title: 'Equilibrium Temperature of Mixed Water',
-    question: 'Mix $200\\text{ g}$ of water at $70^\\circ\\text C$ with $300\\text{ g}$ at $20^\\circ\\text C$ in an insulated cup. What is the equilibrium temperature?',
+    question: 'Mix $200\\text{ g}$ of water at $70^\\circ\\text C$ with $300\\text{ g}$ at $20^\\circ\\text C$ in an insulated cup of negligible heat capacity. What is the equilibrium temperature?',
     options: ['A. $35^\\circ\\text C$', 'B. $40^\\circ\\text C$', 'C. $45^\\circ\\text C$', 'D. $50^\\circ\\text C$'],
     solution: 'Solution: $200(70-T)=300(T-20)$, so $5T=200$ and $T=40^\\circ\\text C$. Choose B.',
     competency: 'J-A2: Solve a heat-balance equation.',

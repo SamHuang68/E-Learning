@@ -15,6 +15,8 @@ import { CS_MOCK_EXAMS } from '../cs/data/mockExams'
 import { CALCULUS_PROBLEMS } from '../math/calculus/data/calculusProblems'
 import { kanaPairs } from '../data/kana'
 import { DOUBLE_PASSAGE_SETS } from '../toeic/data/doublePassages'
+import { CHINESE_GRAMMAR_SIGNALS } from '../chinese/data/grammarSignals'
+import { SYNONYM_ITEMS } from '../chinese/data/synonyms'
 import { MEASURE_WORDS } from '../chinese/data/measureWords'
 import { jaPracticeContent } from '../data/practiceContent'
 import { toeicPracticeContent } from '../toeic/data/practiceContent'
@@ -164,6 +166,10 @@ describe('專屬題圖與題庫對照', () => {
       keys.add('calc:'+q.id)
       if (q.options) expect(q.options[q.correctIndex!]).toBeTruthy()
     }
+    for (const item of [...CHINESE_GRAMMAR_SIGNALS, ...SYNONYM_ITEMS]) {
+      keys.add('zh:' + item.id)
+      expect(plates['zh:' + item.id]).toBeDefined()
+    }
     for (const item of MEASURE_WORDS) {
       keys.add('zh:'+item.id)
       expect(item.quiz.options[item.quiz.correctIndex]).toBe(item.classifierZh)
@@ -199,4 +205,15 @@ describe('專屬題圖與題庫對照', () => {
     expect(q.options![Number(q.answer)]).toContain('逆時針，向上吸引力')
     expect(q.solution).toContain('逆時針')
   })
+})
+
+it('甲烷、氨、水的氫原子及孤電子對數符合分子式', () => {
+  const svg = renderToStaticMarkup(<ProblemPlate code="chemistry:g11_u9_q2" label="分子形狀" />)
+  const groups = svg.split('data-molecule="').slice(1)
+  expect(groups).toHaveLength(3)
+  for (const [i, id] of ['CH4', 'NH3', 'H2O'].entries()) {
+    expect(groups[i].startsWith(id + '"')).toBe(true)
+    expect(groups[i].match(/>H<\/text>/g)).toHaveLength(4 - i)
+    expect(groups[i].match(/<circle /g) ?? []).toHaveLength(2 * i)
+  }
 })

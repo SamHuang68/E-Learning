@@ -315,7 +315,7 @@ export const VseprGeometryLab: React.FC = () => {
           {/* 鍵結對 (BP) */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.74rem', fontWeight: 600, marginBottom: '0.15rem' }}>
-              <span>{copy('$\\sigma$ 鍵結電子對（BP）：', '$\\sigma$ Bonding Pairs (BP):')}</span>
+              <span>{copy('σ 鍵結電子對（BP）：', 'σ Bonding Pairs (BP):')}</span>
               <strong style={{ color: '#10b981', fontFamily: 'monospace' }}>{copy(`${bp} 對`, `${bp} pairs`)}</strong>
             </div>
             <input
