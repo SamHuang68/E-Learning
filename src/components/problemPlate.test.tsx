@@ -206,3 +206,14 @@ describe('專屬題圖與題庫對照', () => {
     expect(q.solution).toContain('逆時針')
   })
 })
+
+it('甲烷、氨、水的氫原子及孤電子對數符合分子式', () => {
+  const svg = renderToStaticMarkup(<ProblemPlate code="chemistry:g11_u9_q2" label="分子形狀" />)
+  const groups = svg.split('data-molecule="').slice(1)
+  expect(groups).toHaveLength(3)
+  for (const [i, id] of ['CH4', 'NH3', 'H2O'].entries()) {
+    expect(groups[i].startsWith(id + '"')).toBe(true)
+    expect(groups[i].match(/>H<\/text>/g)).toHaveLength(4 - i)
+    expect(groups[i].match(/<circle /g) ?? []).toHaveLength(2 * i)
+  }
+})
