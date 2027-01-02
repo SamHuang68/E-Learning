@@ -65,7 +65,7 @@ export const CS_MOCK_EXAMS: Record<'midterm' | 'final', CsMockExam> = {
           '最高符號位元 (MSB) 變成 1 (結果變成負數)',
           '最高符號位元維持 0 (結果維持正數)',
           '所有位元全部變為 0',
-          '結果絕對值小於任一運算元',
+          '最低有效位元為 1，表示結果是奇數',
         ],
         answer: 0,
         solution: [

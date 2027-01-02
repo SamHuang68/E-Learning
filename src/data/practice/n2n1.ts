@@ -104,8 +104,8 @@ export const n2n1Practice: Record<string, UnitPractice> = {
       },
       {
         id: 'n2n1-1-g2',
-        head: 'いる → おる（謙讓）',
-        meaning: '在 → 在（謙讓語）',
+        head: '応接室におります（謙譲語Ⅱ）',
+        meaning: '我在會客室（自謙）',
         sentence: 'ただいま、応接室におります。',
         sentenceZh: '我目前在會客室。',
         scenario: '電話',
@@ -198,8 +198,8 @@ export const n2n1Practice: Record<string, UnitPractice> = {
     passage: [
       {
         id: 'n2n1-2-p1',
-        head: '会議での提案',
-        meaning: '會議提案',
+        head: '納期を一週間延ばす提案',
+        meaning: '提議延後交期一週以提升品質',
         sentence:
           '一点、ご提案させていただきたいことがございます。納期を一週間延ばしていただければ、品質をより高めることが可能かと存じます。',
         sentenceZh: '有一點想提案。若能延後交期一週，應可提升品質。',
@@ -251,9 +251,9 @@ export const n2n1Practice: Record<string, UnitPractice> = {
         head: '〜可能かと思います',
         meaning: '我想應該可以〜（婉曲）',
         sentence: '来週までに対応可能かと思います。',
-        sentenceZh: '我想下週前應可對應。',
+        sentenceZh: '我想到下週應該能處理。',
         scenario: '商務',
-        register: 'business',
+        register: 'polite',
       },
       {
         id: 'n2n1-2-g4',
@@ -262,7 +262,7 @@ export const n2n1Practice: Record<string, UnitPractice> = {
         sentence: 'ご返信いただければ幸いです。',
         sentenceZh: '若蒙回信將不勝感激。',
         scenario: '商務',
-        register: 'polite',
+        register: 'kenjougo',
       },
     ],
   },
@@ -343,11 +343,11 @@ export const n2n1Practice: Record<string, UnitPractice> = {
       },
       {
         id: 'n2n1-3-p2',
-        head: '議論の展開',
-        meaning: '論述展開',
+        head: 'エネルギー政策の見直し',
+        meaning: '重新檢討能源政策',
         sentence:
-          '前提として、気候変動は事実である。換言すれば、従来型のエネルギー政策は見直しを余儀なくされる。即ち、再生可能エネルギーへの転換が急務だ。',
-        sentenceZh: '前提是氣候變遷是事實。換句話說，傳統能源政策不得不重新檢視。亦即，轉向再生能源是當務之急。',
+          '気候変動に対応するため、従来のエネルギー政策を見直す必要がある。なかでも、再生可能エネルギーへの転換が急務だ。',
+        sentenceZh: '為了因應氣候變遷，有必要重新檢討以往的能源政策。其中，轉向再生能源是當務之急。',
         scenario: '演講',
         register: 'polite',
       },
@@ -478,8 +478,8 @@ export const n2n1Practice: Record<string, UnitPractice> = {
       },
       {
         id: 'n2n1-4-p2',
-        head: '結果の記述',
-        meaning: '結果描述',
+        head: '生産性の変化とその要因',
+        meaning: '生產力的變化與可能原因',
         sentence:
           '分析の結果、リモートワーク実施後、生産性は平均15パーセント向上した。これは、通勤時間の削減が要因であると考えられる。',
         sentenceZh: '分析結果，實施遠距工作後生產力平均提升15%。認為通勤時間減少是因素。',
@@ -603,8 +603,8 @@ export const n2n1Practice: Record<string, UnitPractice> = {
     passage: [
       {
         id: 'n2n1-5-p1',
-        head: '主張の提示',
-        meaning: '提出主張',
+        head: '最低賃金引き上げへの支持',
+        meaning: '支持調高最低工資',
         sentence:
           '私は、最低賃金の引き上げを支持する。その根拠は、労働者の生活水準向上と経済活性化にある。データも、この方向性を支持している。',
         sentenceZh: '我支持提高最低薪資。根據在於提升勞工生活水準與活化經濟。資料也支持此方向。',
@@ -623,8 +623,8 @@ export const n2n1Practice: Record<string, UnitPractice> = {
       },
       {
         id: 'n2n1-5-p3',
-        head: '結論の導出',
-        meaning: '導出結論',
+        head: '早期実施と企業への配慮',
+        meaning: '主張儘早實施並兼顧企業處境',
         sentence:
           '以上の議論を踏まえ、早期の実施が望ましい。ただし、企業への配慮も忘れてはならない。双方の妥協点を模索すべきである。',
         sentenceZh: '綜上討論，宜早日實施。但不可忘記對企業的顧慮。應尋求雙方妥協點。',
@@ -748,8 +748,8 @@ export const n2n1Practice: Record<string, UnitPractice> = {
       },
       {
         id: 'n2n1-6-p2',
-        head: '上級文法の統合',
-        meaning: '進階文法整合',
+        head: '経済成長と環境保護の両立',
+        meaning: '兼顧經濟成長與環境保護',
         sentence:
           '経済成長を維持しつつ、環境保護を図る必要がある。換言すれば、持続可能な発展こそが、我々が目指すべき方向性に他ならない。',
         sentenceZh: '在維持經濟成長的同時，須謀求環境保護。換句話說，永續發展正是我們應追求的方向。',
@@ -758,8 +758,8 @@ export const n2n1Practice: Record<string, UnitPractice> = {
       },
       {
         id: 'n2n1-6-p3',
-        head: '総合問題演習',
-        meaning: '綜合問題演練',
+        head: '長い議論の末の合意',
+        meaning: '長期討論後達成雙贏共識',
         sentence:
           '本件をめぐる議論は長引いたが、ついに合意に至った。総合的に見れば、双方にとってメリットのある結論と言えるだろう。',
         sentenceZh: '圍繞此案的討論拖了很久，終於達成共識。綜合來看，可說是對雙方都有利的結論。',

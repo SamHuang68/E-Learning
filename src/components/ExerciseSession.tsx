@@ -176,7 +176,9 @@ export function ExerciseSession({
   const hidePromptZhBeforeAnswer =
     exercise.kind === 'recognize' ||
     exercise.kind === 'listenSelect' ||
-    exercise.kind === 'passageQuiz'
+    exercise.kind === 'passageQuiz' ||
+    (exercise.lang === 'en' && exercise.promptZh === exercise.card.sentence &&
+      (exercise.kind === 'fillBlank' || exercise.kind === 'orderWords' || exercise.kind === 'meaningToHead'))
   const showPromptZh =
     Boolean(exercise.promptZh) && (!hidePromptZhBeforeAnswer || feedback !== null)
 

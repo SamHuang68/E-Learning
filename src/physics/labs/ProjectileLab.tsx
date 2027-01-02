@@ -85,7 +85,7 @@ export const ProjectileLab: React.FC = () => {
             <span>🚀</span> 斜向拋體與運動學實驗室 (Projectile Motion Lab)
           </h3>
           <p className="lab-desc" style={{ margin: 0, fontSize: '0.78rem', color: 'var(--muted)', lineHeight: 1.4 }}>
-            運動獨立性：水平方向等速度運動 ($v_x = v_0 \cos\theta$)，鉛直方向等加速度運動 ($a_y = -g$)。
+            運動獨立性：水平方向等速度運動 (vₓ = v₀ cos θ)，鉛直方向等加速度運動 (a<sub>y</sub> = −g)。
           </p>
         </div>
       </div>
@@ -155,7 +155,7 @@ export const ProjectileLab: React.FC = () => {
               <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#38bdf8', display: 'inline-block' }} />
               2D 向量軌跡模擬視口
             </span>
-            <span style={{ fontFamily: 'monospace' }}>$t = {currentTime.toFixed(2)}$s / {flightTime.toFixed(2)}s</span>
+            <span style={{ fontFamily: 'monospace' }}>t = {currentTime.toFixed(2)} s / {flightTime.toFixed(2)} s</span>
           </div>
 
           <svg
@@ -372,7 +372,7 @@ export const ProjectileLab: React.FC = () => {
           {/* 初速度滑桿 */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.74rem', fontWeight: 600, marginBottom: '0.15rem' }}>
-              <span>初速度 $v_0$：</span>
+              <span>初速度 v₀：</span>
               <strong style={{ color: '#2563eb', fontFamily: 'monospace' }}>{v0} m/s</strong>
             </div>
             <input
@@ -391,7 +391,7 @@ export const ProjectileLab: React.FC = () => {
           {/* 發射仰角滑桿 */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.74rem', fontWeight: 600, marginBottom: '0.15rem' }}>
-              <span>發射仰角 $\theta$：</span>
+              <span>發射仰角 θ：</span>
               <strong style={{ color: '#2563eb', fontFamily: 'monospace' }}>{angleDeg}°</strong>
             </div>
             <input
@@ -410,7 +410,7 @@ export const ProjectileLab: React.FC = () => {
           {/* 時間動態探針滑桿 */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.74rem', fontWeight: 600, marginBottom: '0.15rem' }}>
-              <span>動態時間探針 $t$：</span>
+              <span>動態時間探針 t：</span>
               <strong style={{ color: '#f43f5e', fontFamily: 'monospace' }}>{currentTime.toFixed(2)} s</strong>
             </div>
             <input
@@ -429,7 +429,7 @@ export const ProjectileLab: React.FC = () => {
           {/* 重力加速度環境快速切換 */}
           <div>
             <div style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--muted)', marginBottom: '0.2rem' }}>
-              重力加速度場 $g$：
+              重力加速度場 g：
             </div>
             <div style={{ display: 'flex', gap: '0.25rem' }}>
               <button
@@ -486,7 +486,7 @@ export const ProjectileLab: React.FC = () => {
               <strong style={{ color: '#10b981', fontFamily: 'monospace' }}>{range.toFixed(2)} m</strong>
             </div>
             <div style={{ borderTop: '1px dashed var(--line)', paddingTop: '0.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ color: '#8b5cf6' }}>探針瞬時速率 $v(t)$：</span>
+              <span style={{ color: '#8b5cf6' }}>探針瞬時速率 v(t)：</span>
               <strong style={{ color: '#8b5cf6', fontFamily: 'monospace' }}>{curV.toFixed(1)} m/s</strong>
             </div>
           </div>

@@ -338,8 +338,8 @@ export const n3Practice: Record<string, UnitPractice> = {
     passage: [
       {
         id: 'n3-3-p1',
-        head: '意見を述べる',
-        meaning: '陳述意見',
+        head: 'リモートワークの継続を支持する',
+        meaning: '支持繼續遠距工作',
         sentence:
           '私はリモートワークを続けるべきだと思います。通勤時間が短くなるからです。生産性も上がるためです。',
         sentenceZh: '我認為應該繼續遠距工作。因為通勤時間變短，生產力也會提高。',
@@ -348,8 +348,8 @@ export const n3Practice: Record<string, UnitPractice> = {
       },
       {
         id: 'n3-3-p2',
-        head: '理由を説明する',
-        meaning: '說明理由',
+        head: '午後に休む理由を説明する',
+        meaning: '說明下午請假的原因',
         sentence:
           '今日休むのは、体調が悪いからです。病院に行く必要があるため、午後はお休みをいただきます。',
         sentenceZh: '今天請假是因為身體不舒服。需要去醫院，下午請假。',
@@ -358,8 +358,8 @@ export const n3Practice: Record<string, UnitPractice> = {
       },
       {
         id: 'n3-3-p3',
-        head: '賛成と反対',
-        meaning: '贊成與反對',
+        head: '反対意見を認めた上での賛成',
+        meaning: '理解反對意見後仍表贊成',
         sentence:
           '賛成です。コストが下がるからです。反対の意見も理解できますが、長期的な利益のためだと考えます。',
         sentenceZh: '贊成。因為成本會降低。雖理解反對意見，但認為是為了長期利益。',
@@ -518,8 +518,8 @@ export const n3Practice: Record<string, UnitPractice> = {
       },
       {
         id: 'n3-4-g3',
-        head: '行く → 伺う（謙讓）',
-        meaning: '去 → 拜訪（謙讓語）',
+        head: 'お宅に伺う',
+        meaning: '前往對方家中拜訪（自謙）',
         sentence: '午後、お宅に伺います。',
         sentenceZh: '下午拜訪府上。（普通：行く → 謙讓：伺う）',
         scenario: '客戶',
@@ -738,8 +738,8 @@ export const n3Practice: Record<string, UnitPractice> = {
     passage: [
       {
         id: 'n3-6-p1',
-        head: '中級文法のまとめ',
-        meaning: '中級文法總整',
+        head: '試験に合格しても復習は必要',
+        meaning: '考試及格後仍須複習',
         sentence:
           '毎日勉強した。それに、オンライン授業も受けた。そのため、試験に合格できた。しかし、まだ復習は必要だ。',
         sentenceZh: '每天學習。而且上了線上課。因此考試合格。但還需要複習。',
@@ -751,8 +751,8 @@ export const n3Practice: Record<string, UnitPractice> = {
         head: 'プロジェクト報告',
         meaning: '專案報告',
         sentence:
-          '進捗は順調です。一方で、予算が少し超過しています。つまり、来週、追加の見積もりが必要です。',
-        sentenceZh: '進度順利。另一方面，預算稍微超支。也就是說，下週需要追加報價。',
+          '進捗は順調です。一方で、予算を少し超過しています。そのため、来週、追加の見積もりが必要です。',
+        sentenceZh: '進度順利，但預算稍微超支。因此，下週需要追加報價。',
         scenario: '會議',
         register: 'business',
       },
@@ -779,8 +779,8 @@ export const n3Practice: Record<string, UnitPractice> = {
       },
       {
         id: 'n3-6-g2',
-        head: 'しかし（逆接）',
-        meaning: '但是／然而',
+        head: 'しかし、結果は良くなかった（逆接）',
+        meaning: '然而結果並不好（轉折）',
         sentence: '努力した。しかし、結果は良くなかった。',
         sentenceZh: '努力了。但結果不好。',
         scenario: '職場',

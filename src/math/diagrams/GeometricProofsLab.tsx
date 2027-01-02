@@ -100,7 +100,7 @@ export const GeometricProofsLab: React.FC = () => {
 
           {isOptimal && (
             <div className="optimal-banner">
-              {copy('🎯 當 $a = b = 5$ 時，垂線剛好重合於圓半徑，$AM = GM = 5.00$（等號成立）！', '🎯 When $a = b = 5$, the perpendicular coincides with the radius, so $AM = GM = 5.00$ and equality holds.')}
+              {copy('🎯 當 a = b = 5 時，垂線剛好重合於圓半徑，AM = GM = 5.00（等號成立）！', '🎯 When a = b = 5, the perpendicular coincides with the radius, so AM = GM = 5.00 and equality holds.')}
             </div>
           )}
         </div>
@@ -108,7 +108,7 @@ export const GeometricProofsLab: React.FC = () => {
         {/* 互動控制與無字證明解析 */}
         <div className="proof-controls-panel">
           <div className="slider-container">
-            <label>{copy('拖曳直徑分割比 ($a$ vs $b$)：', 'Drag the diameter division ($a$ vs $b$):')}</label>
+            <label>{copy('拖曳直徑分割比 (a vs b)：', 'Drag the diameter division (a vs b):')}</label>
             <input
               type="range"
               aria-label={copy('直徑分割比', 'Diameter division ratio')}
@@ -131,7 +131,7 @@ export const GeometricProofsLab: React.FC = () => {
               <strong className="blue-val">{am}</strong>
             </div>
             <div className="val-row">
-              <span>{copy('幾何平均 GM = √ab（垂線）：', 'Geometric mean GM = √ab (perpendicular):')}</span>
+              <span>{copy('幾何平均 GM = √(ab)（垂線）：', 'Geometric mean GM = √(ab) (perpendicular):')}</span>
               <strong className="red-val">{gm}</strong>
             </div>
             <div className="val-row diff-row">
@@ -142,11 +142,11 @@ export const GeometricProofsLab: React.FC = () => {
 
           <div className="proof-explanation-box">
             <h5>{copy('💡 無字證明原理：', '💡 Why the visual proof works:')}</h5>
-            <p>{preset.proofExplanation}</p>
+            <p><MathFormula math={preset.proofExplanation} /></p>
           </div>
         </div>
       </div>
-      <Measure name={['算術與幾何平均', 'Arithmetic and geometric means']} rows={[['a',valA],['b',valB],['AM',am],['GM',gm]]} unit="" />
+      <Measure name={copy('算術與幾何平均', 'Arithmetic and geometric means')} rows={[['a',valA],['b',valB],['AM',am],['GM',gm]]} unit="" />
     </div>
   )
 }

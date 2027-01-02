@@ -72,7 +72,7 @@ export const CHEMISTRY_QUESTION_EN_G12: Record<string, ChemistryQuestionCopy> = 
   },
   g12_u14_q2: {
     title: 'Quantifying the Common-Ion Effect',
-    question: 'At $25^\\circ\\text C$, $AgCl$ has $K_{sp}=1.8\\times10^{-10}$. What is its molar solubility in $0.10\\text{ M NaCl}$?',
+    question: 'At $25^\\circ\\text C$, $AgCl$ has $K_{sp}=1.8\\times10^{-10}$. Ignoring chloride complexation and activity corrections, what is its molar solubility in $0.10\\text{ M NaCl}$?',
     options: ['A. $1.34\\times10^{-5}\\text{ M}$', 'B. $1.8\\times10^{-9}\\text{ M}$', 'C. $1.8\\times10^{-10}\\text{ M}$', 'D. $0.10\\text{ M}$'],
     solution: 'Let solubility be $S\\ll0.10$. Then $[Ag^+]=S$ and $[Cl^-]\\approx0.10$, so $K_{sp}=S(0.10)=1.8\\times10^{-10}$ and $S=1.8\\times10^{-9}\\text{ M}$. Choose B.',
     hint: 'Use $S=K_{sp}/[Cl^-]$ because the common-ion concentration dominates.',

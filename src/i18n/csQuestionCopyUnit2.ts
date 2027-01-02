@@ -151,46 +151,29 @@ export const CS_QUESTION_COPY_UNIT_2: CsQuestionEnglishRegistry = {
         tags: ['Memory architecture', 'NUMA', 'SMP', 'UPI', 'Multiprocessor', 'Scheduling']
     },
     'cs-q-211': {
-        question: 'In PBFT, how many replicas $N$ are required to preserve safety and liveness in the presence of $f$ Byzantine replicas?',
-        options: ['$N \\ge 3f + 1$', '$N = f + 1$', '$N = 2f$', '$N > 0$ regardless of $f$'],
-        solution: [
-            "Two decision quorums must intersect in enough honest replicas even after accounting for $f$ Byzantine nodes.",
-            "$N \\ge 3f + 1$",
-            "PBFT requires $N \\ge 3f + 1$ replicas and a quorum of at least $2f + 1$ responses."
-        ],
-        explanation: 'The 3f+1 count protects safety against Byzantine equivocation, but replica count alone does not guarantee liveness during unbounded network delay; PBFT still needs an eventual-timing assumption.',
+        question: "Under the usual timing and communication assumptions of classic PBFT, how many replicas are minimally required to tolerate f Byzantine faults?",
+        options: ["N = 3f + 1", '$N = f + 1$', '$N = 2f$', '$N > 0$ regardless of $f$'],
+        solution: ["With 3f + 1 replicas, two quorums of size 2f + 1 overlap in at least f + 1 replicas.","At most f are faulty, leaving at least one correct replica in the intersection. For f = 1, two sets of three out of four overlap in at least two."],
+        explanation: "A quorum need not contain only correct replicas. Liveness also relies on eventual timing bounds.",
         tags: ['Distributed systems', 'PBFT', 'Byzantine fault tolerance', 'Consensus', 'Fault tolerance']
     },
     'cs-q-212': {
-        question: 'What do consistent hashing and virtual nodes improve over `Hash(key) % N` in a distributed cache or key-value store?',
-        options: [
-            'Keys and nodes share a ring; adding or removing one node remaps about $1/N$ of keys, while many virtual nodes smooth load across physical nodes.',
-            'They compress all data to zero bytes.',
-            'They eliminate hashing and scan every key linearly.',
-            'They require the database to use one disk.',
-        ],
-        solution: [
-            "Place both keys and node tokens on the same ring and inspect only the neighboring ownership interval after membership changes.",
-            "Keys and nodes share a ring; adding or removing one node remaps about $1/N$ of keys, while many virtual nodes smooth load across physical nodes.",
-            "Consistent hashing limits remapping to roughly 1/N and virtual nodes reduce skew and hot spots."
-        ],
-        explanation: 'Virtual nodes smooth ownership variance, but they neither replicate data nor cure a single hot key; balanced hash ranges can still carry highly uneven request rates.',
+        question: "Why assign several virtual positions to one physical node on a consistent hashing ring?",
+        options: ["Several ranges per node can reduce imbalance.","All keys receive exactly the same request rate.","Adding a node never moves data.","Each virtual position requires another machine."],
+        solution: ["Only ranges whose owner changes move when a node joins.","Owning multiple ranges reduces sensitivity to one oversized interval."],
+        explanation: "A single hot key may still require replication or traffic distribution.",
         tags: ['Distributed systems', 'Consistent hashing', 'Virtual nodes', 'Load balancing', 'Cache avalanche']
     },
     'cs-q-213': {
-        question: 'What problem does a Raft leader lease solve when a leader wants to serve a read from local memory?',
+        question: "How can a Raft system with leader leases safely serve linearizable local reads?",
         options: [
-            'After quorum heartbeats, a bounded lease interval ensures no other leader can be elected, so the current leader can serve local reads while preserving linearizability.',
+            "Establish a valid quorum-backed lease under bounded clock drift and wait for the required committed entries to be applied.",
             'It formats every database once per hour.',
             'It publishes every database password.',
             'It disables all read queries and permits only writes.',
         ],
-        solution: [
-            "Establish that the current leader still has exclusive quorum authority for the entire read interval.",
-            "After quorum heartbeats, a bounded lease interval ensures no other leader can be elected, so the current leader can serve local reads while preserving linearizability.",
-            "A valid leader lease replaces a per-read quorum round with a bounded timing guarantee, combining linearizable reads with low latency."
-        ],
-        explanation: 'A leader lease is only as safe as its bounded-clock and timing assumptions; after expiry or uncertain clock drift, a local read needs a fresh quorum-based authority check.',
+        solution: ["The lease and election rules must exclude another valid leader during the lease.","Read after the state machine catches up. Revalidate authority when the lease expires."],
+        explanation: "An old heartbeat response alone cannot establish freshness.",
         tags: ['Distributed systems', 'Raft', 'Leader lease', 'Linearizability', 'ReadIndex', 'Consensus']
     },
     'cs-q-214': {

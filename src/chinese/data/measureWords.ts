@@ -184,7 +184,7 @@ export const MEASURE_WORDS: MeasureWordItem[] = [
     quiz: {
       nounZh: '原子筆',
       meaningJa: 'ボールペン',
-      options: ['支', '隻', '條', '根'],
+      options: ['支', '隻', '條', '冊'],
       correctIndex: 0,
       explanationJa: 'ボールペンは「支」（一支原子筆）。動物は「隻」。学習用であり検定合格保証ではありません。',
       explanationZh: '筆、牙刷用「支」；動物用「隻」。教學練習，不是檢定通過保證。',
@@ -350,7 +350,7 @@ export const MEASURE_WORDS: MeasureWordItem[] = [
       { nounZh: '星星', pinyin: 'xīngxing', meaningJa: '星', samplePhraseZh: '一顆星星' },
     ],
     quiz: {
-      nounZh: '感冒藥',
+      nounZh: '感冒藥丸',
       meaningJa: '風邪薬',
       options: ['顆', '棵', '間', '輛'],
       correctIndex: 0,

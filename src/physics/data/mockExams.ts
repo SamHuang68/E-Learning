@@ -49,7 +49,7 @@ export const PHYSICS_MOCK_EXAMS: Record<string, PhysicsMockExam> = {
         strand: 'thermodynamics',
         type: 'choice',
         difficulty: 2,
-        question: '$200\\text{ g}$、$70^\\circ\\text{C}$ 之熱水與 $300\\text{ g}$、$20^\\circ\\text{C}$ 之冷水在絕熱杯中混合，達成平衡之溫度為何？',
+        question: '$200\\text{ g}$、$70^\\circ\\text{C}$ 之熱水與 $300\\text{ g}$、$20^\\circ\\text{C}$ 之冷水在絕熱杯中混合，忽略杯子的熱容量，達成平衡之溫度為何？',
         options: ['A. $35^\\circ\\text{C}$', 'B. $40^\\circ\\text{C}$', 'C. $45^\\circ\\text{C}$', 'D. $50^\\circ\\text{C}$'],
         answer: 1,
         solution: '【解析】$200(70 - T) = 300(T - 20) \\implies 140 - 2T = 3T - 60 \\implies 5T = 200 \\implies T = 40^\\circ\\text{C}$。故選 (B)。',

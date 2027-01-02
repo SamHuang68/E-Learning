@@ -153,10 +153,10 @@ export const MatrixTransformLab: React.FC = () => {
         {/* Canvas 畫布區 */}
         <div className="canvas-container">
           <div className="canvas-badges">
-            <span className="badge-i">{copy('🔴 基底 ', '🔴 Basis ')}î = ({a}, {c})</span>
-            <span className="badge-j">{copy('🟢 基底 ', '🟢 Basis ')}ĵ = ({b}, {d})</span>
+            <span className="badge-i">{copy('🔴 基底 ', '🔴 Basis ')}Aî = ({a}, {c})</span>
+            <span className="badge-j">{copy('🟢 基底 ', '🟢 Basis ')}Aĵ = ({b}, {d})</span>
             <span className={`badge-det ${det < 0 ? 'flipped' : ''}`}>
-              {copy('面積比例 ', 'Area scale ')}det(A) = {det} {det < 0 ? copy('（空間手性翻轉）', '(orientation reversed)') : ''}
+              {copy('有向面積倍率 ', 'Signed area scale ')}det(A) = {det} {det < 0 ? copy('（空間手性翻轉）', '(orientation reversed)') : ''}
             </span>
           </div>
 
@@ -184,7 +184,7 @@ export const MatrixTransformLab: React.FC = () => {
 
           <div className="sliders-stack">
             <div className="slider-row">
-              <label>{copy('î_x (a)：', 'î_x (a): ')}{a}</label>
+              <label>(Aî)<sub>x</sub> (a){copy('：', ': ')}{a}</label>
               <input
                 type="range"
                 aria-label={copy('矩陣係數 a，i 向量 x 分量', 'Matrix coefficient a, horizontal component of vector i')}
@@ -197,7 +197,7 @@ export const MatrixTransformLab: React.FC = () => {
               />
             </div>
             <div className="slider-row">
-              <label>{copy('ĵ_x (b)：', 'ĵ_x (b): ')}{b}</label>
+              <label>(Aĵ)<sub>x</sub> (b){copy('：', ': ')}{b}</label>
               <input
                 type="range"
                 aria-label={copy('矩陣係數 b，j 向量 x 分量', 'Matrix coefficient b, horizontal component of vector j')}
@@ -210,7 +210,7 @@ export const MatrixTransformLab: React.FC = () => {
               />
             </div>
             <div className="slider-row">
-              <label>{copy('î_y (c)：', 'î_y (c): ')}{c}</label>
+              <label>(Aî)<sub>y</sub> (c){copy('：', ': ')}{c}</label>
               <input
                 type="range"
                 aria-label={copy('矩陣係數 c，i 向量 y 分量', 'Matrix coefficient c, vertical component of vector i')}
@@ -223,7 +223,7 @@ export const MatrixTransformLab: React.FC = () => {
               />
             </div>
             <div className="slider-row">
-              <label>{copy('ĵ_y (d)：', 'ĵ_y (d): ')}{d}</label>
+              <label>(Aĵ)<sub>y</sub> (d){copy('：', ': ')}{d}</label>
               <input
                 type="range"
                 aria-label={copy('矩陣係數 d，j 向量 y 分量', 'Matrix coefficient d, vertical component of vector j')}
@@ -241,14 +241,14 @@ export const MatrixTransformLab: React.FC = () => {
             <h5>{copy('💡 行列式幾何意義：', '💡 Geometric meaning of the determinant:')}</h5>
             <p>
               {copy(
-                `藍色著色區域為原本 $1 \\times 1$ 的單位正方形，經過矩陣 $A$ 變換後形成的平行四邊形。其面積恰好為 $|\\det(A)| = |${det}|$！`,
-                `The shaded region is the parallelogram formed when matrix $A$ transforms the original $1 \\times 1$ unit square. Its area is exactly $|\\det(A)| = |${det}|$.`,
+                `藍色著色區域為原本 1 × 1 的單位正方形，經過矩陣 A 變換後形成的平行四邊形。其面積恰好為 |det(A)| = |${det}|！`,
+                `The shaded region is the parallelogram formed when matrix A transforms the original 1 × 1 unit square. Its area is exactly |det(A)| = |${det}|.`,
               )}
             </p>
           </div>
         </div>
       </div>
-      <Measure name={['單位正方形的面積變化', 'Area scaling of a unit square']} rows={[['1',1],['|det|',Math.abs(det)]]} unit="" />
+      <Measure name={copy('單位正方形的面積變化', 'Area scaling of a unit square')} rows={[['1',1],['|det|',Math.abs(det)]]} unit="" />
     </div>
   )
 }

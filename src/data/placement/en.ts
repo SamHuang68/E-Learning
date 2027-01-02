@@ -92,7 +92,7 @@ export const enPlacementQuestions: PlacementQuestion[] = [
   },
   {
     id: 'en-p-13',
-    prompt: 'The manager asked that the budget ___ revised.',
+    prompt: 'Use the mandative subjunctive. The manager asked that the budget ___ revised.',
     choices: ['be', 'is', 'was', 'being'],
     answer: 'be',
     tag: 'part5',
@@ -125,7 +125,7 @@ export const enPlacementQuestions: PlacementQuestion[] = [
   },
   {
     id: 'en-p-17',
-    prompt: 'Choose the most concise subject line for a delay notice.',
+    prompt: 'Choose a concise, professional subject line that identifies the delivery schedule as the topic of a delay notice.',
     choices: [
       'Delivery Schedule Update',
       'Hello about the thing we discussed',

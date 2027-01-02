@@ -343,8 +343,8 @@ export const goldPractice: Record<string, UnitPractice> = {
       },
       {
         id: 'gold-3-p2',
-        head: 'Contract clause',
-        meaning: '合約條款',
+        head: 'Quarterly evaluation',
+        meaning: '每季評估供應商表現',
         sentence: 'The evaluation of supplier performance occurs on a quarterly basis.',
         sentenceZh: '供應商績效評估每季進行一次。',
         scenario: 'email',
@@ -352,8 +352,8 @@ export const goldPractice: Record<string, UnitPractice> = {
       },
       {
         id: 'gold-3-p3',
-        head: 'Policy document',
-        meaning: '政策文件',
+        head: 'Record retention',
+        meaning: '財務紀錄至少保存七年',
         sentence: 'The retention of financial records is required for a minimum of seven years.',
         sentenceZh: '財務紀錄至少需保存七年。',
         scenario: 'office',
@@ -468,11 +468,11 @@ export const goldPractice: Record<string, UnitPractice> = {
         id: 'gold-4-p1',
         head: 'Implied criticism',
         meaning: '隱含批評',
-        sentence: "A: The report is… interesting. B: I'll revise the analysis section.",
-        sentenceZh: 'A：這份報告…很有意思。B：我會修訂分析部分。',
+        sentence: "A: The report is interesting, though I was hoping for a closer look at the data. B: I'll revise the analysis section.",
+        sentenceZh: 'A：這份報告很有意思，不過我原本期待能看到更深入的資料分析。B：我會修訂分析部分。',
         scenario: 'office',
         register: 'polite',
-        speakText: "The report is interesting. I'll revise the analysis section.",
+        speakText: "The report is interesting, though I was hoping for a closer look at the data. I'll revise the analysis section.",
       },
       {
         id: 'gold-4-p2',
@@ -608,8 +608,8 @@ export const goldPractice: Record<string, UnitPractice> = {
       },
       {
         id: 'gold-5-p2',
-        head: 'Cultural cue',
-        meaning: '文化線索',
+        head: 'Pause before replying',
+        meaning: '回答前停頓，需先諮詢團隊',
         sentence: 'When he paused before answering, I realized he needed time to consult his team.',
         sentenceZh: '他在回答前停頓，我意識到他需要時間與團隊商量。',
         scenario: 'client call',
@@ -732,8 +732,8 @@ export const goldPractice: Record<string, UnitPractice> = {
     passage: [
       {
         id: 'gold-6-p1',
-        head: 'Full review',
-        meaning: '全面複習',
+        head: 'Proposal to defer a vote',
+        meaning: '建議等資料齊全再表決',
         sentence: 'With respect, I suggest we defer the vote until we have complete data.',
         sentenceZh: '恕我直言，我建議在取得完整數據前延後投票。',
         scenario: 'meeting',

@@ -151,7 +151,7 @@ const SIGNAL_EN: Readonly<Record<string, SignalEnglish>> = {
   'signal-causative': {
     title: 'Causative verbs with the base form',
     trigger: 'Look for make, have, or let followed by an object and a verb blank.',
-    rule: 'When the object actively performs the action, choose the base verb, not to + verb.',
+    rule: 'Use have + person + base verb to assign a task. Have + person + -ing can also describe an ongoing activity.',
     explanation: 'Had is causative here. The assistant actively prepares the report, so the base form prepare is correct.',
     pitfall: 'When the object receives the action, use a past participle instead, as in had the car repaired.',
   },

@@ -15,6 +15,8 @@ import { CS_MOCK_EXAMS } from '../cs/data/mockExams'
 import { CALCULUS_PROBLEMS } from '../math/calculus/data/calculusProblems'
 import { kanaPairs } from '../data/kana'
 import { DOUBLE_PASSAGE_SETS } from '../toeic/data/doublePassages'
+import { CHINESE_GRAMMAR_SIGNALS } from '../chinese/data/grammarSignals'
+import { SYNONYM_ITEMS } from '../chinese/data/synonyms'
 import { MEASURE_WORDS } from '../chinese/data/measureWords'
 import { jaPracticeContent } from '../data/practiceContent'
 import { toeicPracticeContent } from '../toeic/data/practiceContent'
@@ -163,6 +165,10 @@ describe('專屬題圖與題庫對照', () => {
     for (const q of CALCULUS_PROBLEMS) {
       keys.add('calc:'+q.id)
       if (q.options) expect(q.options[q.correctIndex!]).toBeTruthy()
+    }
+    for (const item of [...CHINESE_GRAMMAR_SIGNALS, ...SYNONYM_ITEMS]) {
+      keys.add('zh:' + item.id)
+      expect(plates['zh:' + item.id]).toBeDefined()
     }
     for (const item of MEASURE_WORDS) {
       keys.add('zh:'+item.id)

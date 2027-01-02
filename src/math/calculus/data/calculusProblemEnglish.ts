@@ -123,7 +123,7 @@ export const CALCULUS_PROBLEM_ENGLISH: Readonly<Record<string, CalculusProblemDi
     title: 'p-Series: Σ 1/n^2',
     tierLabel: 'Series-Convergence Practice',
     questionText: 'Determine whether the p-series Σ_{n=1}^∞ 1/n^2 converges or diverges.',
-    options: ['Converges because p = 2 > 1', 'Diverges as a harmonic series', 'Converges conditionally', 'The ratio test gives L = 1 at p = 2, so it is inconclusive'],
+    options: ['Converges because p = 2 > 1', 'Diverges as a harmonic series', 'Converges conditionally', 'At p = 2, the ratio limit is 1, so the series diverges'],
     explanation: 'The p-series Σ1/n^p converges for p > 1 and diverges for p ≤ 1. Here p = 2. This teaching exercise does not guarantee an exam result.',
   },
   'calc-prob-series4': {
@@ -137,7 +137,7 @@ export const CALCULUS_PROBLEM_ENGLISH: Readonly<Record<string, CalculusProblemDi
     title: 'Integral Test: Σ 1/n^3',
     tierLabel: 'Series-Convergence Practice',
     questionText: 'Use the integral test to determine whether Σ_{n=1}^∞ 1/n^3 converges.',
-    options: ['Converges: ∫_1^∞ x^{-3} dx is finite', 'Diverges: the integral is infinite', 'The ratio is L = 1, so it is inconclusive', 'Only the root test can be used'],
+    options: ['Converges: ∫_1^∞ x^{-3} dx is finite', 'Diverges: the integral is infinite', 'The ratio limit is 1, so the series diverges', 'Only the root test can be used'],
     explanation: 'The function f(x)=x^{-3} is positive, continuous, and decreasing. Because ∫_1^∞x^{-3}dx = 1/2 is finite, the series converges. This teaching exercise does not guarantee an exam result.',
   },
   'calc-prob-series6': {
@@ -151,7 +151,7 @@ export const CALCULUS_PROBLEM_ENGLISH: Readonly<Record<string, CalculusProblemDi
     title: 'Circle: Find y\' at (3,4) from x^2 + y^2 = 25',
     tierLabel: 'Implicit-Differentiation Practice',
     questionText: 'Starting with x^2 + y^2 = 25, find y\' at (3, 4). This is a teaching exercise, not an official exam result.',
-    options: ['y\' = -3/4', 'y\' = 3/4 (incorrectly treating y as a constant)', 'y\' = -4/3', 'y\' = 0 because the circle’s tangent is horizontal'],
+    options: ['y\' = -3/4', 'y\' = 3/4 (missing the minus sign when rearranging)', 'y\' = -4/3', 'y\' = 0 because the circle’s tangent is horizontal'],
     explanation: 'Differentiate both sides with respect to x: 2x + 2y y\' = 0, so y\' = -x/y. At (3,4), this is -3/4. Treating y as a constant would give 2x=0, which is not implicit differentiation. This teaching exercise does not guarantee an exam result.',
   },
   'calc-prob-implicit2': {

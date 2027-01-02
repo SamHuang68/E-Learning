@@ -55,16 +55,16 @@ export const AlgebraTilesLab: React.FC = () => {
         {/* 幾何拼圖畫布 */}
         <div className="tiles-canvas-box">
           <div className="tiles-legend">
-            <span className="legend-item"><i className="color-x2" /> {copy('$x^2$ (大正方形)', '$x^2$ (large square)')}</span>
-            <span className="legend-item"><i className="color-x" /> {copy('$x$ (長條形)', '$x$ (rectangle)')}</span>
-            <span className="legend-item"><i className="color-1" /> {copy('$1$ (單位小正方形)', '$1$ (unit square)')}</span>
+            <span className="legend-item"><i className="color-x2" /> {copy('x² (大正方形)', 'x² (large square)')}</span>
+            <span className="legend-item"><i className="color-x" /> {copy('x (長條形)', 'x (rectangle)')}</span>
+            <span className="legend-item"><i className="color-1" /> {copy('1 (單位小正方形)', '1 (unit square)')}</span>
           </div>
 
           <div className="tiles-puzzle-container">
             {/* 上方寬度標註 */}
             {showDimensions && (
               <div className="dim-label top-dim">
-                {copy('長度', 'Length')} = $x + {preset.dimY}$
+                {copy('長度', 'Length')} = x + {preset.dimY}
               </div>
             )}
 
@@ -72,7 +72,7 @@ export const AlgebraTilesLab: React.FC = () => {
               {/* 左方高度標註 */}
               {showDimensions && (
                 <div className="dim-label left-dim">
-                  {copy('寬度', 'Width')} = $x + {preset.dimX}$
+                  {copy('寬度', 'Width')} = x + {preset.dimX}
                 </div>
               )}
 
@@ -80,14 +80,14 @@ export const AlgebraTilesLab: React.FC = () => {
               <div className="tile-assembly-quad">
                 {/* 1. 左上角：x^2 */}
                 <div className="tile-block tile-x2">
-                  <span>$x^2$</span>
+                  <span>x²</span>
                 </div>
 
                 {/* 2. 右上角：dimY 個 x (豎排長條) */}
                 <div className="tile-col-x">
                   {Array.from({ length: preset.dimY }).map((_, i) => (
                     <div key={`tx-${i}`} className="tile-block tile-x-vert">
-                      <span>$x$</span>
+                      <span>x</span>
                     </div>
                   ))}
                 </div>
@@ -96,7 +96,7 @@ export const AlgebraTilesLab: React.FC = () => {
                 <div className="tile-row-x">
                   {Array.from({ length: preset.dimX }).map((_, i) => (
                     <div key={`lx-${i}`} className="tile-block tile-x-horiz">
-                      <span>$x$</span>
+                      <span>x</span>
                     </div>
                   ))}
                 </div>
@@ -123,14 +123,14 @@ export const AlgebraTilesLab: React.FC = () => {
         {/* 幾何解析面板 */}
         <div className="tiles-explanation-panel">
           <h4>{copy('💡 面積本質解析', '💡 Understanding the Area')}</h4>
-          <p className="exp-text">{preset.explanation}</p>
+          <p className="exp-text"><MathFormula math={preset.explanation} /></p>
 
           <div className="parts-sum-card">
             <h5>{copy('積木組成清單：', 'Tile inventory:')}</h5>
             <ul>
-              <li><strong>{copy('$x^2$ 積木：', '$x^2$ tiles: ')}</strong>{copy(' 1 塊（左上角）', '1 (upper left)')}</li>
-              <li><strong>{copy('$x$ 積木：', '$x$ tiles: ')}</strong>{preset.b}{copy(` 塊（拆為 ${preset.dimX} 橫條 + ${preset.dimY} 豎條）`, ` (${preset.dimX} in a row + ${preset.dimY} in a column)`)}</li>
-              <li><strong>{copy('$1$ 單位積木：', '$1$ unit tiles: ')}</strong>{preset.c}{copy(` 塊（右下角 ${preset.dimX} × ${preset.dimY}）`, ` (lower-right ${preset.dimX} × ${preset.dimY} grid)`)}</li>
+              <li><strong>{copy('x² 積木：', 'x² tiles: ')}</strong>{copy(' 1 塊（左上角）', '1 (upper left)')}</li>
+              <li><strong>{copy('x 積木：', 'x tiles: ')}</strong>{preset.b}{copy(` 塊（拆為 ${preset.dimX} 橫條 + ${preset.dimY} 豎條）`, ` (${preset.dimX} in a row + ${preset.dimY} in a column)`)}</li>
+              <li><strong>{copy('1 單位積木：', '1 unit tiles: ')}</strong>{preset.c}{copy(` 塊（右下角 ${preset.dimX} × ${preset.dimY}）`, ` (lower-right ${preset.dimX} × ${preset.dimY} grid)`)}</li>
             </ul>
           </div>
 
@@ -146,7 +146,7 @@ export const AlgebraTilesLab: React.FC = () => {
           </div>
         </div>
       </div>
-      <Measure name={['各項係數的絕對值', 'Coefficient magnitudes']} rows={[['x²',1],['x',preset.b],['1',preset.c]]} unit="" />
+      <Measure name={copy('各項係數的絕對值', 'Coefficient magnitudes')} rows={[['x²',1],['x',preset.b],['1',preset.c]]} unit="" />
     </div>
   )
 }

@@ -39,7 +39,7 @@ export const CircuitLab: React.FC = () => {
             <span>⚡</span> 直流電路與歐姆定律實驗室 (Circuit & Ohm's Law Lab)
           </h3>
           <p className="lab-desc" style={{ margin: 0, fontSize: '0.78rem', color: 'var(--muted)', lineHeight: 1.4 }}>
-            歐姆定律 $V = IR$：串聯電路電流處處相等、電壓分壓 ($V = V_1 + V_2$)；並聯電路電壓相等、電流分流 ($I = I_1 + I_2$)。
+            歐姆定律 V = IR：串聯電路電流處處相等、電壓分壓 (V = V₁ + V₂)；並聯電路電壓相等、電流分流 (I = I₁ + I₂)。
           </p>
         </div>
       </div>
@@ -211,7 +211,7 @@ export const CircuitLab: React.FC = () => {
                 style={{ flex: 1, padding: '0.25rem', fontSize: '0.72rem', textAlign: 'center' }}
                 onClick={() => setMode('series')}
               >
-                串聯 (Series, $I$ 相等)
+                串聯 (Series, I 相等)
               </button>
               <button
                 type="button"
@@ -219,7 +219,7 @@ export const CircuitLab: React.FC = () => {
                 style={{ flex: 1, padding: '0.25rem', fontSize: '0.72rem', textAlign: 'center' }}
                 onClick={() => setMode('parallel')}
               >
-                並聯 (Parallel, $V$ 相等)
+                並聯 (Parallel, V 相等)
               </button>
             </div>
           </div>
@@ -227,7 +227,7 @@ export const CircuitLab: React.FC = () => {
           {/* 電源電壓 */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.74rem', fontWeight: 600, marginBottom: '0.15rem' }}>
-              <span>電源電壓 $V$：</span>
+              <span>電源電壓 V：</span>
               <strong style={{ color: '#2563eb', fontFamily: 'monospace' }}>{voltage} V</strong>
             </div>
             <input
@@ -246,7 +246,7 @@ export const CircuitLab: React.FC = () => {
           {/* 電阻 R1 與 R2 */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.74rem', fontWeight: 600, marginBottom: '0.15rem' }}>
-              <span>電阻 $R_1 / R_2$：</span>
+              <span>電阻 R₁ / R₂：</span>
               <strong style={{ color: '#2563eb', fontFamily: 'monospace' }}>{r1} Ω / {r2} Ω</strong>
             </div>
             <div style={{ display: 'flex', gap: '0.4rem' }}>
@@ -290,11 +290,11 @@ export const CircuitLab: React.FC = () => {
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ color: 'var(--muted)' }}>$R_1$ 耗電功率 $P_1 = I_1^2 R_1$：</span>
+              <span style={{ color: 'var(--muted)' }}>R₁ 耗電功率 P₁ = I₁² R₁：</span>
               <strong style={{ fontFamily: 'monospace' }}>{p1.toFixed(2)} W ({v1.toFixed(1)}V / {i1.toFixed(2)}A)</strong>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ color: 'var(--muted)' }}>$R_2$ 耗電功率 $P_2 = I_2^2 R_2$：</span>
+              <span style={{ color: 'var(--muted)' }}>R₂ 耗電功率 P₂ = I₂² R₂：</span>
               <strong style={{ fontFamily: 'monospace' }}>{p2.toFixed(2)} W ({v2.toFixed(1)}V / {i2.toFixed(2)}A)</strong>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px dashed var(--line)', paddingTop: '0.2rem' }}>

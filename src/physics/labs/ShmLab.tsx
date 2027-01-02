@@ -103,7 +103,7 @@ export const ShmLab: React.FC = () => {
               <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#38bdf8', display: 'inline-block' }} />
               單擺力學與能量狀態
             </span>
-            <span style={{ fontFamily: 'monospace' }}>$\theta = {angleNowDeg > 0 ? `+${angleNowDeg}` : angleNowDeg}^\circ$</span>
+            <span style={{ fontFamily: 'monospace' }}>θ = {angleNowDeg > 0 ? `+${angleNowDeg}` : angleNowDeg}°</span>
           </div>
 
           <svg
@@ -224,7 +224,7 @@ export const ShmLab: React.FC = () => {
                   textAlign: 'left',
                 }}
               >
-                🎯 <strong>標準秒擺 ($T=2.0s$)</strong>
+                🎯 <strong>標準秒擺 (T = 2.0 s)</strong>
                 <div style={{ fontSize: '0.62rem', color: 'var(--muted)' }}>L=0.99m · 微小振幅 5°</div>
               </button>
               <button
@@ -246,7 +246,7 @@ export const ShmLab: React.FC = () => {
                   textAlign: 'left',
                 }}
               >
-                ⚡ <strong>短擺高頻 ($1.0Hz$)</strong>
+                ⚡ <strong>短擺高頻 (1.0 Hz)</strong>
                 <div style={{ fontSize: '0.62rem', color: 'var(--muted)' }}>L=0.25m · T=1.0s</div>
               </button>
               <button
@@ -298,7 +298,7 @@ export const ShmLab: React.FC = () => {
 
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.74rem', fontWeight: 600, marginBottom: '0.15rem' }}>
-              <span>擺長 $L$：</span>
+              <span>擺長 L：</span>
               <strong style={{ color: '#2563eb', fontFamily: 'monospace' }}>{length.toFixed(2)} m</strong>
             </div>
             <input
@@ -340,7 +340,7 @@ export const ShmLab: React.FC = () => {
           {/* 即時動態擺角滑桿 */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.74rem', fontWeight: 600, marginBottom: '0.15rem' }}>
-              <span>動態擺位 $\theta$：</span>
+              <span>動態擺位 θ：</span>
               <strong style={{ color: '#8b5cf6', fontFamily: 'monospace' }}>{angleNowDeg}°</strong>
             </div>
             <input
@@ -375,7 +375,7 @@ export const ShmLab: React.FC = () => {
               <strong style={{ fontFamily: 'monospace' }}>{period.toFixed(2)} s ({frequency.toFixed(2)} Hz)</strong>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ color: 'var(--muted)' }}>瞬時切向速率 $v$：</span>
+              <span style={{ color: 'var(--muted)' }}>瞬時切向速率 v：</span>
               <strong style={{ color: '#10b981', fontFamily: 'monospace' }}>{speed.toFixed(2)} m/s</strong>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -388,8 +388,8 @@ export const ShmLab: React.FC = () => {
             {/* 能量對照 Bar */}
             <div style={{ marginTop: '0.15rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', marginBottom: '0.15rem' }}>
-                <span style={{ color: '#10b981', fontWeight: 600 }}>動能 $E_k$ ({kePct}%)</span>
-                <span style={{ color: '#f59e0b', fontWeight: 600 }}>位能 $U_g$ ({pePct}%)</span>
+                <span style={{ color: '#10b981', fontWeight: 600 }}>動能 Eₖ ({kePct}%)</span>
+                <span style={{ color: '#f59e0b', fontWeight: 600 }}>位能 U<sub>g</sub> ({pePct}%)</span>
               </div>
               <div style={{ display: 'flex', height: '7px', borderRadius: '999px', overflow: 'hidden', background: '#334155' }}>
                 <div style={{ width: `${kePct}%`, background: '#10b981', transition: 'width 0.1s linear' }} />

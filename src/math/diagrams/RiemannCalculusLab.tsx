@@ -1,3 +1,4 @@
+import { MathFormula } from '../components/MathFormula'
 import { Sampling } from '../../components/LabFigure'
 import React, { useState, useEffect, useRef, useCallback } from 'react'
 import { RIEMANN_PRESETS } from '../data/diagramPresets'
@@ -114,7 +115,7 @@ export const RiemannCalculusLab: React.FC = () => {
       <div className="solver-top-bar">
         <div className="solver-title-block">
           <h3>{copy('📈 黎曼和與定積分切片極限 (Riemann Sum)', '📈 Riemann Sums and Definite Integrals')}</h3>
-          <p>{copy('定積分不是玄學公式！拖動滑桿將切片數 $N$ 從 4 增加到 100，親眼目睹矩陣和收斂至平滑曲線面積。', 'Increase the slice count $N$ from 4 to 100 and watch the rectangular sum converge to the area under a smooth curve.')}</p>
+          <p>{copy('拖動滑桿，將切片數 N 從 4 增加到 100，觀察長方形面積總和如何逼近曲線下的面積。', 'Increase the slice count N from 4 to 100 and watch the rectangular sum converge to the area under a smooth curve.')}</p>
         </div>
 
         <div className="preset-tabs">
@@ -135,10 +136,10 @@ export const RiemannCalculusLab: React.FC = () => {
         {/* Canvas 曲線與階梯和繪製區 */}
         <div className="canvas-container" style={{ width: '100%', overflow: 'hidden', minWidth: 0 }}>
           <div className="riemann-badges" style={{ flexWrap: 'wrap', gap: '0.35rem', marginBottom: '0.4rem' }}>
-            <span className="badge-fn">{copy('🔴 曲線 ', '🔴 Curve ')}${preset.fnLatex}$</span>
-            <span className="badge-slices">{copy('切片數 ', 'Slices ')}$N = {slicesN}$</span>
+            <span className="badge-fn">{copy('🔴 曲線 ', '🔴 Curve ')}<MathFormula math={`$${preset.fnLatex}$`} /></span>
+            <span className="badge-slices">{copy('切片數 ', 'Slices ')}N = {slicesN}</span>
             <span className="badge-approx">
-              {copy('黎曼和 ', 'Riemann sum ')}$\approx {riemannSum.toFixed(3)}$ ({copy('精確值', 'exact value')} {preset.exactIntegral})
+              {copy('黎曼和 ', 'Riemann sum ')}≈ {riemannSum.toFixed(3)} ({copy('精確值', 'exact value')} {preset.exactIntegral})
             </span>
           </div>
 
@@ -155,8 +156,8 @@ export const RiemannCalculusLab: React.FC = () => {
         <div className="riemann-controls-panel">
           <div className="slider-box">
             <div className="slider-label-row">
-              <label>{copy('切片細分數 ', 'Number of slices ')}$N${copy('：', ': ')}<strong>{slicesN}</strong></label>
-              <span className="dx-hint">$\Delta x = {dx.toFixed(3)}$</span>
+              <label>{copy('切片細分數 ', 'Number of slices ')}N{copy('：', ': ')}<strong>{slicesN}</strong></label>
+              <span className="dx-hint">Δx ≈ {dx.toFixed(3)}</span>
             </div>
             <input
               type="range"

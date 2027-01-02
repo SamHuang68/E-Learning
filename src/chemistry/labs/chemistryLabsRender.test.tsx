@@ -83,7 +83,7 @@ describe('化學五個互動實驗的實際語系畫面', () => {
     ['PeriodicTableLab', '元素週期律', '碳', '原子序 6 · 原子量 12.01'],
     ['VseprGeometryLab', '分子空間幾何', '四面體形', '109.5°'],
     ['TitrationLab', '酸鹼滴定', '當前溶液狀態', 'pH 1.60'],
-    ['GasLawLab', '理想氣體定律', '氣體壓力', '$PV = nRT$'],
+    ['GasLawLab', '理想氣體定律', '氣體壓力', 'PV = nRT'],
     ['SolubilityLab', '溶解度曲線', '未飽和溶液', 'KNO₃'],
   ] as const)('%s 保留繁中教學文案與科學資料', (component, heading, detail, science) => {
     const html = render({ name: component, component }, 'zh-Hant')
@@ -91,6 +91,7 @@ describe('化學五個互動實驗的實際語系畫面', () => {
     expect(html).toContain(heading)
     expect(html).toContain(detail)
     expect(html).toContain(science)
+    expect(html).not.toContain('$PV = nRT$')
   })
 
   it('相同語意狀態在兩種語系都由目前 locale 導出文字', () => {

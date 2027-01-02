@@ -56,6 +56,18 @@ const sampleCard = {
 }
 
 describe('ExerciseSession DOM spoiler & localization behavior', () => {
+  it.each(['meaningToHead', 'fillBlank', 'orderWords'] as const)('英文介面答前不從譯文洩漏整句 %s', async kind => {
+    const sentence = sampleCard.sentence
+    await mountSession([{
+      id: 'original-' + kind, kind, difficultyTag: 'intro', tags: [kind],
+      lang: 'en', card: { ...sampleCard, sentenceZh: sentence },
+      prompt: 'I am a ___ employee in the sales department.',
+      promptZh: sentence, choices: ['new', 'old'], answer: 'new',
+    }], 'en', 'en')
+    expect(host.querySelector('.flash-sentence-zh')).toBeNull()
+    expect(host.textContent).not.toContain(sentence)
+  })
+
   it('語域題呈現實際句子，改寫題只判讀右側句子', async () => {
     const sentence = 'Stop. → Would you mind pausing?'
     await mountSession([{

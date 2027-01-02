@@ -100,11 +100,11 @@ const G7_UNITS: PhysicsUnit[] = [
         strand: 'mechanics',
         type: 'choice',
         difficulty: 1,
-        question: '小明用一把直尺測量鉛筆長度，記錄為 $15.48\\text{ cm}$。試問這把直尺的「最小刻度」為何？',
+        question: '小明用直尺測量鉛筆長度，依最小刻度再估讀一位，記錄為 $15.48\\text{ cm}$。試問這把直尺的「最小刻度」為何？',
         options: ['A. 1 公尺', 'B. 1 公分', 'C. 1 公釐 (0.1 cm)', 'D. 0.01 公分'],
         answer: 2,
         solution:
-          '【解析】測量值 $15.48\\text{ cm}$ 中，準確值為 $15.4\\text{ cm}$，最後一位 $8$ 為估計值。\n' +
+          '【解析】測量值 $15.48\\text{ cm}$ 中，由刻度直接讀得 $15.4\\text{ cm}$，最後一位 $8$ 為估計值。\n' +
           '因此直尺的最小刻度為倒數第二位，即 $0.1\\text{ cm} = 1\\text{ mm}$ (公釐)。故選 (C)。',
         hint: '最後一位是估計值，倒數第二位即為最小刻度。',
         competency: '自-J-A1: 能正確讀取測量儀器刻度並記錄估計值。',
@@ -177,7 +177,7 @@ const G7_UNITS: PhysicsUnit[] = [
         strand: 'thermodynamics',
         type: 'choice',
         difficulty: 2,
-        question: '將 $100\\text{ g}$、$80^\\circ\\text{C}$ 的熱水與 $200\\text{ g}$、$20^\\circ\\text{C}$ 的冷水混合於絕熱保溫杯中。若無熱量散失，混合達成熱平衡時之末溫為何？',
+        question: '將 $100\\text{ g}$、$80^\\circ\\text{C}$ 的熱水與 $200\\text{ g}$、$20^\\circ\\text{C}$ 的冷水混合於絕熱保溫杯中。忽略杯子的熱容量與對外熱量交換，混合達成熱平衡時之末溫為何？',
         options: ['A. $30^\\circ\\text{C}$', 'B. $40^\\circ\\text{C}$', 'C. $50^\\circ\\text{C}$', 'D. $60^\\circ\\text{C}$'],
         answer: 1,
         solution:
@@ -1047,7 +1047,7 @@ const G12_UNITS: PhysicsUnit[] = [
         strand: 'waves_optics',
         type: 'choice',
         difficulty: 3,
-        question: '雙狹縫 $d = 0.2\\text{ mm}$，屏距 $L = 1.0\\text{ m}$，波長 $\\lambda = 600\\text{ nm}$，相鄰亮紋間距？',
+        question: '雙狹縫 $d = 0.2\\text{ mm}$，屏距 $L = 1.0\\text{ m}$，波長 $\\lambda = 600\\text{ nm}$，在小角度近似下，中央附近相鄰亮紋的間距約為多少？',
         options: ['A. 0.3 mm', 'B. 1.5 mm', 'C. 3.0 mm', 'D. 6.0 mm'],
         answer: 2,
         solution: '【解析】$\\Delta y = \\frac{(6 \\times 10^{-7}) \\times 1}{0.2 \\times 10^{-3}} = 3.0 \\times 10^{-3}\\text{ m} = 3.0\\text{ mm}$。故選 (C)。',

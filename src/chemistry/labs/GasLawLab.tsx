@@ -74,8 +74,8 @@ export const GasLawLab: React.FC = () => {
           </h3>
           <p className="lab-desc" style={{ margin: 0, fontSize: '0.78rem', color: 'var(--muted)', lineHeight: 1.4 }}>
             {copy(
-              '狀態方程式：$PV = nRT$。氣體壓力源自無數分子對器壁碰撞產生的動量變化，平均動能僅與絕對溫度 $T$ 成正比。',
-              'Equation of state: $PV = nRT$. Gas pressure arises from momentum changes as countless molecules collide with the container walls, and average kinetic energy is proportional only to absolute temperature $T$.',
+              '狀態方程式：PV = nRT。氣體壓力源自無數分子對器壁碰撞產生的動量變化，平均動能僅與絕對溫度 T 成正比。',
+              'Equation of state: PV = nRT. Gas pressure arises from momentum changes as countless molecules collide with the container walls, and average kinetic energy is proportional only to absolute temperature T.',
             )}
           </p>
         </div>
@@ -386,7 +386,7 @@ export const GasLawLab: React.FC = () => {
           {/* 容器體積滑桿 */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.74rem', fontWeight: 600, marginBottom: '0.15rem' }}>
-              <span>{copy('容器體積 $V$：', 'Container Volume $V$:')}</span>
+              <span>{copy('容器體積 V：', 'Container Volume V:')}</span>
               <strong style={{ color: '#2563eb', fontFamily: 'monospace' }}>{volL.toFixed(1)} L</strong>
             </div>
             <input
@@ -406,7 +406,7 @@ export const GasLawLab: React.FC = () => {
           {/* 絕對溫度滑桿 */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.74rem', fontWeight: 600, marginBottom: '0.15rem' }}>
-              <span>{copy('絕對溫度 $T$：', 'Absolute Temperature $T$:')}</span>
+              <span>{copy('絕對溫度 T：', 'Absolute Temperature T:')}</span>
               <strong style={{ color: '#ef4444', fontFamily: 'monospace' }}>{tempK} K ({(tempK - 273.15).toFixed(0)}°C)</strong>
             </div>
             <input
@@ -426,7 +426,7 @@ export const GasLawLab: React.FC = () => {
           {/* 莫耳數滑桿 */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.74rem', fontWeight: 600, marginBottom: '0.15rem' }}>
-              <span>{copy('氣體莫耳數 $n$：', 'Amount of Gas $n$:')}</span>
+              <span>{copy('氣體莫耳數 n：', 'Amount of Gas n:')}</span>
               <strong style={{ color: '#10b981', fontFamily: 'monospace' }}>{molN.toFixed(1)} mol</strong>
             </div>
             <input

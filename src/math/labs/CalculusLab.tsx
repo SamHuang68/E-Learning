@@ -71,7 +71,7 @@ export const CalculusLab: React.FC = () => {
       <div className="math-lab-header" style={{ marginBottom: '0.6rem' }}>
         <h3 style={{ margin: '0 0 0.2rem', fontSize: '1.05rem' }}>{c("∫ 微積分切線與定積分實驗室")}</h3>
         <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--muted)' }}>
-          {c("觀察拋物線 ")}<MathFormula math="f(x) = x^2 - 2x + 2" inline />{c(" 的切線斜率（導數）與曲線下面積（定積分）。")}</p>
+          {c("觀察拋物線 ")}<MathFormula math="$f(x) = x^2 - 2x + 2$" inline />{c(" 的切線斜率（導數）與曲線下面積（定積分）。")}</p>
       </div>
 
       <div className="segmented math-lab-segmented" style={{ marginBottom: '0.6rem' }}>
@@ -187,12 +187,12 @@ export const CalculusLab: React.FC = () => {
                 <strong style={{ color: '#2563eb', fontFamily: 'monospace' }}>{slope.toFixed(2)}</strong>
               </div>
               <p style={{ margin: '0 0 0.5rem', fontSize: '0.74rem', color: 'var(--muted)' }}>
-                {c("切線方程式：")}<MathFormula math={`y - ${y0.toFixed(1)} = ${slope.toFixed(1)}(x - ${x0.toFixed(1)})`} inline />
+                {c("切線方程式：")}<MathFormula math={`$y - ${y0.toFixed(2)} = ${slope.toFixed(1)}(x ${x0 < 0 ? "+" : "-"} ${Math.abs(x0).toFixed(1)})$`} inline />
               </p>
 
               <div className="slider-item">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.74rem', fontWeight: 600, marginBottom: '0.15rem' }}>
-                  <span>{c("移動切點 ")}<MathFormula math="x_0" inline />：</span>
+                  <span>{c("移動切點 ")}<MathFormula math="$x_0$" inline />：</span>
                   <strong style={{ color: '#2563eb', fontFamily: 'monospace' }}>{x0.toFixed(1)}</strong>
                 </div>
                 <input
@@ -223,7 +223,7 @@ export const CalculusLab: React.FC = () => {
                   border: '1px solid var(--line)',
                 }}
               >
-                {c("定積分面積 ")}<MathFormula math={`\\int_{${intA}}^{${intB}} f(x)\\,dx =`} inline />{' '}
+                {c("定積分面積 ")}<MathFormula math={`$\\int_{${intA}}^{${intB}} f(x)\\,dx =$`} inline />{' '}
                 <strong style={{ color: '#10b981', fontFamily: 'monospace' }}>{integralArea.toFixed(3)}</strong>
               </div>
               <p style={{ margin: '0 0 0.5rem', fontSize: '0.74rem', color: 'var(--muted)' }}>

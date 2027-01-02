@@ -463,8 +463,8 @@ export const bluePractice: Record<string, UnitPractice> = {
     passage: [
       {
         id: 'blue-4-p1',
-        head: 'Part 3 dialogue',
-        meaning: 'Part 3 對話',
+        head: 'Dinner rescheduling',
+        meaning: '因航班延誤調整晚餐時間',
         sentence: "W: The flight is delayed. M: Then we'd better reschedule the client dinner.",
         sentenceZh: '女：航班延誤了。男：那我們最好改期客戶晚宴。',
         scenario: 'travel',
@@ -483,8 +483,8 @@ export const bluePractice: Record<string, UnitPractice> = {
       },
       {
         id: 'blue-4-p3',
-        head: 'Next step',
-        meaning: '下一步推斷',
+        head: 'Likely current task',
+        meaning: '推測正在準備徵求建議書',
         sentence: 'She asked for the vendor list, so she is probably preparing the RFP.',
         sentenceZh: '她要供應商名單，所以可能正在準備招標文件。',
         scenario: 'office',
@@ -729,8 +729,8 @@ export const bluePractice: Record<string, UnitPractice> = {
     passage: [
       {
         id: 'blue-6-p1',
-        head: 'Advanced dialogue',
-        meaning: '進階對話',
+        head: 'Funding condition',
+        meaning: '第二階段須先獲董事會核准經費',
         sentence: 'Unless the board approves funding, we cannot proceed with Phase Two.',
         sentenceZh: '除非董事會核准資金，否則我們無法進行第二階段。',
         scenario: 'meeting',

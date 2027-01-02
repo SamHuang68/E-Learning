@@ -57,8 +57,8 @@ export const TRADE_SCENARIOS: TradeScenarioItem[] = [
       },
       {
         id: 'tq-2',
-        question: 'What document must the client\'s customs broker receive before next Tuesday?',
-        questionJa: '顧客の通関業者は来週火曜日までにどの書類を受け取る必要がありますか？',
+        question: 'Which documents must the client\'s customs broker receive before the vessel docks next Tuesday?',
+        questionJa: '顧客の通関業者は来週火曜日に船が入港する前にどの書類を受け取る必要がありますか？',
         options: [
           'The certified Certificate of Origin and commercial invoice',
           'The quarterly corporate financial statement',

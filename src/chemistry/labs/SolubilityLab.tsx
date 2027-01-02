@@ -353,7 +353,7 @@ export const SolubilityLab: React.FC = () => {
           {/* 溶液溫度 */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.74rem', fontWeight: 600, marginBottom: '0.15rem' }}>
-              <span>{copy('溶液溫度 $T$：', 'Solution Temperature $T$:')}</span>
+              <span>{copy('溶液溫度 T：', 'Solution Temperature T:')}</span>
               <strong style={{ color: '#ef4444', fontFamily: 'monospace' }}>{tempC} °C</strong>
             </div>
             <input
